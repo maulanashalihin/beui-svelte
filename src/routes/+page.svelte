@@ -173,8 +173,8 @@ bun add lucide-svelte clsx tailwind-merge`;
 					Play with it. Every tile is the real component, running live.
 				</h2>
 			</div>
-			<a href="/playground/button" class="inline-flex items-center gap-1 text-sm font-medium text-foreground hover:underline">
-				Browse all playgrounds
+			<a href="/directory" class="inline-flex items-center gap-1 text-sm font-medium text-foreground hover:underline">
+				Open the directory
 				<ArrowRight class="size-3.5" />
 			</a>
 		</div>

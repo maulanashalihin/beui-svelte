@@ -73,7 +73,7 @@
 	</h1>
 	<p class="mt-3 max-w-xl text-muted-foreground">
 		Every component in the library. Search by name — for example "input" or "dropdown" — then open
-		its live demo or read its source.
+		its page to try it live and copy its source.
 	</p>
 
 	<div class="relative mt-8">
@@ -182,15 +182,6 @@
 					</div>
 					<p class="mt-1 truncate font-mono text-xs text-muted-foreground">{entry.slug}</p>
 					<div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 text-sm">
-						{#if entry.demo}
-							<a
-								href="{entry.demo}#{entry.slug}"
-								class="inline-flex items-center gap-1 font-medium text-foreground outline-none hover:underline focus-visible:underline"
-							>
-								Demo: {entry.demoLabel}
-								<ArrowUpRight class="size-3.5 transition-transform group-hover:translate-x-px group-hover:-translate-y-px" />
-							</a>
-						{/if}
 						<a
 							href={sourceUrl(entry)}
 							target="_blank"

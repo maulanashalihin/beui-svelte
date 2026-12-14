@@ -1,12 +1,62 @@
 <script lang="ts">
 	import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Copy } from 'lucide-svelte';
+	import AnimatedBadge from '$lib/components/motion/animated-badge.svelte';
+	import AnimatedNumber from '$lib/components/motion/animated-number.svelte';
+	import AvatarGroup from '$lib/components/motion/avatar-group.svelte';
+	import BeforeAfterSlider from '$lib/components/motion/before-after-slider.svelte';
+	import BouncyAccordion from '$lib/components/motion/bouncy-accordion.svelte';
+	import Button from '$lib/components/motion/button/button-base.svelte';
+	import Checkbox from '$lib/components/motion/checkbox.svelte';
+	import Collapsible from '$lib/components/motion/collapsible.svelte';
+	import CollapsibleContent from '$lib/components/motion/collapsible-content.svelte';
+	import CollapsibleIndicator from '$lib/components/motion/collapsible-indicator.svelte';
+	import CollapsibleTrigger from '$lib/components/motion/collapsible-trigger.svelte';
+	import ColorSelector from '$lib/components/motion/color-selector.svelte';
+	import ColorSelectorItem from '$lib/components/motion/color-selector-item.svelte';
+	import ColorSelectorList from '$lib/components/motion/color-selector-list.svelte';
+	import DigitSwap from '$lib/components/motion/digit-swap.svelte';
+	import FluidSlider from '$lib/components/motion/range-slider-fluid.svelte';
+	import InlineSlider from '$lib/components/motion/range-slider-inline.svelte';
+	import Input from '$lib/components/motion/input.svelte';
+	import LikeButton from '$lib/components/motion/like-button.svelte';
+	import Loader from '$lib/components/motion/loader.svelte';
+	import Marquee from '$lib/components/motion/marquee.svelte';
+	import NumberTicker from '$lib/components/motion/number-ticker.svelte';
+	import OTPInput from '$lib/components/motion/otp-input.svelte';
+	import Pagination from '$lib/components/motion/pagination.svelte';
+	import RadioGroup from '$lib/components/motion/radio-group.svelte';
+	import RadioGroupItem from '$lib/components/motion/radio-group-item.svelte';
+	import RangeSlider from '$lib/components/motion/range-slider.svelte';
+	import BubbleSlider from '$lib/components/motion/range-slider-bubble.svelte';
+	import RulerSlider from '$lib/components/motion/range-slider-ruler.svelte';
+	import RangeSliderWave from '$lib/components/motion/range-slider-wave.svelte';
+	import Select from '$lib/components/motion/select.svelte';
+	import SelectContent from '$lib/components/motion/select-content.svelte';
+	import SelectItem from '$lib/components/motion/select-item.svelte';
+	import SelectTrigger from '$lib/components/motion/select-trigger.svelte';
+	import SelectValue from '$lib/components/motion/select-value.svelte';
+	import Sparkline from '$lib/components/charts/sparkline.svelte';
+	import StarRating from '$lib/components/motion/star-rating.svelte';
+	import Switch from '$lib/components/motion/switch.svelte';
+	import Tabs from '$lib/components/motion/tabs.svelte';
+	import TabsList from '$lib/components/motion/tabs-list.svelte';
+	import TabsTrigger from '$lib/components/motion/tabs-trigger.svelte';
+	import TextReveal from '$lib/components/motion/text-reveal.svelte';
+	import ThemeToggle from '$lib/components/motion/theme-toggle.svelte';
+	import TiltCard from '$lib/components/motion/tilt-card.svelte';
+	import Tooltip from '$lib/components/motion/tooltip/tooltip.svelte';
+	import WheelPicker from '$lib/components/motion/wheel-picker.svelte';
+	import AdaptiveStepper from '$lib/components/motion/adaptive-stepper.svelte';
+	import AdaptiveStepperDecrement from '$lib/components/motion/adaptive-stepper-decrement.svelte';
+	import AdaptiveStepperIncrement from '$lib/components/motion/adaptive-stepper-increment.svelte';
+	import AdaptiveStepperValue from '$lib/components/motion/adaptive-stepper-value.svelte';
+	import SoundProvider from '$lib/sound-provider.svelte';
 	import { cn } from '$lib/utils';
 	import type { PageData } from './$types';
 
 	let { data }: { data: PageData } = $props();
 
 	const entry = $derived(data.entry);
-	const demoUrl = $derived(entry.demo ? `${entry.demo}#${entry.slug}` : null);
 	const categoryLabel = $derived(
 		{
 			components: 'Components',
@@ -40,7 +90,193 @@
 			copied = false;
 		}
 	}
+
+	// Inline preview state (each component page renders one live preview).
+	let pvLiked = $state(false);
+	let pvStars = $state(3);
+	let pvSwitch = $state(true);
+	let pvCheck = $state(true);
+	let pvRadio = $state('pro');
+	let pvSelect = $state<string | undefined>('jp');
+	let pvInput = $state('');
+	let pvSlider = $state(65);
+	let pvFluid = $state(42);
+	let pvWave = $state(55);
+	let pvBubble = $state(35);
+	let pvRuler = $state(72);
+	let pvInline = $state(40);
+	let pvMonth = $state('June');
+	let pvOtp = $state('');
+	let pvColor = $state('#6e56cf');
+	let pvQty = $state(2);
+	let pvPage = $state(3);
+	let pvDark = $state(false);
+	let pvNumber = $state(48273);
+	const PV_MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+	const PV_SPARK = [3, 5, 4, 6, 5, 8, 7, 9, 8, 10, 9, 12, 11, 13, 12, 14];
+	const PV_SWATCHES = [
+		{ value: '#e5484d', label: 'Red' },
+		{ value: '#30a46c', label: 'Green' },
+		{ value: '#0090ff', label: 'Blue' },
+		{ value: '#6e56cf', label: 'Violet' },
+		{ value: '#d6409f', label: 'Pink' }
+	];
+	const PV_MEMBERS = [
+		{ id: 'maya', name: 'Maya Chen' },
+		{ id: 'leo', name: 'Leo Hart' },
+		{ id: 'ines', name: 'Ines Duarte' },
+		{ id: 'sam', name: 'Sam Okafor' },
+		{ id: 'noah', name: 'Noah Berg' },
+		{ id: 'aria', name: 'Aria Patel' }
+	];
+	const PV_FAQ = [
+		{ id: 'shipping', title: 'Shipping', description: 'Orders ship within 24 hours, tracked door to door.' },
+		{ id: 'returns', title: 'Returns', description: 'Free returns within 30 days, no questions asked.' },
+		{ id: 'support', title: 'Support', description: 'Real humans, seven days a week, in under five minutes.' }
+	];
 </script>
+
+{#snippet pvTip()}
+	More context
+{/snippet}
+{#snippet pvBefore()}
+	<div class="h-full w-full bg-[repeating-linear-gradient(45deg,#d4d4d8_0_14px,#e4e4e7_14px_28px)]"></div>
+{/snippet}
+{#snippet pvAfter()}
+	<div class="h-full w-full bg-[repeating-linear-gradient(45deg,#6366f1_0_14px,#a5b4fc_14px_28px)]"></div>
+{/snippet}
+
+{#snippet previewArea()}
+	{#if entry.slug === 'button-base' || entry.slug === 'button'}
+		<div class="flex gap-2">
+			<Button variant="primary" size="md" sound>Continue</Button>
+			<Button variant="secondary" size="md">Cancel</Button>
+			<Button variant="outline" size="md">Outline</Button>
+		</div>
+	{:else if entry.slug === 'switch'}
+		<Switch bind:checked={pvSwitch} label="Enable notifications" sound />
+	{:else if entry.slug === 'checkbox'}
+		<Checkbox bind:checked={pvCheck} label="Accept terms and conditions" description="One email a month. No spam." />
+	{:else if entry.slug === 'radio-group' || entry.slug === 'radio'}
+		<RadioGroup bind:value={pvRadio}>
+			<RadioGroupItem value="starter" label="Starter, free" />
+			<RadioGroupItem value="pro" label="Pro, $12/mo" />
+			<RadioGroupItem value="team" label="Team, $29/mo" />
+		</RadioGroup>
+	{:else if entry.slug === 'input'}
+		<Input label="Email" type="email" placeholder="you@example.com" bind:value={pvInput} class="w-72" />
+	{:else if entry.slug === 'select'}
+		<Select bind:value={pvSelect} class="w-56">
+			<SelectTrigger><SelectValue placeholder="Select country" /></SelectTrigger>
+			<SelectContent>
+				<SelectItem value="us" labelText="United States">United States</SelectItem>
+				<SelectItem value="id" labelText="Indonesia">Indonesia</SelectItem>
+				<SelectItem value="jp" labelText="Japan">Japan</SelectItem>
+				<SelectItem value="de" labelText="Germany">Germany</SelectItem>
+			</SelectContent>
+		</Select>
+	{:else if entry.slug === 'tabs'}
+		<Tabs defaultValue="overview" variant="pill">
+			<TabsList>
+				<TabsTrigger value="overview">Overview</TabsTrigger>
+				<TabsTrigger value="activity">Activity</TabsTrigger>
+				<TabsTrigger value="settings">Settings</TabsTrigger>
+			</TabsList>
+		</Tabs>
+	{:else if entry.slug === 'tooltip'}
+		<Tooltip content={pvTip} side="top" arrow>
+			<Button variant="outline" size="md">Hover me</Button>
+		</Tooltip>
+	{:else if entry.slug === 'sparkline'}
+		<div class="w-full max-w-64">
+			<Sparkline data={PV_SPARK} label="Revenue, last 16 days" variant="area" interactive height={64} />
+		</div>
+	{:else if entry.slug === 'range-slider'}
+		<div class="w-full max-w-80"><RangeSlider bind:value={pvSlider} sound aria-label="Volume" /></div>
+	{:else if entry.slug === 'range-slider-fluid'}
+		<div class="w-full max-w-80"><FluidSlider bind:value={pvFluid} label="Opacity" sound aria-label="Opacity" /></div>
+	{:else if entry.slug === 'range-slider-wave'}
+		<div class="w-full max-w-80"><RangeSliderWave bind:value={pvWave} sound aria-label="Wave volume" /></div>
+	{:else if entry.slug === 'range-slider-bubble'}
+		<div class="w-full max-w-80"><BubbleSlider bind:value={pvBubble} sound aria-label="Bubble volume" format={(v) => `${v}%`} /></div>
+	{:else if entry.slug === 'range-slider-ruler'}
+		<div class="w-full max-w-80"><RulerSlider bind:value={pvRuler} step={0.5} unit="kg" sound aria-label="Weight" /></div>
+	{:else if entry.slug === 'range-slider-inline'}
+		<div class="w-full max-w-80"><InlineSlider bind:value={pvInline} label="Brightness" sound aria-label="Brightness" /></div>
+	{:else if entry.slug === 'wheel-picker'}
+		<WheelPicker options={PV_MONTHS} bind:value={pvMonth} aria-label="Month" class="w-40" />
+	{:else if entry.slug === 'otp-input'}
+		<OTPInput length={4} bind:value={pvOtp} aria-label="Passcode" />
+	{:else if entry.slug === 'like-button'}
+		<LikeButton bind:liked={pvLiked} count={128} sound />
+	{:else if entry.slug === 'star-rating'}
+		<StarRating bind:value={pvStars} size={32} />
+	{:else if entry.slug === 'color-selector'}
+		<ColorSelector bind:value={pvColor} name="preview-color">
+			<ColorSelectorList>
+				{#each PV_SWATCHES as s (s.value)}
+					<ColorSelectorItem value={s.value} color={s.value} label={s.label} />
+				{/each}
+			</ColorSelectorList>
+		</ColorSelector>
+	{:else if entry.slug === 'loader'}
+		<Loader variant="morph" size={48} />
+	{:else if entry.slug === 'animated-badge'}
+		<AnimatedBadge status="success" size="md" labelText="Synced">Synced</AnimatedBadge>
+	{:else if entry.slug === 'animated-number'}
+		<AnimatedNumber value={129480} format={(n) => `$${Math.round(n).toLocaleString()}`} class="text-4xl font-semibold" />
+	{:else if entry.slug === 'number-ticker'}
+		<NumberTicker value={pvNumber} class="text-4xl font-semibold" format={(n) => n.toLocaleString('en-US')} />
+	{:else if entry.slug === 'digit-swap'}
+		<DigitSwap value="4242 4242" class="font-mono text-xl tabular-nums" />
+	{:else if entry.slug === 'before-after-slider'}
+		<div class="w-full max-w-sm"><BeforeAfterSlider before={pvBefore} after={pvAfter} /></div>
+	{:else if entry.slug === 'adaptive-stepper'}
+		<AdaptiveStepper bind:value={pvQty} min={0} max={10} name="qty">
+			<AdaptiveStepperDecrement />
+			<AdaptiveStepperValue />
+			<AdaptiveStepperIncrement />
+		</AdaptiveStepper>
+	{:else if entry.slug === 'pagination'}
+		<Pagination totalPages={12} bind:page={pvPage} aria-label="Preview pagination" />
+	{:else if entry.slug === 'theme-toggle'}
+		<ThemeToggle bind:dark={pvDark} variant="circle" class="size-6" iconClass="size-6" />
+	{:else if entry.slug === 'collapsible'}
+		<Collapsible class="w-full max-w-sm rounded-2xl border border-border">
+			<CollapsibleTrigger>
+				Product details
+				<CollapsibleIndicator />
+			</CollapsibleTrigger>
+			<CollapsibleContent>
+				<p class="px-3 pb-3 text-sm text-neutral-500">Hand-finished in small batches. Ships plastic-free.</p>
+			</CollapsibleContent>
+		</Collapsible>
+	{:else if entry.slug === 'bouncy-accordion'}
+		<div class="w-full max-w-sm"><BouncyAccordion items={PV_FAQ} defaultValue="shipping" /></div>
+	{:else if entry.slug === 'avatar-group'}
+		<AvatarGroup members={PV_MEMBERS} max={4} size="lg" label="Project members" />
+	{:else if entry.slug === 'marquee'}
+		<Marquee class="max-w-sm">
+			{#each ['Motion', 'Spring', 'Gesture', 'Layout', 'Presence', 'A11y'] as word (word)}
+				<span class="rounded-full border border-border bg-card px-4 py-1.5 text-sm font-medium whitespace-nowrap">{word}</span>
+			{/each}
+		</Marquee>
+	{:else if entry.slug === 'tilt-card'}
+		<TiltCard class="w-56 border border-border bg-card p-6 text-center">
+			<p class="font-semibold">Hover me</p>
+			<p class="text-sm text-neutral-500">The card tilts toward your cursor.</p>
+		</TiltCard>
+	{:else if entry.slug === 'text-reveal'}
+		<TextReveal text={['Motion that feels', 'considered.']} class="text-3xl font-semibold tracking-tight" />
+	{:else}
+		<div class="max-w-sm text-center">
+			<p class="font-medium text-foreground">No inline preview for this component yet</p>
+			<p class="mt-1 text-sm text-muted-foreground">
+				Read its source below and copy it into your project to try it live.
+			</p>
+		</div>
+	{/if}
+{/snippet}
 
 <svelte:head>
 	<title>{entry.title} — beUI Svelte</title>
@@ -64,33 +300,18 @@
 	<p class="mt-2 font-mono text-sm text-muted-foreground">{entry.slug}</p>
 </header>
 
-<!-- Live demo -->
-{#if entry.demo}
-	<section aria-label="Live demo" class="mt-8">
-		<div class="flex flex-wrap items-end justify-between gap-3">
-			<h2 class="text-xl font-semibold tracking-tight text-foreground">Live demo</h2>
-			<a
-				href={demoUrl}
-				class="inline-flex items-center gap-1 text-sm font-medium text-foreground outline-none hover:underline focus-visible:underline"
-			>
-				Open full playground — {entry.demoLabel}
-				<ArrowUpRight class="size-3.5" />
-			</a>
+<!-- Live preview: the real component, rendered inline -->
+<section aria-label="Live preview" class="mt-8">
+	<h2 class="text-xl font-semibold tracking-tight text-foreground">Preview</h2>
+	<SoundProvider>
+		<div class="mt-4 grid min-h-56 place-items-center overflow-hidden rounded-3xl border border-border bg-card px-6 py-10">
+			{@render previewArea()}
 		</div>
-		<div class="mt-4 overflow-hidden rounded-3xl border border-border bg-card">
-			<iframe
-				title="{entry.title} live demo"
-				src={demoUrl}
-				loading="lazy"
-				class="h-[560px] w-full"
-			></iframe>
-		</div>
-		<p class="mt-3 text-sm text-muted-foreground">
-			Interactive — the preview above is the real component. It opens on the
-			{entry.demoLabel} playground page, scrolled to this component.
-		</p>
-	</section>
-{/if}
+	</SoundProvider>
+	<p class="mt-3 text-sm text-muted-foreground">
+		This is the component itself, running live. Interact with it, then copy the source below.
+	</p>
+</section>
 
 <div class="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px]">
 	<!-- Source -->
