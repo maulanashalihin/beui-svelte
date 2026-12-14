@@ -990,7 +990,9 @@
 					{#if copied}<Check class="size-3.5" /> Copied{:else}<Copy class="size-3.5" /> Copy{/if}
 				</button>
 			</div>
-			<pre class="max-h-[640px] overflow-auto px-5 py-5 font-mono text-[12.5px] leading-relaxed">{currentFile?.content}</pre>
+			<div class="source-body max-h-[640px] overflow-auto">
+				{#if currentFile}{@html currentFile.html}{/if}
+			</div>
 		</div>
 	</section>
 
@@ -1073,3 +1075,19 @@
 </nav>
 	</div>
 </div>
+
+<style>
+	/* Shiki emits its own <pre>; blend it into the dark source panel. */
+	.source-body :global(pre) {
+		margin: 0;
+		padding: 1.25rem;
+		background: transparent !important;
+		font-family: var(--font-mono);
+		font-size: 12.5px;
+		line-height: 1.625;
+		overflow: visible;
+	}
+	.source-body :global(pre code) {
+		font-family: inherit;
+	}
+</style>
