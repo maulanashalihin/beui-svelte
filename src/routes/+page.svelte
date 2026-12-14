@@ -160,39 +160,8 @@ In short: Svelte 5 + TypeScript + Tailwind CSS v4. Merge the theme tokens from s
 		</p>
 	</section>
 
-	<!-- How it works -->
-	<section aria-label="How it works" class="mt-4">
-		<h2 class="text-lg font-semibold tracking-tight text-foreground">How it works — vibecoder edition</h2>
-		<div class="mt-4 grid gap-4 md:grid-cols-3">
-			<article class="rounded-3xl border border-border bg-card p-5">
-				<p class="font-mono text-xs text-muted-foreground">STEP 1 · ONCE</p>
-				<h3 class="mt-2 font-medium text-foreground">Copy the setup prompt</h3>
-				<p class="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-					Paste it into your coding agent inside your project. The agent reads the skill, checks
-					Svelte 5 + TypeScript + Tailwind v4, and sets up the theme tokens.
-				</p>
-			</article>
-			<article class="rounded-3xl border border-border bg-card p-5">
-				<p class="font-mono text-xs text-muted-foreground">STEP 2 · PER COMPONENT</p>
-				<h3 class="mt-2 font-medium text-foreground">Pick a component here</h3>
-				<p class="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-					Search or play with the live previews below. On a component page, copy its install
-					prompt — or just tell your agent the component's name.
-				</p>
-			</article>
-			<article class="rounded-3xl border border-border bg-card p-5">
-				<p class="font-mono text-xs text-muted-foreground">STEP 3 · REVIEW</p>
-				<h3 class="mt-2 font-medium text-foreground">Review the diff</h3>
-				<p class="mt-1.5 text-sm leading-relaxed text-muted-foreground">
-					Your agent fetches the exact files, shared deps, and npm packages, wires it up, and
-					runs check/build. You approve the changes like any pull request.
-				</p>
-			</article>
-		</div>
-	</section>
-
 	<!-- Live wall -->
-	<section id="wall" class="mt-14 scroll-mt-10">
+	<section id="wall" class="scroll-mt-10">
 		<div class="flex flex-wrap items-end justify-between gap-4">
 			<div>
 				<h2 class="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
