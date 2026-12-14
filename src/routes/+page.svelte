@@ -65,12 +65,12 @@
 		{ name: 'Sounds', id: 'sounds', text: 'Interface sounds synthesized live with Web Audio — one file each, or the full kit.', href: '/directory?col=sounds' }
 	];
 
-	const AGENT_SETUP_PROMPT = `Set up beUI Svelte in this project, then install components on request.
+	const AGENT_SETUP_PROMPT = `Set up beUI Svelte prerequisites/theme in this project only — do not install any component until I name it.
 
 Read the agent skill first and follow it:
 https://raw.githubusercontent.com/maulanashalihin/beui-svelte/main/skills/beui-svelte/SKILL.md
 
-In short: Svelte 5 + TypeScript + Tailwind CSS v4. Merge the theme tokens from src/lib/theme.css into my global CSS once. Components are copy-paste source fetched from https://raw.githubusercontent.com/maulanashalihin/beui-svelte/main/src/<path> — keep the relative folder layout, copy each component's shared files, and install its npm libraries. Each component page also has a ready-made install prompt and an install.json manifest.`;
+In short: Svelte 5 + TypeScript + Tailwind CSS v4. Merge the theme tokens from src/lib/theme.css into my global CSS once. When I name a component, fetch only that slug's install.json and copy exactly its files[] + sharedFiles[] (plus the npm deps it lists), fetched from https://raw.githubusercontent.com/maulanashalihin/beui-svelte/main/src/<path> preserving the relative layout. Never clone this repo or copy the whole components folder, catalog, or sound library. Each component page also has a ready-made install prompt and an install.json manifest.`;
 
 	let agentCopied = $state(false);
 	async function copyAgentPrompt() {
@@ -304,7 +304,8 @@ In short: Svelte 5 + TypeScript + Tailwind CSS v4. Merge the theme tokens from s
 		</details>
 		<p class="mt-4 max-w-xl text-sm text-muted-foreground">
 			Requirements: Svelte 5 + TypeScript + Tailwind CSS v4 — the agent checks this first. No need
-			to clone this repo: your agent fetches every file from GitHub into your project's
+			to clone this repo or copy the library: for each component you name, your agent fetches only
+			its manifest files (plus transitive shared deps) from GitHub into your project's
 			<code class="font-mono text-foreground">src/lib/…</code> layout.
 		</p>
 	</section>

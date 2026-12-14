@@ -37,7 +37,7 @@ Components ship as copy-paste source, not an npm runtime — but you don't copy 
 
 > Set up beUI Svelte in this project, then install the Button component. Read https://raw.githubusercontent.com/maulanashalihin/beui-svelte/main/skills/beui-svelte/SKILL.md and follow it.
 
-The agent fetches the exact component files (plus the shared dependencies it imports — `ease.ts`, `utils.ts`, hooks, sounds…) from GitHub raw URLs into your `src/lib/` layout, merges the theme tokens from [`src/lib/theme.css`](./src/lib/theme.css) into your globals CSS once, installs only the npm deps that component imports, and typechecks the result. You just review the diff like a pull request. Every component page on the docs site also has a one-click **"Copy prompt for AI agent"** button with the same instructions pre-filled for that component.
+The agent fetches only that component's exact files (plus the shared dependencies it actually imports — e.g. `ease.ts`, `utils.ts`, specific hooks or the sound engine) from GitHub raw URLs into your `src/lib/` layout — never the whole library — merges the theme tokens from [`src/lib/theme.css`](./src/lib/theme.css) into your globals CSS once, installs only the npm deps that component imports, and typechecks the result. You just review the diff like a pull request. Every component page on the docs site also has a one-click **"Copy prompt for AI agent"** button with the same instructions pre-filled for that component.
 
 ### Examples
 

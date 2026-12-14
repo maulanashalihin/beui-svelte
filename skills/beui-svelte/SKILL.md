@@ -19,14 +19,16 @@ If any of these is missing, set it up first; do not try to shim around them.
 
 ## Install procedure
 
+**Scope (anti-bloat — read this first):** install **only** the component(s) the user explicitly names. For each named slug, that component's manifest `files[]` + `sharedFiles[]` is the complete copy list (union + dedupe across named slugs). Never clone this repo into the user's project, and never copy `src/lib/components/**`, the whole catalog, playgrounds, docs, scripts, or all sounds just because the picker or `/llms.txt` lists them — those are discovery indexes, not install lists. If the user only asks for setup, do prerequisites + theme and stop; wait for component names.
+
 1. **Theme tokens (once per project).** Paste `src/lib/theme.css` from this repo into the project's globals CSS *after* `@import "tailwindcss";`. It defines the beUI palette (`--background`, `--primary`, …), the `.dark` variant (`@custom-variant dark`), and the marquee/shimmer animations.
 2. **Copy the component.** The user normally has **no clone of this repo** — fetch every file from `https://raw.githubusercontent.com/maulanashalihin/beui-svelte/main/src/<path>` into the same relative path in their project (or copy from a local clone if one exists).
-   - **First choice:** fetch the component's manifest at `GET /components/<slug>/install.json` on the docs site (same origin as its page). It lists the exact `files` (including sibling component files it imports), transitive `shared` files with contents and raw URLs, and npm `dependencies` — copy exactly from that list instead of guessing transitive imports.
-   - **Fallback (no site access):** copy the component file(s) `src/lib/components/<category>/<name>.svelte` (compound components span sibling files, e.g. `tooltip/tooltip*.svelte`, `select*.svelte`, `tabs*.svelte` — copy the whole set the entry uses) plus every shared file it imports transitively: `src/lib/ease.ts`, `src/lib/utils.ts` (`cn`), `src/lib/hooks/*.svelte.ts`, `src/lib/sounds/*`, `src/lib/layers.ts`, `src/lib/portal.ts`, etc. In a clone, `bun scripts/manifest.ts` generates the same data as `catalog.json`.
+   - **First choice:** fetch each named component's manifest at `GET /components/<slug>/install.json` on the docs site (same origin as its page). It lists the exact `files` (including sibling component files it imports), transitive `shared` files with contents and raw URLs, and npm `dependencies` — copy exactly those two lists (nothing beyond them) instead of guessing transitive imports.
+   - **Fallback (no site access):** copy the component file(s) `src/lib/components/<category>/<name>.svelte` (compound components span sibling files, e.g. `tooltip/tooltip*.svelte`, `select*.svelte`, `tabs*.svelte` — copy the whole set the entry uses) plus only the shared files it actually imports (resolve them from its import graph — e.g. `src/lib/ease.ts`, `src/lib/utils.ts` (`cn`), specific files under `src/lib/hooks/`, `src/lib/layers.ts`, `src/lib/portal.ts`): never copy a whole shared folder/glob (e.g. every file in `src/lib/sounds/*`) merely because it is nearby. In a clone, `bun scripts/manifest.ts` generates the same data as `catalog.json`.
    - Imports are **relative** (`../../ease`, `../tooltip/grace`) — preserve the folder layout so they keep resolving. Never rewrite them to `$lib/...` aliases.
 3. **Install leaf deps** only the ones your copied files import:
    - `lucide-svelte` (icons), `clsx` + `tailwind-merge` (`cn`), `@floating-ui/dom` (tooltip/popover/dropdown placement), `lenis` (smooth-scroll group), `uqr` (QR code), `@paper-design/shaders` (shader background).
-4. **Optional providers (wrap at app root):**
+4. **Optional providers (only if the copied component actually uses them — not part of setup by default; wrap at app root):**
    - `SoundProvider` (`src/lib/sound-provider.svelte`) — mutes/scales every component sound; without it sounds play at full volume.
    - `LocaleProvider` (`src/lib/locale-provider.svelte`) — app-wide translations + number locale for `labels`-based strings.
 5. Typecheck with `svelte-check`. Fixes are usually a missing shared file or a missing leaf dep.
@@ -37,7 +39,7 @@ If any of these is missing, set it up first; do not try to shim around them.
 
 Pick by job, then read that component's exported props interface (in the module script, with JSDoc) before using it:
 
-Names below are docs-site entry slugs (usable directly in `/components/<slug>/install.json`) unless marked as a family or glob (`card` family, `range-slider*`) — expand those via the full list in `/llms.txt`. There is no `dialog` slug (see Overlays), and the `button` slug installs the whole variant family (base, link, stateful, magnetic, metallic) in one go.
+Names below are docs-site entry slugs (usable directly in `/components/<slug>/install.json`) unless marked as a family or glob (`card` family, `range-slider*`) — expand those via the full list in `/llms.txt`. There is no `dialog` slug (see Overlays), and the `button` slug installs the whole variant family (base, link, stateful, magnetic, metallic) in one go. This picker (and `/llms.txt`) is an index for choosing a slug — never install from it wholesale.
 
 - **Buttons & actions:** `button-base`, `button-stateful`, `button-magnetic`, `button-metallic`, `expanding-arrow-button`, `hold-action-button`, `slide-action-button`
 - **Overlays:** `tooltip`, `popover` (gooey), `popover-morph`, `dropdown-menu`, `context-menu`; dialogs are `morphing-modal`, `center-morph-modal`, `bottom-sheet`, `drawer`, `command-palette`, `morphing-search`, `morphing-search-chips`
