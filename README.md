@@ -31,14 +31,11 @@ Optional, only for the components that use them: `lucide-svelte` (icons), `clsx`
 
 ## Install
 
-Components ship as copy-paste source, like beUI for React. A `beui.dev/svelte/r` registry endpoint (shadcn-svelte compatible) is planned as part of the be-ui site integration; until it lands, copy the files from this repo:
+Components ship as copy-paste source, not an npm runtime — but you don't copy anything by hand. Point your coding agent (Claude Code, Cursor, Copilot, …) at the skill and ask for the component by name:
 
-1. **Copy the component** you want, keeping its folder layout. Components import shared files (`ease.ts`, hooks, sounds…) by **relative path**, so preserve the structure — e.g. copy `src/lib/components/motion/button/button-base.svelte` together with `src/lib/ease.ts`, `src/lib/utils.ts`, and `src/lib/hooks/use-reduced-motion.svelte.ts` (each file's imports tell you exactly what to bring; `bun scripts/manifest.ts` generates a `catalog.json` with per-component file lists and transitive shared files).
-2. **Add the theme tokens once.** Paste [`src/lib/theme.css`](./src/lib/theme.css) into your globals CSS after `@import "tailwindcss";` — it carries the beUI palette, dark variant, and the marquee/shimmer animations some components use.
-3. **Install the leaf deps** listed above (only the ones your copied components import).
-4. **(Optional) sound.** Wrap your app in `SoundProvider` from `src/lib/sound-provider.svelte` to mute/scale every component sound app-wide, and pass `sound` to components that support it.
+> Set up beUI Svelte in this project, then install the Button component. Read https://raw.githubusercontent.com/maulanashalihin/beui-svelte/main/skills/beui-svelte/SKILL.md and follow it.
 
-> This repo also ships an agent skill at [`skills/beui-svelte/SKILL.md`](./skills/beui-svelte/SKILL.md) — point your coding agent at it and it will install and wire up components correctly.
+The agent fetches the exact component files (plus the shared dependencies it imports — `ease.ts`, `utils.ts`, hooks, sounds…) from GitHub raw URLs into your `src/lib/` layout, merges the theme tokens from [`src/lib/theme.css`](./src/lib/theme.css) into your globals CSS once, installs only the npm deps that component imports, and typechecks the result. You just review the diff like a pull request. Every component page on the docs site also has a one-click **"Copy prompt for AI agent"** button with the same instructions pre-filled for that component.
 
 ### Examples
 

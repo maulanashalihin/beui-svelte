@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { ArrowRight, Bot, Check, Copy, Search } from 'lucide-svelte';
+	import { ArrowRight, Bot, Check, Search } from 'lucide-svelte';
 	import AnimatedBadge from '$lib/components/motion/animated-badge.svelte';
 	import BeforeAfterSlider from '$lib/components/motion/before-after-slider.svelte';
 	import Button from '$lib/components/motion/button/button-base.svelte';
@@ -65,32 +65,12 @@
 		{ name: 'Sounds', id: 'sounds', text: 'Interface sounds synthesized live with Web Audio — one file each, or the full kit.', href: '/directory?col=sounds' }
 	];
 
-	const INSTALL_SNIPPET = `# 1. Theme tokens, once (after @import "tailwindcss")
-cp src/lib/theme.css src/styles/
-
-# 2. Copy a component with the shared files it imports
-cp -R src/lib/components/motion/button src/lib/
-cp src/lib/ease.ts src/lib/utils.ts src/lib/hooks/use-reduced-motion.svelte.ts src/lib/
-
-# 3. Leaf deps it imports
-bun add lucide-svelte clsx tailwind-merge`;
 	const AGENT_SETUP_PROMPT = `Set up beUI Svelte in this project, then install components on request.
 
 Read the agent skill first and follow it:
 https://raw.githubusercontent.com/maulanashalihin/beui-svelte/main/skills/beui-svelte/SKILL.md
 
 In short: Svelte 5 + TypeScript + Tailwind CSS v4. Merge the theme tokens from src/lib/theme.css into my global CSS once. Components are copy-paste source fetched from https://raw.githubusercontent.com/maulanashalihin/beui-svelte/main/src/<path> — keep the relative folder layout, copy each component's shared files, and install its npm libraries. Each component page also has a ready-made install prompt and an install.json manifest.`;
-
-	let copied = $state(false);
-	async function copyInstall() {
-		try {
-			await navigator.clipboard.writeText(INSTALL_SNIPPET);
-			copied = true;
-			setTimeout(() => (copied = false), 1600);
-		} catch {
-			copied = false;
-		}
-	}
 
 	let agentCopied = $state(false);
 	async function copyAgentPrompt() {
@@ -353,22 +333,10 @@ In short: Svelte 5 + TypeScript + Tailwind CSS v4. Merge the theme tokens from s
 			<summary class="text-sm text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:underline">Preview the setup prompt (agents: read this verbatim)</summary>
 			<pre class="mt-2 max-h-72 overflow-auto rounded-2xl border border-border bg-card p-4 font-mono text-[11px] leading-relaxed whitespace-pre-wrap text-muted-foreground">{AGENT_SETUP_PROMPT}</pre>
 		</details>
-		<div class="mt-8 overflow-hidden rounded-3xl bg-neutral-950 text-neutral-100">
-			<div class="flex items-center justify-between border-b border-white/10 px-5 py-3">
-				<span class="font-mono text-xs text-neutral-400">Terminal — manual, inside a clone of this repo</span>
-				<button
-					type="button"
-					onclick={copyInstall}
-					class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium text-neutral-300 transition-colors hover:bg-white/10 hover:text-white outline-none focus-visible:ring-2 focus-visible:ring-white/40"
-				>
-					{#if copied}<Check class="size-3.5" /> Copied{:else}<Copy class="size-3.5" /> Copy{/if}
-				</button>
-			</div>
-			<pre class="overflow-x-auto px-5 py-5 font-mono text-[13px] leading-relaxed">{INSTALL_SNIPPET}</pre>
-		</div>
-		<p class="mt-4 text-sm text-muted-foreground">
-			Requirements: Svelte 5 with TypeScript, and Tailwind CSS v4. Components import each other by
-			relative path, so keep the copied folder layout intact.
+		<p class="mt-4 max-w-xl text-sm text-muted-foreground">
+			Requirements: Svelte 5 + TypeScript + Tailwind CSS v4 — the agent checks this first. No need
+			to clone this repo: your agent fetches every file from GitHub into your project's
+			<code class="font-mono text-foreground">src/lib/…</code> layout.
 		</p>
 	</section>
 
@@ -415,7 +383,7 @@ In short: Svelte 5 + TypeScript + Tailwind CSS v4. Merge the theme tokens from s
 			<div class="max-w-xs">
 				<p class="text-base font-semibold tracking-tight text-foreground">beUI Svelte</p>
 				<p class="mt-2 text-sm leading-relaxed text-muted-foreground">
-					Animated components for Svelte. Copy the source or install with the skill.
+					Animated components for Svelte. Your agent installs them; the source is yours.
 				</p>
 			</div>
 			<nav class="flex gap-12 text-sm">

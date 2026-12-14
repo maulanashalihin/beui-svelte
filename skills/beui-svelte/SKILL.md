@@ -20,7 +20,7 @@ If any of these is missing, set it up first; do not try to shim around them.
 ## Install procedure
 
 1. **Theme tokens (once per project).** Paste `src/lib/theme.css` from this repo into the project's globals CSS *after* `@import "tailwindcss";`. It defines the beUI palette (`--background`, `--primary`, …), the `.dark` variant (`@custom-variant dark`), and the marquee/shimmer animations.
-2. **Copy the component.** From this repo copy:
+2. **Copy the component.** The user normally has **no clone of this repo** — fetch every file below from `https://raw.githubusercontent.com/maulanashalihin/beui-svelte/main/src/<path>` into the same relative path in their project (or copy from a local clone if one exists). From this repo copy:
    - the component file(s): `src/lib/components/<category>/<name>.svelte` (compound components span sibling files, e.g. `tooltip/tooltip*.svelte`, `select*.svelte`, `tabs*.svelte` — copy the whole set the entry uses);
    - every shared file it imports transitively: `src/lib/ease.ts`, `src/lib/utils.ts` (`cn`), `src/lib/hooks/*.svelte.ts`, `src/lib/sounds/*`, `src/lib/layers.ts`, `src/lib/portal.ts`, etc. Imports are **relative** (`../../ease`, `../tooltip/grace`) — preserve the folder layout so they keep resolving. Never rewrite them to `$lib/...` aliases.
    - Tip: each component page on the docs site serves a machine-readable manifest at `GET /components/<slug>/install.json` (same origin as the page) listing that component's `files` (including sibling component files it imports), transitive `shared` files with contents, and npm `dependencies`. Fetch that first when available. In a clone of this repo, `bun scripts/manifest.ts` generates the same data as `catalog.json`.

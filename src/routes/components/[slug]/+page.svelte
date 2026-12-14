@@ -1064,31 +1064,6 @@
 				<a href="/components/{entry.slug}/install.json" class="font-mono underline underline-offset-2 outline-none hover:text-foreground focus-visible:text-foreground">install.json</a>
 				— every file, shared dependency, and npm package in one fetch.
 			</p>
-			<h3 class="mt-7 text-sm font-medium text-foreground">Manual install</h3>
-			<ol class="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-muted-foreground">
-				<li>Paste <code class="font-mono text-foreground">src/lib/theme.css</code> into your globals CSS once.</li>
-				<li>Copy every file listed below, keeping the folder layout — imports are relative.</li>
-				<li>Copy every shared file listed below that you do not have yet.</li>
-				{#if data.libraries.length > 0}
-					<li>Install: <code class="font-mono text-foreground">{data.libraries.join(' ')}</code></li>
-				{/if}
-			</ol>
-			<div class="mt-4 rounded-2xl border border-border bg-card p-4">
-				<p class="text-xs font-medium tracking-wide text-muted-foreground uppercase">Files to copy</p>
-				<ul class="mt-2 space-y-1 font-mono text-xs break-all text-foreground">
-					{#each data.files as file (file.path)}
-						<li>src/{file.path}</li>
-					{/each}
-				</ul>
-				{#if data.shared.length > 0}
-					<p class="mt-4 text-xs font-medium tracking-wide text-muted-foreground uppercase">Shared files</p>
-					<ul class="mt-2 space-y-1 font-mono text-xs break-all text-muted-foreground">
-						{#each data.shared as f (f)}
-							<li>src/{f}</li>
-						{/each}
-					</ul>
-				{/if}
-			</div>
 		</section>
 
 		{#if data.related.length > 0}
