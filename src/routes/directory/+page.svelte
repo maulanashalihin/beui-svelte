@@ -1,7 +1,6 @@
 <script lang="ts">
 	import { page } from '$app/state';
 	import { ArrowUpRight, Search, X } from 'lucide-svelte';
-	import { untrack } from 'svelte';
 	import entries from '$lib/component-directory.json';
 	import { cn } from '$lib/utils';
 
@@ -31,8 +30,17 @@
 	);
 	const countFor = (id: string) => all.filter((e) => e.collection === id).length;
 
-	let query = $state(untrack(() => page.url.searchParams.get('q') ?? ''));
-	let collection = $state<string>(untrack(() => page.url.searchParams.get('col') ?? 'all'));
+	let query = $state('');
+	let collection = $state<string>('all');
+
+	// Apply ?q= / ?col= on the client after mount (search params are not
+	// available while prerendering the static copy of this page).
+	$effect(() => {
+		const q = page.url.searchParams.get('q');
+		if (q) query = q;
+		const col = page.url.searchParams.get('col');
+		if (col) collection = col;
+	});
 	let searchEl = $state<HTMLInputElement | null>(null);
 
 	const results = $derived.by(() => {

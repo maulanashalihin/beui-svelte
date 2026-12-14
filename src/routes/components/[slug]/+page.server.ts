@@ -2,7 +2,17 @@ import { error } from '@sveltejs/kit';
 import type { PageServerLoad } from './$types';
 import { createHighlighter } from 'shiki';
 import type { Highlighter } from 'shiki';
-import { catalogInfo, entries, findEntry, readSource, resolveComponentDeps } from './_shared';
+import {
+	catalogInfo,
+	entries as allEntries,
+	findEntry,
+	readSourceForSlug,
+	resolveComponentDeps
+} from './_shared';
+
+export function entries() {
+	return allEntries.map((e) => ({ slug: e.slug }));
+}
 
 // Syntax highlighting for the source viewer. The highlighter is created once
 // per server process and rendered HTML is cached per file path; any failure
@@ -44,10 +54,10 @@ async function highlightToHtml(filePath: string, code: string): Promise<string> 
 export const load: PageServerLoad = async ({ params }) => {
 	const entry = findEntry(params.slug);
 	if (!entry) error(404, `Unknown component: ${params.slug}`);
-	const siblings = entries.filter((e) => e.collection === entry.collection);
+	const siblings = allEntries.filter((e) => e.collection === entry.collection);
 	const index = siblings.findIndex((e) => e.slug === entry.slug);
 	const { libraries, shared } = catalogInfo(entry.slug);
-	const allFiles = resolveComponentDeps(readSource(entry), shared);
+	const allFiles = resolveComponentDeps(readSourceForSlug(entry.slug, entry), shared);
 	const files = await Promise.all(
 		allFiles.map(async (file) => ({
 			...file,

@@ -146,8 +146,13 @@ const catalog = JSON.parse(readFileSync(catalogPath, 'utf8')) as { components: C
 const entries = catalog.components
 	.map((c) => {
 		const first = c.files[0]?.path ?? '';
+		// Only treat a shared folder as "the component dir" when it is a
+		// dedicated subfolder (lib/components/<cat>/<name>/…). Loose sibling
+		// files directly in lib/components/<cat>/ must not swallow the whole category.
 		const sameDir =
-			c.files.length > 1 && c.files.every((f) => path.dirname(f.path) === path.dirname(first));
+			c.files.length > 1 &&
+			c.files.every((f) => path.dirname(f.path) === path.dirname(first)) &&
+			path.dirname(first).split(path.sep).length > 3;
 		const src = sameDir ? path.dirname(first) : first;
 		const demo = demoFor(c.slug, c.category, first);
 		return {

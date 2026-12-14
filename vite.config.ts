@@ -1,4 +1,4 @@
-import adapter from '@sveltejs/adapter-auto';
+import adapter from '@sveltejs/adapter-static';
 import { sveltekit } from '@sveltejs/kit/vite';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig } from 'vite';
@@ -16,10 +16,25 @@ export default defineConfig({
 					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
 			},
 
-			// adapter-auto only supports some environments, see https://svelte.dev/docs/kit/adapter-auto for a list.
-			// If your environment is not supported, or you settled on a specific environment, switch out the adapter.
-			// See https://svelte.dev/docs/kit/adapters for more information about adapters.
-			adapter: adapter()
+			// Fully static output (public pages prerendered) for Cloudflare Pages;
+			// 200.html is the SPA fallback for the internal playground routes.
+			adapter: adapter({ fallback: '200.html' }),
+			prerender: {
+				// A few live previews link to legacy paths (e.g. /components/motion
+				// inside the not-found demo). Warn and skip instead of failing.
+				handleHttpError: ({ status, path }) => {
+					if (status === 404) {
+						console.warn(`prerender: skipping dead link ${path} (404)`);
+						return;
+					}
+					throw new Error(`prerender failed: ${status} ${path}`);
+				},
+				// Some demo previews link to #anchors that don't exist on the
+				// target page; warn and continue instead of failing the build.
+				handleMissingId: ({ path, id }) => {
+					console.warn(`prerender: skipping missing id #${id} on ${path}`);
+				}
+			}
 		})
 	]
 });

@@ -41,6 +41,7 @@ export type SourceFile = { path: string; content: string };
 type CatalogComponent = {
 	slug: string;
 	libraries?: string[];
+	files?: Array<{ path: string }>;
 	shared?: Array<{ path: string }>;
 };
 
@@ -91,19 +92,41 @@ function sanitizeLibraries(libraries: string[]): string[] {
 	return [...new Set(valid)];
 }
 
-export function catalogInfo(slug: string): { libraries: string[]; shared: string[] } {
+function loadCatalogComponent(slug: string): CatalogComponent | undefined {
 	try {
 		const catalog = JSON.parse(
 			readFileSync(path.join(process.cwd(), 'catalog.json'), 'utf8')
 		) as { components: CatalogComponent[] };
-		const found = catalog.components.find((c) => c.slug === slug);
-		return {
-			libraries: sanitizeLibraries(found?.libraries ?? []),
-			shared: (found?.shared ?? []).map((f) => f.path)
-		};
+		return catalog.components.find((c) => c.slug === slug);
 	} catch {
-		return { libraries: [], shared: [] };
+		return undefined;
 	}
+}
+
+export function catalogInfo(slug: string): { libraries: string[]; shared: string[] } {
+	const found = loadCatalogComponent(slug);
+	return {
+		libraries: sanitizeLibraries(found?.libraries ?? []),
+		shared: (found?.shared ?? []).map((f) => f.path)
+	};
+}
+
+// The catalog's per-component file list is authoritative. Directory entries
+// only carry a best-effort src path (a whole folder for multi-file groups),
+// and walking that folder can pull in hundreds of unrelated files — so read
+// the catalog list first and fall back to the walk only when it is missing.
+export function readSourceForSlug(slug: string, entry: DirEntry): SourceFile[] {
+	const found = loadCatalogComponent(slug);
+	if (found && found.files && found.files.length > 0) {
+		const files: SourceFile[] = [];
+		for (const f of found.files) {
+			if (!/\.(svelte|ts)$/.test(f.path)) continue;
+			const content = readLibFile(f.path);
+			if (content !== null) files.push({ path: f.path, content });
+		}
+		if (files.length > 0) return files;
+	}
+	return readSource(entry);
 }
 
 function withoutExtension(p: string): string {

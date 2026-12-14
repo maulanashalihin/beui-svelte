@@ -1884,8 +1884,8 @@
     "collection": "components",
     "title": "Expandable Control",
     "category": "motion",
-    "src": "lib/components/motion",
-    "srcIsDir": true,
+    "src": "lib/components/motion/expandable-button.svelte",
+    "srcIsDir": false,
     "demo": "/playground/button-variants",
     "demoLabel": "Button variants"
   },
@@ -2544,8 +2544,8 @@
     "collection": "components",
     "title": "Radio",
     "category": "motion",
-    "src": "lib/components/motion",
-    "srcIsDir": true,
+    "src": "lib/components/motion/radio-group.svelte",
+    "srcIsDir": false,
     "demo": "/playground/form",
     "demoLabel": "Form primitives"
   },

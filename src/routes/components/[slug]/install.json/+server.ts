@@ -1,6 +1,19 @@
 import { error, json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
-import { catalogInfo, findEntry, readLibFile, readSource, resolveComponentDeps } from '../_shared';
+import {
+	catalogInfo,
+	entries as allEntries,
+	findEntry,
+	readLibFile,
+	readSourceForSlug,
+	resolveComponentDeps
+} from '../_shared';
+
+export const prerender = true;
+
+export function entries() {
+	return allEntries.map((e) => ({ slug: e.slug }));
+}
 
 const RAW_BASE = 'https://raw.githubusercontent.com/maulanashalihin/beui-svelte/main/src';
 const REPO = 'https://github.com/maulanashalihin/beui-svelte';
@@ -15,7 +28,7 @@ export const GET: RequestHandler = ({ params }) => {
 	const entry = findEntry(params.slug);
 	if (!entry) error(404, `Unknown component: ${params.slug}`);
 	const { libraries, shared } = catalogInfo(entry.slug);
-	const files = resolveComponentDeps(readSource(entry), shared);
+	const files = resolveComponentDeps(readSourceForSlug(entry.slug, entry), shared);
 	const toFile = (rel: string, content: string | null) => ({
 		path: `src/${rel}`,
 		raw: `${RAW_BASE}/${rel}`,
