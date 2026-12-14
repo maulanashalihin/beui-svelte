@@ -202,14 +202,14 @@
 					)}
 					style="--delay: {props.reduce ? 0 : 0.3 + r * rowStep}s; --from-y: -4px; --to-y: {baseY - 3 - pileIndex * 3.5 - rowY(r)}px; --to-x: {33 + pileIndex * 2}px; --rot: {pileIndex % 2 ? -3 : 4}deg; transform-box: fill-box; transform-origin: center;"
 				>
+					<!-- Your cash-out row stays blue even when it is among the rows
+						that topple, as it does on the big tower. -->
 					<rect
 						x={rowX}
 						y={rowY(r)}
 						width={rowW}
 						height="3"
 						rx="1"
-						<!-- Your cash-out row stays blue even when it is among the rows
-							that topple, as it does on the big tower. -->
 						class={cn(
 							isCashRow
 								? 'fill-primary'

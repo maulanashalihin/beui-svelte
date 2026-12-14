@@ -14,7 +14,7 @@ export interface InViewOptions {
  * The getter is re-read when the element binding changes; `once` stops
  * observing after the first entry.
  */
-export function useInView(element: () => HTMLElement | null, options: InViewOptions = {}) {
+export function useInView(element: () => Element | null, options: InViewOptions = {}) {
 	const { once = true, amount = 0.6, margin, root } = options;
 	let inView = $state(false);
 
