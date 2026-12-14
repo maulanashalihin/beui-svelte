@@ -1,5 +1,8 @@
 <script lang="ts">
-	import { ArrowLeft, ArrowRight, ArrowUpRight, Check, Copy } from 'lucide-svelte';
+	import { ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronRight, Copy, Search, X } from 'lucide-svelte';
+	import { untrack, tick } from 'svelte';
+	import { goto } from '$app/navigation';
+	import directoryEntries from '$lib/component-directory.json';
 	import AnimatedBadge from '$lib/components/motion/animated-badge.svelte';
 	import AnimatedNumber from '$lib/components/motion/animated-number.svelte';
 	import AvatarGroup from '$lib/components/motion/avatar-group.svelte';
@@ -144,6 +147,83 @@
 	const githubUrl = $derived(
 		`https://github.com/maulanashalihin/beui-svelte/${entry.srcIsDir ? 'tree' : 'blob'}/main/src/${entry.src}`
 	);
+
+	// Sidebar navigation: every component grouped by collection, so readers
+	// can hop straight to another component without returning to /directory.
+	type NavEntry = { slug: string; collection: string; title: string };
+	const NAV_COLLECTIONS: Array<{ id: string; label: string }> = [
+		{ id: 'components', label: 'Components' },
+		{ id: 'blocks', label: 'Blocks' },
+		{ id: 'charts', label: 'Charts' },
+		{ id: 'casino', label: 'Casino' },
+		{ id: 'micro', label: 'Micro-interactions' },
+		{ id: 'agents', label: 'AI agents' },
+		{ id: 'sounds', label: 'Sounds' }
+	];
+	const navEntries = directoryEntries as NavEntry[];
+	let navQuery = $state('');
+	let navOpenMobile = $state(false);
+	let navSearchEl = $state<HTMLInputElement | null>(null);
+	let navScrollEl = $state<HTMLElement | null>(null);
+	let openCollections = $state<ReadonlySet<string>>(untrack(() => new Set([entry.collection])));
+
+	const searching = $derived(navQuery.trim().length > 0);
+	const navGroups = $derived.by(() => {
+		const q = navQuery.trim().toLowerCase().replace(/[-_]+/g, ' ');
+		return NAV_COLLECTIONS.map((col) => {
+			const items = navEntries.filter((e) => {
+				if (e.collection !== col.id) return false;
+				if (!q) return true;
+				const haystack = `${e.slug} ${e.title} ${col.label}`.toLowerCase().replace(/[-_]+/g, ' ');
+				return q.split(/\s+/).every((word) => haystack.includes(word));
+			});
+			return { ...col, items, open: searching || openCollections.has(col.id) };
+		}).filter((g) => g.items.length > 0);
+	});
+	const navFirstMatch = $derived(navGroups[0]?.items[0] ?? null);
+
+	function toggleCollection(id: string) {
+		if (searching) return;
+		const next = new Set(openCollections);
+		if (next.has(id)) next.delete(id);
+		else next.add(id);
+		openCollections = next;
+	}
+
+	// Keep the current collection expanded and the active link scrolled into
+	// view inside the sidebar — without scrolling the page itself.
+	$effect(() => {
+		void entry.slug;
+		navQuery = '';
+		if (!openCollections.has(entry.collection)) {
+			openCollections = new Set([...openCollections, entry.collection]);
+		}
+		requestAnimationFrame(() => {
+			const link = navScrollEl?.querySelector<HTMLElement>(`[data-nav-slug="${entry.slug}"]`);
+			if (!link || !navScrollEl) return;
+			const c = navScrollEl.getBoundingClientRect();
+			const r = link.getBoundingClientRect();
+			navScrollEl.scrollTop += r.top - c.top - c.height / 2 + r.height / 2;
+		});
+	});
+
+	function onNavKey(event: KeyboardEvent) {
+		const target = event.target as HTMLElement | null;
+		if (
+			event.key === '/' &&
+			target !== navSearchEl &&
+			target?.tagName !== 'INPUT' &&
+			target?.tagName !== 'TEXTAREA' &&
+			!target?.isContentEditable
+		) {
+			event.preventDefault();
+			navOpenMobile = true;
+			void tick().then(() => navSearchEl?.focus());
+		}
+	}
+	function submitNavSearch() {
+		if (navFirstMatch) void goto(`/components/${navFirstMatch.slug}`);
+	}
 
 	let activeFile = $state(0);
 	$effect(() => {
@@ -706,10 +786,111 @@
 	{/if}
 {/snippet}
 
+<svelte:window onkeydown={onNavKey} />
 <svelte:head>
 	<title>{entry.title} — beUI Svelte</title>
 </svelte:head>
 
+<div class="grid items-start gap-8 lg:grid-cols-[280px_minmax(0,1fr)] xl:gap-12">
+	<!-- Component sidebar: switch components without going back to /directory -->
+	<aside class="lg:sticky lg:top-6 lg:h-[calc(100dvh-3rem)]" aria-label="Component navigation">
+		<button
+			type="button"
+			aria-expanded={navOpenMobile}
+			onclick={() => (navOpenMobile = !navOpenMobile)}
+			class="flex w-full items-center gap-2 rounded-full border border-border bg-card px-4 py-2.5 text-sm font-medium text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring lg:hidden"
+		>
+			Browse components
+			<span class="min-w-0 flex-1 truncate text-left text-muted-foreground">{entry.title}</span>
+			<ChevronRight class={cn('size-4 shrink-0 transition-transform duration-150', navOpenMobile && 'rotate-90')} />
+		</button>
+		<div class={cn('mt-3 lg:mt-0 lg:h-full', navOpenMobile ? 'block' : 'hidden lg:block')}>
+			<nav
+				aria-label="All components"
+				bind:this={navScrollEl}
+				class="max-h-[70dvh] overflow-y-auto pb-6 [scrollbar-width:thin] lg:h-full lg:max-h-none lg:border-r lg:border-border lg:pr-5"
+			>
+				<div class="sticky top-0 z-10 bg-background pb-3">
+					<p class="text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase">Components</p>
+					<div class="relative mt-3">
+						<Search class="pointer-events-none absolute top-1/2 left-3 size-3.5 -translate-y-1/2 text-muted-foreground" />
+						<input
+							bind:this={navSearchEl}
+							bind:value={navQuery}
+							type="search"
+							placeholder="Search…  ( / )"
+							aria-label="Search components"
+							onkeydown={(event) => {
+								if (event.key === 'Enter') {
+									event.preventDefault();
+									submitNavSearch();
+								} else if (event.key === 'Escape') {
+									navQuery = '';
+								}
+							}}
+							class="h-9 w-full rounded-full border border-border bg-card pr-8 pl-9 text-sm text-foreground outline-none placeholder:text-muted-foreground/70 focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-search-cancel-button]:hidden"
+						/>
+						{#if navQuery}
+							<button
+								type="button"
+								aria-label="Clear search"
+								onclick={() => {
+									navQuery = '';
+									navSearchEl?.focus();
+								}}
+								class="absolute top-1/2 right-2 grid size-6 -translate-y-1/2 place-items-center rounded-full text-muted-foreground transition-colors outline-none hover:bg-muted hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+							>
+								<X class="size-3.5" />
+							</button>
+						{/if}
+					</div>
+				</div>
+				{#each navGroups as group (group.id)}
+					<section class="mt-4">
+						<h3>
+							<button
+								type="button"
+								aria-expanded={group.open}
+								onclick={() => toggleCollection(group.id)}
+								class="flex w-full items-center gap-1.5 rounded-md py-1 text-left text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+							>
+								<ChevronRight class={cn('size-3.5 shrink-0 transition-transform duration-150', group.open && 'rotate-90')} />
+								{group.label}
+								<span class="ml-auto font-normal tabular-nums normal-case">{group.items.length}</span>
+							</button>
+						</h3>
+						{#if group.open}
+							<ul class="mt-1 space-y-0.5">
+								{#each group.items as item (item.slug)}
+									<li>
+										<a
+											href="/components/{item.slug}"
+											data-nav-slug={item.slug}
+											aria-current={item.slug === entry.slug ? 'page' : undefined}
+											onclick={() => (navOpenMobile = false)}
+											class={cn(
+												'block truncate rounded-lg px-2.5 py-1.5 text-sm transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring',
+												item.slug === entry.slug
+													? 'bg-muted font-medium text-foreground'
+													: 'text-muted-foreground hover:bg-muted/60 hover:text-foreground'
+											)}
+										>
+											{item.title}
+										</a>
+									</li>
+								{/each}
+							</ul>
+						{/if}
+					</section>
+				{/each}
+				{#if navGroups.length === 0}
+					<p class="mt-4 text-sm text-muted-foreground">No component matches “{navQuery}”.</p>
+				{/if}
+			</nav>
+		</div>
+	</aside>
+
+	<div class="min-w-0">
 <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
 	<a href="/directory" class="transition-colors outline-none hover:text-foreground focus-visible:underline">Directory</a>
 	<span aria-hidden="true">/</span>
@@ -890,3 +1071,5 @@
 		</a>
 	{/if}
 </nav>
+	</div>
+</div>

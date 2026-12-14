@@ -11,6 +11,8 @@
 			page.url.pathname.startsWith('/directory') ||
 			page.url.pathname.startsWith('/components/')
 	);
+	// Component pages carry a sidebar, so they get a wider docs-style shell.
+	const isComponentPage = $derived(page.url.pathname.startsWith('/components/'));
 
 	// Initial value mirrors the no-FOUC boot script in app.html, which already
 	// applied the stored/OS theme to <html> before first paint.
@@ -35,7 +37,7 @@
 	});
 </script>
 
-<div class="mx-auto min-h-screen w-full px-6 {isHome ? 'max-w-6xl' : 'max-w-3xl'} py-10">
+<div class="mx-auto min-h-screen w-full px-6 {isComponentPage ? 'max-w-[1480px]' : isHome ? 'max-w-6xl' : 'max-w-3xl'} py-10">
 	<header class="mb-10 flex flex-wrap items-center gap-x-6 gap-y-2">
 		<a href="/" class="text-base font-semibold tracking-tight text-foreground">beUI Svelte</a>
 		<nav class="flex flex-wrap items-center gap-x-4 gap-y-1 text-sm text-muted-foreground">
