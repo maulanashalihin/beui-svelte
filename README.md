@@ -5,11 +5,19 @@ Distribusi sama seperti versi React & React Native: **copy-paste source**
 via registry — bukan npm package. Repo ini adalah sumbernya; situs beUI
 menyinkronkannya menjadi catalog + endpoint `/svelte/r/*`.
 
-Status: **Phase 1 (spike) selesai — menunggu evaluasi.** Terport & terverifikasi
-visual (playwright-cli) + `svelte-check` bersih: `button` (base & link),
-`tooltip` (compound + shorthand), `action-swap` (blur/roll + roll wrappers).
+Status: **Portasi penuh berjalan** — spike Phase 1 lolos evaluasi dan semua
+kategori sedang diport (205 slug registry React). Sudah terport & terverifikasi
+visual (playwright-cli): fondasi Phase 2 lengkap (layers, focus trap/modal
+scope, scroll-lock, row cursor, presence, i18n messages, sound system 48 suara),
+button family + action buttons, tooltip, action-swap, text/number group,
+form primitives (switch/checkbox/radio/select/input), slider family +
+wheel-picker + OTP, micro-interactions (28), tabs/collapsible/bouncy-accordion/
+pagination/theme-toggle, layout family (card/alert/avatar/aspect/marquee/tilt),
+popover + dropdown, dialogs/drawer/bottom-sheet/context-menu, expandable
+controls, color selector, loader (17 varian), shader background, scroll group
+(Lenis), liquid + adaptive stepper, shared-layout-bg, before/after.
 Portabilitas terbukti dua arah: playground SvelteKit **dan** build+runtime di
-proyek dummy Vite + Svelte SPA non-Kit (`bun run check:portable` = 27 file).
+proyek dummy Vite + Svelte SPA non-Kit (`bun run check:portable`).
 
 Perbedaan spike yang disengaja (ditutup di Phase 2, bukan lupa):
 
