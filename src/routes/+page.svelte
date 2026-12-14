@@ -1,63 +1,347 @@
 <script lang="ts">
-	const demos = [
-		{ href: '/playground/button', title: 'Button', text: 'Base button: variants, sizes, press spring, ripple, sound.' },
-		{ href: '/playground/tooltip', title: 'Tooltip', text: 'Grace corridor, warm toolbar timing, keyboard focus, arrow.' },
-		{ href: '/playground/action-swap-roll', title: 'Action swap roll', text: 'Label and icon roll between states; width glides on a spring.' },
-		{ href: '/playground/button-variants', title: 'Button variants', text: 'Stateful, magnetic, metallic, expanding arrow.' },
-		{ href: '/playground/action-buttons', title: 'Hold & slide actions', text: 'Press-and-hold fill, slide-to-confirm.' },
-		{ href: '/playground/text-and-numbers', title: 'Text & numbers', text: 'Reveal, scramble, chromatic, tickers, digit swap, badge.' },
-		{ href: '/playground/form', title: 'Form primitives', text: 'Switch, checkbox, radio group, select, input.' },
-		{ href: '/playground/sliders', title: 'Range sliders', text: 'Stepped, fluid, wave, bubble, ruler, inline — with ticks.' },
-		{ href: '/playground/wheel-otp', title: 'Wheel picker & OTP', text: '3D drum picker and passcode slots.' },
-		{ href: '/playground/navigation', title: 'Navigation', text: 'Tabs (pill/segment/underline/overflow), pagination, collapsible, theme toggle.' },
-		{ href: '/playground/layout', title: 'Layout blocks', text: 'Card, alert, avatar group, aspect ratio, marquee, tilt.' },
-		{ href: '/playground/popover-dropdown', title: 'Popover & dropdown', text: 'Gooey + morph popovers, full dropdown menu.' },
-		{ href: '/playground/dialogs', title: 'Dialogs', text: 'Context menu, morphing/center modals, bottom sheet, drawer.' },
-		{ href: '/playground/micro-a', title: 'Micro-interactions A', text: 'Like, bookmark, upvote, copy, follow, stars, add-to-cart.' },
-		{ href: '/playground/micro-b', title: 'Micro buttons B', text: 'Delete, download, send, refresh, share, mute, lock.' },
-		{ href: '/playground/micro-c', title: 'Micro buttons C', text: 'Pin, clap, task check, password reveal, resend, back-to-top.' },
-		{ href: '/playground/micro-d', title: 'Micro D', text: 'Text morph, message/status icons, poll, bell, reactions, confetti.' },
-		{ href: '/playground/more', title: 'More', text: 'Color selector, expandable controls, loaders, shader, scroll group.' },
-		{ href: '/playground/stepper-shared', title: 'Stepper & shared bg', text: 'Liquid adaptive stepper, shared pill background, before/after.' },
-		{ href: '/playground/charts-a', title: 'Charts A', text: 'XY foundation: sparkline, line, bar, donut, status bar.' },
-		{ href: '/playground/charts-b', title: 'Charts B', text: 'Sankey, treemap, candlestick, calendars, order book and more.' },
-		{ href: '/playground/agents-a', title: 'Agents A', text: 'Messages, prompt input, citations, streaming, tool results.' },
-		{ href: '/playground/agents-b', title: 'Agents B', text: 'Voice orb/note, approvals, activity, AI sidebar, chat app.' },
-		{ href: '/playground/casino', title: 'Casino games', text: 'Crash plane/balloon/tower, mines, plinko, slide.' },
-		{ href: '/playground/combobox', title: 'Combobox & breadcrumb', text: 'Combobox, multi-select, morph select, collapsing breadcrumb.' },
-		{ href: '/playground/sidebars', title: 'Sidebars', text: 'Animated sidebar family and bounce sidebar.' },
-		{ href: '/playground/dock-tree', title: 'Dock, tree & rail', text: 'Magnifying dock, keyboard file tree, preview rail.' },
-		{ href: '/playground/blocks-a', title: 'Blocks A', text: 'Dynamic island, command palette, morphing search/tabs, action bars.' },
-		{ href: '/playground/blocks-b', title: 'Blocks B', text: 'Swipe deck/list, notification stack, masonry, folders.' },
-		{ href: '/playground/blocks-c', title: 'Blocks C', text: 'Multi-chain swap, wallet card, signup, feedback, 404s.' },
-		{ href: '/playground/blocks-d', title: 'Blocks D', text: 'Card dealer, bloom menu, knockout, scheduler, flight map, markets, uploads.' },
-		{ href: '/playground/timeline', title: 'Timeline', text: 'Draggable release timeline with cables and year parallax.' },
-		{ href: '/playground/qr-wave', title: 'QR & wave reveal', text: 'Animated QR variants and lens reveal transitions.' },
-		{ href: '/playground/pickers', title: 'Pickers', text: 'Color picker, date range picker, cylinder carousel, pull-to-refresh.' },
-		{ href: '/playground/table-toast', title: 'Table & toasts', text: 'Virtualized data table (10k rows) and morphing toast island.' },
-		{ href: '/playground/motion-big', title: 'Big motion', text: 'Bookshelf, arc picker, sortable list, image viewer lightbox.' },
-		{ href: '/playground/chips', title: 'Morphing search chips', text: 'Filter chips inside a glass search bar.' },
-		{ href: '/playground/sounds', title: 'Sounds', text: 'All 49 synthesized sounds with mute + volume.' }
+	import { ArrowRight, Check, Copy } from 'lucide-svelte';
+	import AnimatedBadge from '$lib/components/motion/animated-badge.svelte';
+	import BeforeAfterSlider from '$lib/components/motion/before-after-slider.svelte';
+	import Button from '$lib/components/motion/button/button-base.svelte';
+	import ButtonLink from '$lib/components/motion/button/button-link.svelte';
+	import ColorSelector from '$lib/components/motion/color-selector.svelte';
+	import ColorSelectorItem from '$lib/components/motion/color-selector-item.svelte';
+	import ColorSelectorList from '$lib/components/motion/color-selector-list.svelte';
+	import LikeButton from '$lib/components/motion/like-button.svelte';
+	import Loader from '$lib/components/motion/loader.svelte';
+	import OTPInput from '$lib/components/motion/otp-input.svelte';
+	import RangeSliderWave from '$lib/components/motion/range-slider-wave.svelte';
+	import Sparkline from '$lib/components/charts/sparkline.svelte';
+	import StarRating from '$lib/components/motion/star-rating.svelte';
+	import Switch from '$lib/components/motion/switch.svelte';
+	import Tabs from '$lib/components/motion/tabs.svelte';
+	import TabsList from '$lib/components/motion/tabs-list.svelte';
+	import TabsTrigger from '$lib/components/motion/tabs-trigger.svelte';
+	import WheelPicker from '$lib/components/motion/wheel-picker.svelte';
+	import SoundProvider from '$lib/sound-provider.svelte';
+	import { cn } from '$lib/utils';
+
+	type Tag = 'all' | 'hover' | 'press' | 'drag' | 'type' | 'loading' | 'sound';
+	const FILTERS: Array<{ id: Tag; label: string }> = [
+		{ id: 'all', label: 'All' },
+		{ id: 'hover', label: 'Hover' },
+		{ id: 'press', label: 'Press' },
+		{ id: 'drag', label: 'Drag' },
+		{ id: 'type', label: 'Type' },
+		{ id: 'loading', label: 'Loading' },
+		{ id: 'sound', label: 'Sound' }
+	];
+	let filter = $state<Tag>('all');
+
+	type Tile = { id: string; title: string; href: string; tags: Tag[] };
+	const TILES: Tile[] = [
+		{ id: 'button', title: 'Button', href: '/playground/button', tags: ['press'] },
+		{ id: 'tabs', title: 'Tabs', href: '/playground/navigation', tags: ['press', 'hover'] },
+		{ id: 'sparkline', title: 'Sparkline', href: '/playground/charts-a', tags: ['hover'] },
+		{ id: 'wave', title: 'Wave slider', href: '/playground/sliders', tags: ['drag', 'sound'] },
+		{ id: 'wheel', title: 'Wheel picker', href: '/playground/wheel-otp', tags: ['drag'] },
+		{ id: 'otp', title: 'OTP input', href: '/playground/wheel-otp', tags: ['type'] },
+		{ id: 'like', title: 'Like button', href: '/playground/micro-a', tags: ['press', 'sound'] },
+		{ id: 'stars', title: 'Star rating', href: '/playground/micro-a', tags: ['hover', 'press'] },
+		{ id: 'colors', title: 'Color selector', href: '/playground/more', tags: ['press'] },
+		{ id: 'loader', title: 'Loader', href: '/playground/more', tags: ['loading'] },
+		{ id: 'switch', title: 'Switch', href: '/playground/form', tags: ['press', 'sound'] },
+		{ id: 'beforeafter', title: 'Before / after', href: '/playground/stepper-shared', tags: ['drag'] }
+	];
+	const visibleTiles = $derived(
+		filter === 'all' ? TILES : TILES.filter((tile) => tile.tags.includes(filter))
+	);
+
+	const CATEGORIES = [
+		{ name: 'Components', count: '61 pages', text: 'Buttons, tabs, overlays, pickers, sidebars and everyday primitives.', href: '/playground/motion-big' },
+		{ name: 'Blocks', count: '26 pages', text: 'Command palette, swap, wallet, dynamic island, swipe decks and composed widgets.', href: '/playground/blocks-a' },
+		{ name: 'Charts', count: '17 charts', text: 'Line, bar, sankey, treemap, calendars and financial visualizations on a shared xy foundation.', href: '/playground/charts-a' },
+		{ name: 'Casino', count: '4 games', text: 'Crash (plane, balloon, tower), Mines, Plinko and Slide — with synthesized sound.', href: '/playground/casino' },
+		{ name: 'Micro-interactions', count: '28 controls', text: 'Like, clap, send, share, reactions and other small animated controls.', href: '/playground/micro-a' },
+		{ name: 'AI agents', count: '20 components', text: 'Chat shells, prompt inputs, approvals, streaming activity and voice.', href: '/playground/agents-a' },
+		{ name: 'Sounds', count: '48 sounds', text: 'Interface sounds synthesized live with Web Audio — one file each, or the full kit.', href: '/playground/sounds' }
+	];
+
+	const INSTALL_SNIPPET = `# 1. Theme tokens, once (after @import "tailwindcss")
+cp src/lib/theme.css src/styles/
+
+# 2. Copy a component with the shared files it imports
+cp -R src/lib/components/motion/button src/lib/
+cp src/lib/ease.ts src/lib/utils.ts src/lib/hooks/use-reduced-motion.svelte.ts src/lib/
+
+# 3. Leaf deps it imports
+bun add lucide-svelte clsx tailwind-merge`;
+	let copied = $state(false);
+	async function copyInstall() {
+		try {
+			await navigator.clipboard.writeText(INSTALL_SNIPPET);
+			copied = true;
+			setTimeout(() => (copied = false), 1600);
+		} catch {
+			copied = false;
+		}
+	}
+
+	// Tile demo state
+	let liked = $state(false);
+	let stars = $state(3);
+	let switched = $state(true);
+	let wave = $state(55);
+	let month = $state('June');
+	let otp = $state('');
+	let color = $state('#6e56cf');
+	const MONTHS = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+	const SPARK = [3, 5, 4, 6, 5, 8, 7, 9, 8, 10, 9, 12, 11, 13, 12, 14];
+	const SWATCHES = [
+		{ value: '#e5484d', label: 'Red' },
+		{ value: '#30a46c', label: 'Green' },
+		{ value: '#0090ff', label: 'Blue' },
+		{ value: '#6e56cf', label: 'Violet' },
+		{ value: '#d6409f', label: 'Pink' }
 	];
 </script>
 
-<h1 class="text-3xl font-semibold tracking-tight">Playground</h1>
-<p class="mt-3 max-w-xl text-sm leading-6 text-neutral-600">
-	SvelteKit app for developing beUI Svelte components. Only components under
-	<code class="rounded bg-neutral-100 px-1 py-0.5 text-xs">src/lib/components</code>
-	(plus their shared <code class="rounded bg-neutral-100 px-1 py-0.5 text-xs">src/lib</code> files) are
-	shipped to user projects; these routes are demo-only.
-</p>
-<ul class="mt-8 grid gap-3">
-	{#each demos as demo}
-		<li>
-			<a
-				href={demo.href}
-				class="block rounded-2xl border border-neutral-200 p-5 transition-colors hover:border-neutral-400"
+{#snippet beforePanel()}
+	<div class="h-full w-full bg-[repeating-linear-gradient(45deg,#d4d4d8_0_14px,#e4e4e7_14px_28px)]"></div>
+{/snippet}
+{#snippet afterPanel()}
+	<div class="h-full w-full bg-[repeating-linear-gradient(45deg,#6366f1_0_14px,#a5b4fc_14px_28px)]"></div>
+{/snippet}
+
+<SoundProvider>
+	<!-- Hero -->
+	<section class="flex flex-col items-center pt-6 pb-10 text-center sm:pt-10">
+		<AnimatedBadge status="success" size="sm">243 components · Svelte 5</AnimatedBadge>
+		<h1 class="mt-6 max-w-2xl text-5xl leading-[1.05] font-semibold tracking-[-0.03em] text-foreground sm:text-6xl">
+			Animated components for Svelte
+		</h1>
+		<p class="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">
+			Copy-paste components built with springs and Tailwind CSS. Install one and the source is yours.
+		</p>
+		<div class="mt-8 flex flex-wrap items-center justify-center gap-3">
+			<ButtonLink href="#wall" variant="primary" size="lg">
+				Browse components
+				<ArrowRight class="size-4" />
+			</ButtonLink>
+			<ButtonLink
+				href="https://github.com/maulanashalihin/be-ui-svelte"
+				target="_blank"
+				rel="noreferrer"
+				variant="outline"
+				size="lg"
 			>
-				<span class="block text-base font-medium">{demo.title}</span>
-				<span class="mt-1 block text-sm text-neutral-500">{demo.text}</span>
+				GitHub
+				<ArrowRight class="size-4" />
+			</ButtonLink>
+		</div>
+		<p class="mt-6 text-sm text-muted-foreground">
+			Works in SvelteKit, Vite + Svelte, and any Svelte 5 project
+		</p>
+	</section>
+
+	<!-- Live wall -->
+	<section id="wall" class="scroll-mt-10">
+		<div class="flex flex-wrap items-end justify-between gap-4">
+			<div>
+				<h2 class="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+					Play with it. Every tile is the real component, running live.
+				</h2>
+			</div>
+			<a href="/playground/button" class="inline-flex items-center gap-1 text-sm font-medium text-foreground hover:underline">
+				Browse all playgrounds
+				<ArrowRight class="size-3.5" />
 			</a>
-		</li>
-	{/each}
-</ul>
+		</div>
+
+		<div class="mt-6 flex flex-wrap gap-1.5" role="group" aria-label="Filter tiles by interaction">
+			{#each FILTERS as f (f.id)}
+				<button
+					type="button"
+					aria-pressed={filter === f.id}
+					onclick={() => (filter = f.id)}
+					class={cn(
+						'rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring',
+						filter === f.id
+							? 'bg-primary text-primary-foreground'
+							: 'bg-muted text-muted-foreground hover:text-foreground'
+					)}
+				>
+					{f.label}
+				</button>
+			{/each}
+		</div>
+
+		<div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+			{#each visibleTiles as tile (tile.id)}
+				<article
+					class="group flex min-h-44 flex-col overflow-hidden rounded-3xl border border-border bg-card transition-colors hover:border-border-strong"
+				>
+					<div class="flex items-center justify-between px-5 pt-4">
+						<a href={tile.href} class="text-sm font-medium text-foreground outline-none focus-visible:underline">
+							{tile.title}
+						</a>
+						<ArrowRight class="size-3.5 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
+					</div>
+					<div class="grid flex-1 place-items-center px-5 py-5">
+						{#if tile.id === 'button'}
+							<div class="flex gap-2">
+								<Button variant="primary" size="sm">Continue <ArrowRight class="size-3.5" /></Button>
+								<Button variant="secondary" size="sm">Cancel</Button>
+							</div>
+						{:else if tile.id === 'tabs'}
+							<Tabs defaultValue="overview" variant="pill">
+								<TabsList>
+									<TabsTrigger value="overview">Overview</TabsTrigger>
+									<TabsTrigger value="activity">Activity</TabsTrigger>
+									<TabsTrigger value="settings">Settings</TabsTrigger>
+								</TabsList>
+							</Tabs>
+						{:else if tile.id === 'sparkline'}
+							<div class="w-full max-w-56">
+								<Sparkline data={SPARK} label="Revenue, last 16 days" variant="area" interactive height={56} />
+							</div>
+						{:else if tile.id === 'wave'}
+							<div class="w-full max-w-56">
+								<RangeSliderWave bind:value={wave} sound aria-label="Wave volume" bars={24} />
+							</div>
+						{:else if tile.id === 'wheel'}
+							<WheelPicker options={MONTHS} bind:value={month} aria-label="Month" class="w-36" />
+						{:else if tile.id === 'otp'}
+							<OTPInput length={4} bind:value={otp} aria-label="Demo passcode" />
+						{:else if tile.id === 'like'}
+							<LikeButton bind:liked count={128} sound />
+						{:else if tile.id === 'stars'}
+							<StarRating bind:value={stars} size={28} />
+						{:else if tile.id === 'colors'}
+							<ColorSelector bind:value={color} name="wall-color">
+								<ColorSelectorList>
+									{#each SWATCHES as s (s.value)}
+										<ColorSelectorItem value={s.value} color={s.value} label={s.label} />
+									{/each}
+								</ColorSelectorList>
+							</ColorSelector>
+						{:else if tile.id === 'loader'}
+							<Loader variant="morph" size={44} />
+						{:else if tile.id === 'switch'}
+							<Switch bind:checked={switched} label="Notifications" sound />
+						{:else if tile.id === 'beforeafter'}
+							<div class="w-full max-w-64">
+								<BeforeAfterSlider before={beforePanel} after={afterPanel} showLabels={false} hint={false} />
+							</div>
+						{/if}
+					</div>
+				</article>
+			{/each}
+		</div>
+	</section>
+
+	<!-- Categories -->
+	<section class="mt-20">
+		<h2 class="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">The whole library</h2>
+		<p class="mt-3 max-w-xl text-muted-foreground">
+			Seven collections, one motion language. Every page on beui.dev has a Svelte twin here.
+		</p>
+		<div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+			{#each CATEGORIES as cat (cat.name)}
+				<a
+					href={cat.href}
+					class="group rounded-3xl border border-border bg-card p-6 transition-colors hover:border-border-strong outline-none focus-visible:ring-2 focus-visible:ring-ring"
+				>
+					<div class="flex items-center justify-between">
+						<span class="font-medium text-foreground">{cat.name}</span>
+						<span class="text-sm text-muted-foreground">{cat.count}</span>
+					</div>
+					<p class="mt-2 text-sm leading-relaxed text-muted-foreground">{cat.text}</p>
+					<span class="mt-4 inline-flex items-center gap-1 text-sm font-medium text-foreground">
+						Open playground
+						<ArrowRight class="size-3.5 transition-transform group-hover:translate-x-0.5" />
+					</span>
+				</a>
+			{/each}
+		</div>
+	</section>
+
+	<!-- Install -->
+	<section id="install" class="mt-20 scroll-mt-10">
+		<h2 class="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">Copy the source. Own the code.</h2>
+		<p class="mt-3 max-w-xl text-muted-foreground">
+			No runtime package to learn or fight. Copy a component with the shared files it imports, paste the theme tokens once, and it is yours to change.
+		</p>
+		<div class="mt-8 overflow-hidden rounded-3xl bg-neutral-950 text-neutral-100">
+			<div class="flex items-center justify-between border-b border-white/10 px-5 py-3">
+				<span class="font-mono text-xs text-neutral-400">Terminal</span>
+				<button
+					type="button"
+					onclick={copyInstall}
+					class="inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-xs font-medium text-neutral-300 transition-colors hover:bg-white/10 hover:text-white outline-none focus-visible:ring-2 focus-visible:ring-white/40"
+				>
+					{#if copied}<Check class="size-3.5" /> Copied{:else}<Copy class="size-3.5" /> Copy{/if}
+				</button>
+			</div>
+			<pre class="overflow-x-auto px-5 py-5 font-mono text-[13px] leading-relaxed">{INSTALL_SNIPPET}</pre>
+		</div>
+		<p class="mt-4 text-sm text-muted-foreground">
+			Requirements: Svelte 5 with TypeScript, and Tailwind CSS v4. Components import each other by
+			relative path, so keep the copied folder layout intact.
+		</p>
+	</section>
+
+	<!-- Agents -->
+	<section id="agents" class="mt-20 scroll-mt-10">
+		<h2 class="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">Built for agents.</h2>
+		<p class="mt-3 max-w-xl text-muted-foreground">
+			Your coding agent can find, read and install any beUI Svelte component itself.
+		</p>
+		<div class="mt-8 grid gap-4 md:grid-cols-3">
+			<article class="rounded-3xl border border-border bg-card p-6">
+				<h3 class="font-medium text-foreground">Agent skill</h3>
+				<p class="mt-2 text-sm leading-relaxed text-muted-foreground">
+					Teach your agent the install steps, theme setup, and Svelte API patterns with one command:
+				</p>
+				<pre class="mt-4 overflow-x-auto rounded-2xl bg-neutral-950 px-4 py-3 font-mono text-xs whitespace-nowrap text-neutral-100">npx skills add maulanashalihin/be-ui-svelte --skill beui-svelte</pre>
+			</article>
+			<article class="rounded-3xl border border-border bg-card p-6">
+				<h3 class="font-medium text-foreground">Catalog manifest</h3>
+				<p class="mt-2 text-sm leading-relaxed text-muted-foreground">
+					Every component with its files, shared dependencies, and npm libraries, generated in one pass:
+				</p>
+				<pre class="mt-4 overflow-x-auto rounded-2xl bg-neutral-950 px-4 py-3 font-mono text-xs whitespace-nowrap text-neutral-100">bun scripts/manifest.ts
+→ catalog.json (369 groups)</pre>
+			</article>
+			<article class="rounded-3xl border border-border bg-card p-6">
+				<h3 class="font-medium text-foreground">Same motion tokens</h3>
+				<p class="mt-2 text-sm leading-relaxed text-muted-foreground">
+					Springs, easings and reduced-motion rules are shared with the React library, so a component feels the same on either stack.
+				</p>
+				<pre class="mt-4 overflow-x-auto rounded-2xl bg-neutral-950 px-4 py-3 font-mono text-xs whitespace-nowrap text-neutral-100">import &#123; SPRING_PRESS &#125; from './ease'</pre>
+			</article>
+		</div>
+	</section>
+
+	<!-- Footer -->
+	<footer class="mt-24 border-t border-border pt-10 pb-4">
+		<div class="flex flex-wrap items-start justify-between gap-8">
+			<div class="max-w-xs">
+				<p class="text-base font-semibold tracking-tight text-foreground">beUI Svelte</p>
+				<p class="mt-2 text-sm leading-relaxed text-muted-foreground">
+					Animated components for Svelte. Copy the source or install with the skill.
+				</p>
+			</div>
+			<nav class="flex gap-12 text-sm">
+				<div class="flex flex-col gap-2">
+					<span class="font-medium text-foreground">Library</span>
+					<a href="/#wall" class="text-muted-foreground transition-colors hover:text-foreground">Components</a>
+					<a href="/#install" class="text-muted-foreground transition-colors hover:text-foreground">Install</a>
+					<a href="/#agents" class="text-muted-foreground transition-colors hover:text-foreground">For agents</a>
+				</div>
+				<div class="flex flex-col gap-2">
+					<span class="font-medium text-foreground">beUI elsewhere</span>
+					<a href="https://beui.dev" target="_blank" rel="noreferrer" class="text-muted-foreground transition-colors hover:text-foreground">React library</a>
+					<a href="https://github.com/starc007/beui-native" target="_blank" rel="noreferrer" class="text-muted-foreground transition-colors hover:text-foreground">React Native</a>
+					<a href="https://github.com/maulanashalihin/be-ui-svelte" target="_blank" rel="noreferrer" class="text-muted-foreground transition-colors hover:text-foreground">GitHub</a>
+				</div>
+			</nav>
+		</div>
+		<p class="mt-10 text-xs text-muted-foreground">MIT · beUI Svelte contributors</p>
+	</footer>
+</SoundProvider>

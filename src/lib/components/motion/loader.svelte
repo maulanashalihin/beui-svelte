@@ -179,7 +179,8 @@
 		const start = performance.now();
 		const period = variant === 'morph' ? speed * 5000 : speed * 1600;
 		const loop = (now: number) => {
-			phase = ((now - start) / period) % 1;
+			// rAF timestamps can precede `start` by a frame; keep phase in [0, 1).
+			phase = (((now - start) / period) % 1 + 1) % 1;
 			raf = requestAnimationFrame(loop);
 		};
 		raf = requestAnimationFrame(loop);
@@ -189,10 +190,10 @@
 	const morphD = $derived.by(() => {
 		const radii = MORPH_SEQ.map((_, i) => i).map((i) => keyframeAt(MORPH_SEQ.map((s) => s[0] ?? 1), phase));
 		// Interpolate full radii arrays segment-wise.
-		const segFloat = Math.min(0.9999, phase) * (MORPH_SEQ.length - 1);
-		const seg = Math.floor(segFloat);
+		const segFloat = Math.min(0.9999, Math.max(0, phase)) * (MORPH_SEQ.length - 1);
+		const seg = Math.min(MORPH_SEQ.length - 2, Math.max(0, Math.floor(segFloat)));
 		const local = easeInOut(segFloat - seg);
-		const a = MORPH_SEQ[seg];
+		const a = MORPH_SEQ[seg] ?? MORPH_SEQ[0];
 		const b = MORPH_SEQ[seg + 1] ?? a;
 		const parts: string[] = [];
 		for (let i = 0; i < MORPH_POINTS; i++) {
