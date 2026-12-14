@@ -53,7 +53,7 @@ Vite + Svelte (SPA), dan setup Svelte biasa** — bukan hanya di sini.
 - **Dilarang di komponen terinstall**: impor `$app/*`, `$env/*`,
   `import.meta.env`, akses `window`/`document` di top-level, dan
   `$lib/...` alias SvelteKit. Deteksi browser pakai `browser` dari
-  `svelte/environment` (bawaan Svelte, bukan Kit).
+  `typeof window` guard di dalam effect client.
 - **Import antar-file terinstall selalu relatif** (`../ease`, `./tooltip/...`).
   Proyek user tidak perlu alias `$lib` apa pun; syaratnya hanya pertahankan
   struktur folder saat menyalin — sama seperti setup beUI Native.
