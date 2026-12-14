@@ -5,7 +5,21 @@ Distribusi sama seperti versi React & React Native: **copy-paste source**
 via registry — bukan npm package. Repo ini adalah sumbernya; situs beUI
 menyinkronkannya menjadi catalog + endpoint `/svelte/r/*`.
 
-Status: **Phase 0 — fondasi & spike**, belum ada komponen yang diport.
+Status: **Phase 1 (spike) selesai — menunggu evaluasi.** Terport & terverifikasi
+visual (playwright-cli) + `svelte-check` bersih: `button` (base & link),
+`tooltip` (compound + shorthand), `action-swap` (blur/roll + roll wrappers).
+Portabilitas terbukti dua arah: playground SvelteKit **dan** build+runtime di
+proyek dummy Vite + Svelte SPA non-Kit (`bun run check:portable` = 27 file).
+
+Perbedaan spike yang disengaja (ditutup di Phase 2, bukan lupa):
+
+- `button` belum punya prop `sound` — menyusul fondasi sound.
+- `action-swap` animasi `cascade` dipetakan ke `roll` (per-letter cascade belum).
+- `tooltip` trigger `asChild`: listener di wrapper `display: contents`, geometri
+  membaca elemen anak pertama; aria wiring mendarat di wrapper (React clone).
+- `tooltip` belum mendukung anchor eksternal (`anchorRef` untuk chart) dan
+  layer stack pada dismiss (Escape hanya milik tooltip sendiri) — Phase 2.
+- Lebar tombol action-swap di-tween (320ms easeOut), bukan spring layout persis.
 
 ## Kenapa repo terpisah
 
