@@ -176,7 +176,7 @@
 		if (!w) return;
 		if (!measured) {
 			measured = true;
-			textWidth.set(w, { duration: 0 });
+			void textWidth.set(w, { instant: true });
 		} else {
 			textWidth.target = w;
 		}
