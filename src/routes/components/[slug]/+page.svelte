@@ -51,6 +51,13 @@
 	import AdaptiveStepperIncrement from '$lib/components/motion/adaptive-stepper-increment.svelte';
 	import AdaptiveStepperValue from '$lib/components/motion/adaptive-stepper-value.svelte';
 	import SoundProvider from '$lib/sound-provider.svelte';
+	import PreviewsCharts from './previews/previews-charts.svelte';
+	import PreviewsAgents from './previews/previews-agents.svelte';
+	import PreviewsOverlay from './previews/previews-overlay.svelte';
+	import PreviewsBlocksA from './previews/previews-blocks-a.svelte';
+	import PreviewsBlocksB from './previews/previews-blocks-b.svelte';
+	import PreviewsMotion from './previews/previews-motion.svelte';
+	import PreviewsSounds from './previews/previews-sounds.svelte';
 	import BookmarkButton from '$lib/components/motion/bookmark-button.svelte';
 	import UpvoteButton from '$lib/components/motion/upvote-button.svelte';
 	import CopyButton from '$lib/components/motion/copy-button.svelte';
@@ -248,13 +255,69 @@
 		'dropdown-menu-label': 'dropdown-menu', 'dropdown-menu-separator': 'dropdown-menu',
 		'dropdown-menu-shortcut': 'dropdown-menu', 'dropdown-menu-sub': 'dropdown-menu',
 		'dropdown-menu-sub-trigger': 'dropdown-menu', 'dropdown-menu-sub-content': 'dropdown-menu',
-		'liquid-item': 'adaptive-stepper', 'liquid': 'adaptive-stepper'
+		'liquid-item': 'adaptive-stepper', 'liquid': 'adaptive-stepper',
+		'command-search': 'command-palette', 'use-expandable-action-bar': 'expandable-action-bar',
+		'menu': 'dropdown-menu', 'popover-position': 'popover',
+		'todo-status-icon': 'todo-list', 'icon-swap': 'prompt-input',
+		'clip-resize-frame': 'approval-card', 'agent-disclosure': 'citations',
+		'citation': 'citations', 'citation-favicon': 'citations', 'citation-list': 'citations',
+		'citation-stack': 'citations', 'use-status-open': 'tool-result',
+		'agent-code-line': 'agent-code', 'image-generation-dither': 'image-generation',
+		'tool-approval-code': 'tool-approval', 'casino': 'crash',
+		'agent-progress': 'loading-states', 'reasoning-text': 'loading-states',
+		'thinking-shimmer': 'loading-states', 'expandable-control': 'expandable-button'
 	};
-	const previewSlug = $derived(
-		PREVIEW_SLUGS.has(entry.slug)
-			? entry.slug
-			: (PARENT_PREVIEW[entry.slug] ?? null)
-	);
+	// Slugs covered by the previews/ group files (see ./previews/).
+	const GROUP_SLUGS = new Set([
+		'bump-chart', 'candlestick-chart', 'composition-chart', 'funnel-chart', 'heat-calendar',
+		'liquidity-heatmap', 'order-book', 'price-target-fan', 'returns-calendar', 'sankey-chart',
+		'treemap', 'volume-profile', 'xy',
+		'agent-activity', 'agent-code', 'approval-card', 'chat-app', 'context-meter', 'file-diff',
+		'image-generation', 'loading-states', 'message', 'message-scroller', 'tool-approval',
+		'voice-note', 'voice-orb', 'ai-sidebar',
+		'popover', 'popover-morph', 'context-menu', 'morphing-modal', 'center-morph-modal',
+		'color-picker', 'date-range-picker', 'cylinder-carousel', 'pull-to-refresh', 'combobox',
+		'multi-select', 'select-morph', 'breadcrumb',
+		'dynamic-island', 'command-palette', 'morphing-search', 'morphing-search-chips',
+		'expandable-action-bar', 'overflow-actions', 'expandable-tabs', 'morphing-tabs', 'swipe-deck',
+		'swipeable-list', 'notification-stack', 'infinite-masonry', 'project-folder', 'card-folder',
+		'swap', 'wallet-card', 'signup-form', 'feedback-widget', 'glitch', 'spotlight', 'stacked',
+		'terminal', 'not-found', 'card-dealer', 'bloom-menu', 'knockout-bracket', 'knockout-wheel',
+		'availability-scheduler', 'flight-seat-map', 'prediction-market', 'prediction-market-card',
+		'file-upload', 'attachment-upload',
+		'action-swap', 'action-swap-blur', 'action-swap-cascade', 'action-swap-roll',
+		'animated-sidebar', 'bounce-sidebar', 'aspect-ratio', 'animated-toast-stack', 'arc-picker',
+		'bookshelf', 'crash-balloon', 'crash-tower', 'dock', 'expanding-arrow-button', 'file-tree',
+		'hold-action-button', 'slide-action-button', 'image-viewer', 'morphing-lightbox', 'magnetic',
+		'metallic-button', 'magnetic-button', 'stateful-button', 'preview-rail', 'qr-code',
+		'wave-reveal', 'shader-background', 'shared-layout-bg', 'smooth-scroll', 'scroll-progress',
+		'scroll-reveal', 'scroll-to', 'parallax', 'sortable-list', 'sortable-stack', 'table',
+		'text-cascade', 'text-morph', 'text-scramble', 'text-shimmer', 'chromatic-text-reveal',
+		'status-icon', 'reaction-picker', 'confetti', 'click-burst', 'timeline', 'expandable-button',
+		'expandable-chip', 'sound-kit'
+	]);
+	const hasPreview = (slug: string) =>
+		PREVIEW_SLUGS.has(slug) || GROUP_SLUGS.has(slug) || slug.endsWith('-sound');
+	const previewSlug = $derived.by(() => {
+		if (hasPreview(entry.slug)) return entry.slug;
+		const mapped = PARENT_PREVIEW[entry.slug];
+		if (mapped && hasPreview(mapped)) return mapped;
+		// Compound parts (select-trigger, dropdown-menu-item, …) fall back to
+		// the longest covered prefix: their parent component's preview.
+		const parts = entry.slug.split('-');
+		for (let i = parts.length - 1; i >= 1; i--) {
+			const prefix = parts.slice(0, i).join('-');
+			if (hasPreview(prefix)) return prefix;
+		}
+		return null;
+	});
+	let mCharts = $state(false);
+	let mAgents = $state(false);
+	let mOverlay = $state(false);
+	let mBlocksA = $state(false);
+	let mBlocksB = $state(false);
+	let mMotion = $state(false);
+	let mSounds = $state(false);
 
 	// Extra preview state/data for the added previews.
 	let pvSaved = $state(false);
@@ -670,16 +733,27 @@
 	<h2 class="text-xl font-semibold tracking-tight text-foreground">Preview</h2>
 	<SoundProvider>
 		<div class="mt-4 grid min-h-56 place-items-center overflow-hidden rounded-3xl border border-border bg-card px-6 py-10">
-			{#if previewSlug}
-				{@render previewFor(previewSlug)}
-			{:else}
-				<div class="max-w-sm text-center">
-					<p class="font-medium text-foreground">No inline preview for this component yet</p>
-					<p class="mt-1 text-sm text-muted-foreground">
-						Read its source below and copy it into your project to try it live.
-					</p>
-				</div>
-			{/if}
+			{#key entry.slug}
+				{#if previewSlug && PREVIEW_SLUGS.has(previewSlug)}
+					{@render previewFor(previewSlug)}
+				{:else}
+					<PreviewsCharts slug={previewSlug ?? entry.slug} bind:matched={mCharts} />
+					<PreviewsAgents slug={previewSlug ?? entry.slug} bind:matched={mAgents} />
+					<PreviewsOverlay slug={previewSlug ?? entry.slug} bind:matched={mOverlay} />
+					<PreviewsBlocksA slug={previewSlug ?? entry.slug} bind:matched={mBlocksA} />
+					<PreviewsBlocksB slug={previewSlug ?? entry.slug} bind:matched={mBlocksB} />
+					<PreviewsMotion slug={previewSlug ?? entry.slug} bind:matched={mMotion} />
+					<PreviewsSounds slug={previewSlug ?? entry.slug} bind:matched={mSounds} />
+					{#if !previewSlug}
+						<div class="max-w-sm text-center">
+							<p class="font-medium text-foreground">No inline preview for this component yet</p>
+							<p class="mt-1 text-sm text-muted-foreground">
+								Read its source below and copy it into your project to try it live.
+							</p>
+						</div>
+					{/if}
+				{/if}
+			{/key}
 		</div>
 	</SoundProvider>
 	<p class="mt-3 text-sm text-muted-foreground">
