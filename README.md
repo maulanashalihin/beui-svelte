@@ -57,10 +57,10 @@ Vite + Svelte (SPA), dan setup Svelte biasa** — bukan hanya di sini.
 - **Import antar-file terinstall selalu relatif** (`../ease`, `./tooltip/...`).
   Proyek user tidak perlu alias `$lib` apa pun; syaratnya hanya pertahankan
   struktur folder saat menyalin — sama seperti setup beUI Native.
-- **Dependensi hanya package Svelte standar**: `svelte` itu sendiri,
-  `lucide-svelte` untuk ikon, dan bits-ui *hanya* bila diputuskan per
-  komponen di Phase 0. Tidak ada ketergantungan pada routing/state/build
-  tooling Kit.
+- **Dependensi hanya package Svelte standar**: `svelte` itu sendiri dan
+  `lucide-svelte` untuk ikon. Tidak ada ketergantungan pada routing/state/build
+  tooling Kit, dan tidak ada package animasi/overlay tambahan (lihat
+  Keputusan terkunci).
 - **Tanpa preprocess khusus**: tidak ada SCSS/`lang` khusus; styling lewat
   class Tailwind saja (syarat proyek user: sudah ada Tailwind, seperti
   beUI React).
@@ -73,17 +73,33 @@ Vite + Svelte (SPA), dan setup Svelte biasa** — bukan hanya di sini.
 - **Gate install lintas target** tiap komponen baru: dicoba di dua proyek
   dummy — SvelteKit dan Vite + Svelte SPA — sebelum dinyatakan selesai.
 
+## Keputusan terkunci (14 Des 2026)
+
+Tidak lagi terbuka — spike **memverifikasi**, bukan memutuskan:
+
+- **Scope awal: spike dulu.** Scaffold + `button` + `tooltip` +
+  `action-swap-roll`, berhenti untuk evaluasi. Fondasi penuh (Phase 2)
+  baru dimulai setelah spike lolos gate portabilitas.
+- **Animasi: bawaan Svelte + CSS.** Transitions, `Spring`/`Tween` dari
+  `svelte/motion`, dan token `ease.ts`. Package `motion` for Svelte tidak
+  dipakai; meninjaunya kembali hanya bila spike Tier 3 membuktikan perlu,
+  dan itu pun butuh keputusan baru.
+- **Overlay: port logika kustom beUI.** Perilaku paritas dengan React —
+  termasuk grace polygon & delay tooltip serta layer stack Escape. bits-ui
+  bukan basis perilaku; memakainya berarti keputusan baru per komponen.
+- **Syarat proyek user: Svelte ≥ 5 + TypeScript + Tailwind CSS.** Tercatat
+  di atas; proyek Svelte 4 dan proyek tanpa TS secara resmi tidak didukung.
+
+Yang sengaja belum diputuskan (tidak memblokir Phase 0–3): nama & visibilitas
+repo publik di GitHub dan detail integrasi Phase 4 ke beUI.
+
 ## Plan
 
 ### Phase 0 — Fondasi (sebelum komponen apa pun)
 1. Scaffold: SvelteKit sebagai playground/demo, `svelte-check`, formatter/linter.
 2. Port yang murni TS/CSS apa adanya: `ease.ts`, `utils.ts` (cn), theme CSS, engine sounds.
-3. Putuskan dua hal lewat spike di Phase 1 (lihat bawah):
-   - **Animasi**: transisi/spring bawaan Svelte (`svelte/motion` `Spring`/`Tween` + CSS)
-     vs package `motion` untuk Svelte (API terdekat dengan `motion/react`).
-   - **Primitif headless**: bits-ui untuk tooltip/dialog/menu, atau port logika
-     kustom beUI (mis. tooltip punya *grace polygon* + delay khusus yang tidak
-     dimiliki bits-ui) — diputuskan per komponen.
+3. Terapkan keputusan terkunci di atas: animasi bawaan Svelte, overlay port
+   kustom. Spike Phase 1 membuktikan keduanya cukup, bukan memilihnya.
 
 ### Phase 1 — Spike (3 komponen, satu dari tiap kelas risiko)
 | Komponen | Menguji |
