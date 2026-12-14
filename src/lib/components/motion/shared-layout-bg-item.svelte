@@ -34,7 +34,8 @@
 
 	let el = $state<HTMLElement | null>(null);
 	$effect(() => {
-		if (el) untrack(() => ctx.register(id, el));
+		const node = el;
+		if (node) untrack(() => ctx.register(id, node));
 		return () => untrack(() => ctx.unregister(id));
 	});
 </script>

@@ -17,9 +17,9 @@ export function useControllable<T>(
 
 	function set(next: T) {
 		const controlled = value();
+		const currentValue = controlled === undefined ? internal : controlled;
 		if (controlled === undefined) internal = next;
-		if ((controlled === undefined ? internal : controlled) !== next) onChange?.(next);
-		if (controlled === undefined) internal = next;
+		if (currentValue !== next) onChange?.(next);
 	}
 
 	return {
