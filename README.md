@@ -6,7 +6,7 @@
 
 <p align="center">
   <a href="https://github.com/maulanashalihin/beui-svelte/blob/main/LICENSE"><img alt="License: MIT" src="https://img.shields.io/github/license/maulanashalihin/beui-svelte?color=000000&style=flat-square" /></a>
-  <a href="https://beui.dev"><img alt="beUI" src="https://img.shields.io/badge/beui.dev-React%20%2B%20React%20Native-000000?style=flat-square" /></a>
+  <a href="https://beui-svelte.pages.dev"><img alt="Live site: beui-svelte.pages.dev" src="https://img.shields.io/badge/beui--svelte.pages.dev-Svelte%205%20live-000000?style=flat-square" /></a>
 </p>
 
 <p align="center">
