@@ -261,6 +261,7 @@
 			``,
 			`Do it yourself: fetch each file from the raw URLs below — do not ask me to paste code.`,
 			`Only install this component and the exact transitive files listed below — do not clone the repo or copy any other components.`,
+			`Fetch each URL once; skip any file already identical in my project, and if a fetch fails, stop and report what's missing.`,
 			``,
 			`Project assumptions: Svelte 5 + TypeScript + Tailwind CSS v4. If mine differs, adapt minimally and tell me what you changed.`,
 			``,
