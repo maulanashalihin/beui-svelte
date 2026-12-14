@@ -1,0 +1,76 @@
+# beUI Svelte
+
+> Animated Svelte 5 components — springs, gestures, charts, agent/chat UI, casino games, and synthesized interface sounds. Distribution is copy-paste source (not an npm runtime): copy a component's `.svelte` files plus the shared `src/lib` files it imports, and the code is yours to change.
+
+This file indexes 369 component pages on this site. Each page has a live preview, full source, and a one-click install prompt for AI agents.
+
+## For AI agents: install workflow
+
+If a user asks you to add a beUI Svelte component to their project, do this yourself — fetch files over HTTP, do not ask the user to paste code:
+
+1. Read the agent skill and follow it: https://raw.githubusercontent.com/maulanashalihin/beui-svelte/main/skills/beui-svelte/SKILL.md
+2. Verify the project: Svelte >= 5 (runes), TypeScript, Tailwind CSS v4 (`@import "tailwindcss"`). If any is missing, set it up first; do not shim around it.
+3. Theme (once per project): fetch https://raw.githubusercontent.com/maulanashalihin/beui-svelte/main/src/lib/theme.css and merge its `:root` / `.dark` tokens into the project global CSS after the Tailwind import. Keep existing project styles.
+4. For the wanted component, fetch its install manifest from this site (same origin as this file): `GET /components/<slug>/install.json`. It returns `files[]` (component files incl. sibling imports), `sharedFiles[]` (transitive `src/lib` deps), `dependencies[]` (npm packages), `theme`, and `requires` — with full file contents and raw URLs.
+5. Copy each file to the same relative path (`src/...`), preserving folder layout — imports are relative, never rewrite them to `$lib/...` aliases. Copy only the shared files the project does not have yet.
+6. Install `dependencies` with the project package manager, wire a minimal usage example, then run svelte-check/typecheck and the build. Fix install-caused errors (missing shared file or leaf dep) and report what you changed.
+
+Human shortcut: every component page has a "Copy prompt for AI agent" button that generates steps 4–6 for that component, ready to paste into Claude Code, Cursor, or similar.
+
+## Key URLs
+
+- Repository: https://github.com/maulanashalihin/beui-svelte
+- Agent skill (raw): https://raw.githubusercontent.com/maulanashalihin/beui-svelte/main/skills/beui-svelte/SKILL.md
+- Theme CSS (raw): https://raw.githubusercontent.com/maulanashalihin/beui-svelte/main/src/lib/theme.css
+- Component index (raw JSON, all 369 entries): https://raw.githubusercontent.com/maulanashalihin/beui-svelte/main/src/lib/component-directory.json
+- Component page: `/components/<slug>` (live preview + source + install prompt)
+- Install manifest: `/components/<slug>/install.json` (see workflow above)
+- Directory (search/browse): `/directory`
+
+## Popular entry points
+
+- [Button](/components/button-base) — `GET /components/button-base/install.json`
+- [Prompt input (AI chat)](/components/prompt-input) — `GET /components/prompt-input/install.json`
+- [Morphing modal / dialog](/components/morphing-modal) — `GET /components/morphing-modal/install.json`
+- [Command palette](/components/command-palette) — `GET /components/command-palette/install.json`
+- [Dropdown menu](/components/dropdown-menu) — `GET /components/dropdown-menu/install.json`
+- [Table](/components/table) — `GET /components/table/install.json`
+- [Tabs](/components/tabs) — `GET /components/tabs/install.json`
+- [Theme toggle (dark mode)](/components/theme-toggle) — `GET /components/theme-toggle/install.json`
+- [Crash game (casino)](/components/crash) — `GET /components/crash/install.json`
+- [Token swap block](/components/swap) — `GET /components/swap/install.json`
+- [Line chart](/components/line-chart) — `GET /components/line-chart/install.json`
+- [Sparkline](/components/sparkline) — `GET /components/sparkline/install.json`
+- [Animated sidebar](/components/animated-sidebar) — `GET /components/animated-sidebar/install.json`
+- [Tooltip](/components/tooltip) — `GET /components/tooltip/install.json`
+- [Press sound](/components/press-sound) — `GET /components/press-sound/install.json`
+
+## All components by collection
+
+### Components (182)
+
+`action-swap`, `action-swap-blur`, `action-swap-cascade`, `action-swap-roll`, `adaptive-stepper`, `adaptive-stepper-action`, `adaptive-stepper-decrement`, `adaptive-stepper-increment`, `adaptive-stepper-value`, `agent-progress`, `alert`, `alert-action`, `alert-close`, `alert-content`, `alert-description`, `alert-icon`, `alert-title`, `animated-badge`, `animated-number`, `animated-sidebar`, `animated-toast-stack`, `arc-picker`, `aspect-ratio`, `aspect-ratio-image`, `avatar`, `avatar-group`, `before-after-slider`, `bookshelf`, `bottom-sheet`, `bounce-sidebar`, `bouncy-accordion`, `bouncy-accordion-row`, `breadcrumb`, `breadcrumb-ellipsis`, `breadcrumb-item`, `breadcrumb-link`, `breadcrumb-list`, `breadcrumb-page`, `breadcrumb-separator`, `button`, `button-base`, `button-magnetic`, `button-metallic`, `button-stateful`, `card`, `card-action`, `card-content`, `card-description`, `card-footer`, `card-header`, `card-title`, `center-morph-modal`, `center-morph-modal-close`, `center-morph-modal-content`, `center-morph-modal-trigger`, `checkbox`, `chromatic-text-reveal`, `collapsible`, `collapsible-content`, `collapsible-indicator`, `collapsible-trigger`, `color-picker`, `color-selector`, `color-selector-item`, `color-selector-label`, `color-selector-list`, `combobox`, `context-menu`, `context-menu-checkbox-item`, `context-menu-content`, `context-menu-item`, `context-menu-label`, `context-menu-radio-group`, `context-menu-radio-item`, `context-menu-separator`, `context-menu-shortcut`, `context-menu-trigger`, `cylinder-carousel`, `date-range-picker`, `digit-swap`, `digit-swap-glyph`, `dock`, `dock-item`, `dock-separator`, `drawer`, `dropdown-menu`, `dropdown-menu-checkbox-item`, `dropdown-menu-content`, `dropdown-menu-item`, `dropdown-menu-label`, `dropdown-menu-radio-group`, `dropdown-menu-radio-item`, `dropdown-menu-separator`, `dropdown-menu-shortcut`, `dropdown-menu-sub`, `dropdown-menu-sub-content`, `dropdown-menu-sub-trigger`, `dropdown-menu-trigger`, `expandable-button`, `expandable-chip`, `expandable-control`, `expanding-arrow-button`, `file-tree`, `hold-action-button`, `image-viewer`, `input`, `liquid`, `liquid-item`, `loader`, `magnetic`, `marquee`, `menu`, `morphing-lightbox`, `morphing-modal`, `morphing-search-chips`, `multi-select`, `number-ticker`, `number-ticker-digit`, `otp-input`, `pagination`, `parallax`, `popover`, `popover-content`, `popover-morph`, `popover-morph-content`, `popover-morph-surface`, `popover-morph-trigger`, `popover-position`, `popover-trigger`, `preview-rail`, `pull-to-refresh`, `qr-code`, `radio`, `radio-group`, `radio-group-item`, `range-slider`, `range-slider-bubble`, `range-slider-fluid`, `range-slider-inline`, `range-slider-ruler`, `range-slider-wave`, `reasoning-text`, `scroll-progress`, `scroll-reveal`, `scroll-to`, `select`, `select-content`, `select-item`, `select-morph`, `select-morph-content`, `select-morph-item`, `select-morph-trigger`, `select-morph-value`, `select-trigger`, `select-value`, `shader-background`, `shared-layout-bg`, `shared-layout-bg-item`, `slide-action-button`, `smooth-scroll`, `sortable-list`, `sortable-stack`, `sound-kit`, `switch`, `table`, `table-async`, `table-editable`, `tabs`, `tabs-content`, `tabs-list`, `tabs-trigger`, `text-cascade`, `text-reveal`, `text-scramble`, `text-shimmer`, `theme-toggle`, `thinking-shimmer`, `tilt-card`, `timeline`, `tooltip`, `wave-reveal`, `wheel-picker`
+
+### Blocks (40)
+
+`attachment-upload`, `availability-scheduler`, `bloom-menu`, `card-dealer`, `card-folder`, `command-palette`, `command-search`, `dynamic-island`, `dynamic-island-view`, `expandable-action-bar`, `expandable-action-bar-item`, `expandable-tabs`, `expandable-tabs-button`, `feedback-widget`, `file-upload`, `flight-seat-map`, `infinite-masonry`, `knockout-bracket`, `knockout-wheel`, `morphing-search`, `morphing-tabs`, `morphing-tabs-tab`, `not-found`, `not-found-glitch`, `not-found-magnetic`, `not-found-spotlight`, `not-found-stacked`, `not-found-terminal`, `notification-stack`, `overflow-actions`, `overflow-actions-action`, `prediction-market`, `prediction-market-card`, `project-folder`, `signup-form`, `swap`, `swipe-deck`, `swipeable-list`, `use-expandable-action-bar`, `wallet-card`
+
+### Charts (19)
+
+`bar-chart`, `bump-chart`, `candlestick-chart`, `composition-chart`, `donut-chart`, `funnel-chart`, `heat-calendar`, `line-chart`, `liquidity-heatmap`, `order-book`, `price-target-fan`, `returns-calendar`, `sankey-chart`, `sparkline`, `status-bar`, `tooltip-anchor`, `treemap`, `volume-profile`, `xy`
+
+### Casino (7)
+
+`casino`, `crash`, `crash-balloon`, `crash-tower`, `mines`, `plinko`, `slide-game`
+
+### Micro-interactions (28)
+
+`add-to-cart`, `back-to-top`, `bookmark-button`, `clap-button`, `click-burst`, `confetti`, `copy-button`, `delete-button`, `download-button`, `follow-button`, `like-button`, `lock-toggle`, `message-status`, `mute-toggle`, `notification-bell`, `password-reveal`, `pin-button`, `poll-vote`, `reaction-picker`, `refresh-button`, `resend-button`, `send-button`, `share-button`, `star-rating`, `status-icon`, `task-check`, `text-morph`, `upvote-button`
+
+### AI agents (45)
+
+`agent-action-button`, `agent-activity`, `agent-code`, `agent-code-line`, `agent-disclosure`, `ai-sidebar`, `approval-card`, `chat-app`, `citation`, `citation-favicon`, `citation-list`, `citation-stack`, `citations`, `clip-resize-frame`, `code-block`, `context-meter`, `file-diff`, `icon-swap`, `image-generation`, `image-generation-dither`, `loading-states`, `message`, `message-avatar`, `message-bubble`, `message-bubble-collapsible`, `message-bubble-content`, `message-bubble-group`, `message-content`, `message-footer`, `message-group`, `message-header`, `message-marker`, `message-scroller`, `message-typing`, `prompt-input`, `streaming-response`, `todo-list`, `todo-status-icon`, `tool-approval`, `tool-approval-code`, `tool-result`, `tool-result-output`, `use-status-open`, `voice-note`, `voice-orb`
+
+### Sounds (48)
+
+`bell-sound`, `bubble-sound`, `burst-sound`, `buzz-sound`, `camera-sound`, `check-sound`, `chime-sound`, `close-sound`, `coin-sound`, `collapse-sound`, `connect-sound`, `copy-sound`, `delete-sound`, `disconnect-sound`, `dismiss-sound`, `dock-sound`, `drop-sound`, `error-sound`, `expand-sound`, `heart-sound`, `lift-sound`, `lock-sound`, `navigate-sound`, `notify-sound`, `open-sound`, `ping-sound`, `pop-sound`, `press-sound`, `receive-sound`, `refresh-sound`, `reveal-sound`, `select-sound`, `send-sound`, `shutter-sound`, `snap-sound`, `star-sound`, `success-sound`, `swipe-sound`, `switch-sound`, `tap-sound`, `tick-sound`, `timer-sound`, `toggle-sound`, `trash-sound`, `type-sound`, `unlock-sound`, `warning-sound`, `whisper-sound`

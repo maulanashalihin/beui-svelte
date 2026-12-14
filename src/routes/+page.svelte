@@ -132,29 +132,26 @@ In short: Svelte 5 + TypeScript + Tailwind CSS v4. Merge the theme tokens from s
 <SoundProvider>
 	<!-- Hero -->
 	<section class="flex flex-col items-center pt-6 pb-10 text-center sm:pt-10">
-		<AnimatedBadge status="success" size="sm">243 components · Svelte 5</AnimatedBadge>
+		<AnimatedBadge status="success" size="sm">369 components · Svelte 5</AnimatedBadge>
 		<h1 class="mt-6 max-w-2xl text-5xl leading-[1.05] font-semibold tracking-[-0.03em] text-foreground sm:text-6xl">
 			Animated components for Svelte
 		</h1>
 		<p class="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">
-			Copy-paste components built with springs and Tailwind CSS. Install one and the source is yours.
+			Animated components your AI agent installs for you — or copy the source yourself. Built with
+			springs and Tailwind CSS; the code is yours either way.
 		</p>
 		<div class="mt-8 flex flex-wrap items-center justify-center gap-3">
-			<ButtonLink href="/directory" variant="primary" size="lg">
+			<Button variant="primary" size="lg" onclick={copyAgentPrompt}>
+				{#if agentCopied}<Check class="size-4" /> Prompt copied — paste it to your agent{:else}<Bot class="size-4" /> Copy setup prompt for your agent{/if}
+			</Button>
+			<ButtonLink href="/directory" variant="outline" size="lg">
 				Browse components
 				<ArrowRight class="size-4" />
 			</ButtonLink>
-			<ButtonLink
-				href="https://github.com/maulanashalihin/beui-svelte"
-				target="_blank"
-				rel="noreferrer"
-				variant="outline"
-				size="lg"
-			>
-				GitHub
-				<ArrowRight class="size-4" />
-			</ButtonLink>
 		</div>
+		<p class="mt-3 text-sm text-muted-foreground">
+			One-time setup for Claude Code, Cursor, Copilot, or any agent that can fetch a URL.
+		</p>
 		<form
 			action="/directory"
 			method="get"
@@ -183,8 +180,39 @@ In short: Svelte 5 + TypeScript + Tailwind CSS v4. Merge the theme tokens from s
 		</p>
 	</section>
 
+	<!-- How it works -->
+	<section aria-label="How it works" class="mt-4">
+		<h2 class="text-lg font-semibold tracking-tight text-foreground">How it works — vibecoder edition</h2>
+		<div class="mt-4 grid gap-4 md:grid-cols-3">
+			<article class="rounded-3xl border border-border bg-card p-5">
+				<p class="font-mono text-xs text-muted-foreground">STEP 1 · ONCE</p>
+				<h3 class="mt-2 font-medium text-foreground">Copy the setup prompt</h3>
+				<p class="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+					Paste it into your coding agent inside your project. The agent reads the skill, checks
+					Svelte 5 + TypeScript + Tailwind v4, and sets up the theme tokens.
+				</p>
+			</article>
+			<article class="rounded-3xl border border-border bg-card p-5">
+				<p class="font-mono text-xs text-muted-foreground">STEP 2 · PER COMPONENT</p>
+				<h3 class="mt-2 font-medium text-foreground">Pick a component here</h3>
+				<p class="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+					Search or play with the live previews below. On a component page, copy its install
+					prompt — or just tell your agent the component's name.
+				</p>
+			</article>
+			<article class="rounded-3xl border border-border bg-card p-5">
+				<p class="font-mono text-xs text-muted-foreground">STEP 3 · REVIEW</p>
+				<h3 class="mt-2 font-medium text-foreground">Review the diff</h3>
+				<p class="mt-1.5 text-sm leading-relaxed text-muted-foreground">
+					Your agent fetches the exact files, shared deps, and npm packages, wires it up, and
+					runs check/build. You approve the changes like any pull request.
+				</p>
+			</article>
+		</div>
+	</section>
+
 	<!-- Live wall -->
-	<section id="wall" class="scroll-mt-10">
+	<section id="wall" class="mt-14 scroll-mt-10">
 		<div class="flex flex-wrap items-end justify-between gap-4">
 			<div>
 				<h2 class="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
@@ -321,6 +349,10 @@ In short: Svelte 5 + TypeScript + Tailwind CSS v4. Merge the theme tokens from s
 		>
 			{#if agentCopied}<Check class="size-4" /> Prompt copied — paste it to your agent{:else}<Bot class="size-4" /> Copy setup prompt for your agent{/if}
 		</button>
+		<details class="mt-3 max-w-xl">
+			<summary class="text-sm text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:underline">Preview the setup prompt (agents: read this verbatim)</summary>
+			<pre class="mt-2 max-h-72 overflow-auto rounded-2xl border border-border bg-card p-4 font-mono text-[11px] leading-relaxed whitespace-pre-wrap text-muted-foreground">{AGENT_SETUP_PROMPT}</pre>
+		</details>
 		<div class="mt-8 overflow-hidden rounded-3xl bg-neutral-950 text-neutral-100">
 			<div class="flex items-center justify-between border-b border-white/10 px-5 py-3">
 				<span class="font-mono text-xs text-neutral-400">Terminal — manual, inside a clone of this repo</span>
@@ -353,21 +385,26 @@ In short: Svelte 5 + TypeScript + Tailwind CSS v4. Merge the theme tokens from s
 					Teach your agent the install steps, theme setup, and Svelte API patterns with one command:
 				</p>
 				<pre class="mt-4 overflow-x-auto rounded-2xl bg-neutral-950 px-4 py-3 font-mono text-xs whitespace-nowrap text-neutral-100">npx skills add maulanashalihin/beui-svelte --skill beui-svelte</pre>
+				<p class="mt-3 text-sm leading-relaxed text-muted-foreground">
+					No skills CLI? Point your agent at the raw skill file:
+					<a href="https://raw.githubusercontent.com/maulanashalihin/beui-svelte/main/skills/beui-svelte/SKILL.md" target="_blank" rel="noreferrer" class="font-mono text-xs break-all underline underline-offset-2 outline-none hover:text-foreground focus-visible:text-foreground">raw.githubusercontent.com/…/SKILL.md</a>
+				</p>
 			</article>
 			<article class="rounded-3xl border border-border bg-card p-6">
-				<h3 class="font-medium text-foreground">Catalog manifest</h3>
+				<h3 class="font-medium text-foreground">One-fetch install manifest</h3>
 				<p class="mt-2 text-sm leading-relaxed text-muted-foreground">
-					Every component with its files, shared dependencies, and npm libraries, generated in one pass:
+					Every component page serves its complete file list, shared dependencies, and npm
+					packages as JSON — one fetch for your agent, no scraping:
 				</p>
-				<pre class="mt-4 overflow-x-auto rounded-2xl bg-neutral-950 px-4 py-3 font-mono text-xs whitespace-nowrap text-neutral-100">bun scripts/manifest.ts
-→ catalog.json (369 groups)</pre>
+				<pre class="mt-4 overflow-x-auto rounded-2xl bg-neutral-950 px-4 py-3 font-mono text-xs whitespace-nowrap text-neutral-100"><a href="/components/crash/install.json" class="outline-none hover:underline focus-visible:underline">GET /components/crash/install.json</a></pre>
 			</article>
 			<article class="rounded-3xl border border-border bg-card p-6">
-				<h3 class="font-medium text-foreground">Same motion tokens</h3>
+				<h3 class="font-medium text-foreground">llms.txt</h3>
 				<p class="mt-2 text-sm leading-relaxed text-muted-foreground">
-					Springs, easings and reduced-motion rules are shared with the React library, so a component feels the same on either stack.
+					This site ships an agent-readable index: the install workflow, key URLs, and every
+					component slug grouped by collection. Point any agent at it:
 				</p>
-				<pre class="mt-4 overflow-x-auto rounded-2xl bg-neutral-950 px-4 py-3 font-mono text-xs whitespace-nowrap text-neutral-100">import &#123; SPRING_PRESS &#125; from './ease'</pre>
+				<pre class="mt-4 overflow-x-auto rounded-2xl bg-neutral-950 px-4 py-3 font-mono text-xs whitespace-nowrap text-neutral-100"><a href="/llms.txt" class="outline-none hover:underline focus-visible:underline">/llms.txt</a></pre>
 			</article>
 		</div>
 	</section>
@@ -387,6 +424,7 @@ In short: Svelte 5 + TypeScript + Tailwind CSS v4. Merge the theme tokens from s
 					<a href="/directory" class="text-muted-foreground transition-colors hover:text-foreground">Components</a>
 					<a href="/#install" class="text-muted-foreground transition-colors hover:text-foreground">Install</a>
 					<a href="/#agents" class="text-muted-foreground transition-colors hover:text-foreground">For agents</a>
+					<a href="/llms.txt" class="text-muted-foreground transition-colors hover:text-foreground">llms.txt</a>
 				</div>
 				<div class="flex flex-col gap-2">
 					<span class="font-medium text-foreground">beUI elsewhere</span>

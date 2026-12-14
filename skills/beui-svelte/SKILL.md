@@ -23,7 +23,7 @@ If any of these is missing, set it up first; do not try to shim around them.
 2. **Copy the component.** From this repo copy:
    - the component file(s): `src/lib/components/<category>/<name>.svelte` (compound components span sibling files, e.g. `tooltip/tooltip*.svelte`, `select*.svelte`, `tabs*.svelte` — copy the whole set the entry uses);
    - every shared file it imports transitively: `src/lib/ease.ts`, `src/lib/utils.ts` (`cn`), `src/lib/hooks/*.svelte.ts`, `src/lib/sounds/*`, `src/lib/layers.ts`, `src/lib/portal.ts`, etc. Imports are **relative** (`../../ease`, `../tooltip/grace`) — preserve the folder layout so they keep resolving. Never rewrite them to `$lib/...` aliases.
-   - Tip: `bun scripts/manifest.ts` in this repo generates `catalog.json` listing, per install slug, its `files` and transitive `shared` files plus npm `libraries`. Use it to know exactly what to copy.
+   - Tip: each component page on the docs site serves a machine-readable manifest at `GET /components/<slug>/install.json` (same origin as the page) listing that component's `files` (including sibling component files it imports), transitive `shared` files with contents, and npm `dependencies`. Fetch that first when available. In a clone of this repo, `bun scripts/manifest.ts` generates the same data as `catalog.json`.
 3. **Install leaf deps** only the ones your copied files import:
    - `lucide-svelte` (icons), `clsx` + `tailwind-merge` (`cn`), `@floating-ui/dom` (tooltip/popover/dropdown placement), `lenis` (smooth-scroll group), `uqr` (QR code), `@paper-design/shaders` (shader background).
 4. **Optional providers (wrap at app root):**
@@ -31,7 +31,7 @@ If any of these is missing, set it up first; do not try to shim around them.
    - `LocaleProvider` (`src/lib/locale-provider.svelte`) — app-wide translations + number locale for `labels`-based strings.
 5. Typecheck with `svelte-check`. Fixes are usually a missing shared file or a missing leaf dep.
 
-> A `beui.dev/svelte/r/{name}.json` shadcn-svelte registry endpoint is planned (Phase 4 integration into the be-ui site). Until it is live, copy files directly as above — do not invent a registry URL in instructions to users.
+> The docs site also serves `/llms.txt` (agent-readable index of all components + this workflow); point yourself at it when you need the full slug list. Do not invent other registry URLs in instructions to users.
 
 ## Component picker
 
