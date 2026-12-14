@@ -1,6 +1,11 @@
 // Shared motion tokens. Easing curves mirror the CSS custom properties in
 // globals.css; springs are the canonical physics used across components.
 // Strong custom variants - defaults like `ease-in`/`ease-out` feel weak.
+//
+// Svelte note: values are byte-identical to beUI React's lib/ease.ts.
+// `svelte/motion`'s Spring/Tween take stiffness/damping (no `mass`, no
+// `type`): fold mass in by dividing stiffness and damping by it — dividing
+// m·x″ + c·x′ + k·x = 0 by m leaves the motion unchanged.
 
 export const EASE_OUT = [0.16, 1, 0.3, 1] as const;
 /** Accelerating curve for things that fall (a dropped ball, a toppled block). Not for UI entrances. */
