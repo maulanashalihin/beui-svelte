@@ -65,12 +65,12 @@
 		{ name: 'Sounds', id: 'sounds', text: 'Interface sounds synthesized live with Web Audio — one file each, or the full kit.', href: '/directory?col=sounds' }
 	];
 
-	const AGENT_SETUP_PROMPT = `Set up beUI Svelte prerequisites/theme in this project only — do not install any component until I name it.
+	const AGENT_SETUP_PROMPT = `Set up beUI Svelte prerequisites/theme in this project only — don't install any components yet.
 
 Read the agent skill first and follow it:
 https://raw.githubusercontent.com/maulanashalihin/beui-svelte/main/skills/beui-svelte/SKILL.md
 
-In short: Svelte 5 + TypeScript + Tailwind CSS v4. Merge the theme tokens from src/lib/theme.css into my global CSS once. When I name a component, fetch only that slug's install.json and copy exactly its files[] + sharedFiles[] (plus the npm deps it lists), fetched from https://raw.githubusercontent.com/maulanashalihin/beui-svelte/main/src/<path> preserving the relative layout. Never clone this repo or copy the whole components folder, catalog, or sound library. Each component page also has a ready-made install prompt and an install.json manifest.`;
+In short: Svelte 5 + TypeScript + Tailwind CSS v4. Merge the theme tokens from src/lib/theme.css into my global CSS once. When you build what I ask for, choose the beUI components you need yourself (via the skill's picker and /llms.txt), fetch only those slugs' install.json, and copy exactly their files[] + sharedFiles[] (plus the listed npm deps), fetched from https://raw.githubusercontent.com/maulanashalihin/beui-svelte/main/src/<path> preserving the relative layout. Install only what the task requires — never clone this repo or copy the whole components folder, catalog, or sound library. Each component page also has a ready-made install prompt and an install.json manifest.`;
 
 	let agentCopied = $state(false);
 	async function copyAgentPrompt() {
@@ -288,7 +288,8 @@ In short: Svelte 5 + TypeScript + Tailwind CSS v4. Merge the theme tokens from s
 		<h2 class="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">Copy the source. Own the code.</h2>
 		<p class="mt-3 max-w-xl text-muted-foreground">
 			No runtime package to learn or fight — the source is yours to change. In 2026 you don't copy
-			it by hand: give your coding agent the setup prompt once, then ask for any component by name.
+			it by hand: give your coding agent the setup prompt once, then describe what you're building —
+			it picks and installs only the components that task needs.
 			Every component page also has its own one-click install prompt.
 		</p>
 		<button
@@ -304,7 +305,7 @@ In short: Svelte 5 + TypeScript + Tailwind CSS v4. Merge the theme tokens from s
 		</details>
 		<p class="mt-4 max-w-xl text-sm text-muted-foreground">
 			Requirements: Svelte 5 + TypeScript + Tailwind CSS v4 — the agent checks this first. No need
-			to clone this repo or copy the library: for each component you name, your agent fetches only
+			to clone this repo or copy the library: for the components your task needs, your agent fetches only
 			its manifest files (plus transitive shared deps) from GitHub into your project's
 			<code class="font-mono text-foreground">src/lib/…</code> layout.
 		</p>

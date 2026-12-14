@@ -33,11 +33,11 @@ Optional, only for the components that use them: `lucide-svelte` (icons), `clsx`
 
 ## Install
 
-Components ship as copy-paste source, not an npm runtime — but you don't copy anything by hand. Point your coding agent (Claude Code, Cursor, Copilot, …) at the skill and ask for the component by name:
+Components ship as copy-paste source, not an npm runtime — but you don't copy anything by hand. Point your coding agent (Claude Code, Cursor, Copilot, …) at the skill and describe what you're building — it picks the components it needs:
 
-> Set up beUI Svelte in this project, then install the Button component. Read https://raw.githubusercontent.com/maulanashalihin/beui-svelte/main/skills/beui-svelte/SKILL.md and follow it.
+> Set up beUI Svelte prerequisites/theme in this project, then build a pricing section with a monthly/yearly toggle. Read https://raw.githubusercontent.com/maulanashalihin/beui-svelte/main/skills/beui-svelte/SKILL.md and follow it — choose the beUI components you need yourself.
 
-The agent fetches only that component's exact files (plus the shared dependencies it actually imports — e.g. `ease.ts`, `utils.ts`, specific hooks or the sound engine) from GitHub raw URLs into your `src/lib/` layout — never the whole library — merges the theme tokens from [`src/lib/theme.css`](./src/lib/theme.css) into your globals CSS once, installs only the npm deps that component imports, and typechecks the result. You just review the diff like a pull request. Every component page on the docs site also has a one-click **"Copy prompt for AI agent"** button with the same instructions pre-filled for that component.
+The agent fetches only the exact files of the components it selected (plus the shared dependencies they actually import — e.g. `ease.ts`, `utils.ts`, specific hooks or the sound engine) from GitHub raw URLs into your `src/lib/` layout — never the whole library — merges the theme tokens from [`src/lib/theme.css`](./src/lib/theme.css) into your globals CSS once, installs only the npm deps those components import, and typechecks the result. You just review the diff like a pull request. Every component page on the docs site also has a one-click **"Copy prompt for AI agent"** button with the same instructions pre-filled for that component.
 
 ### Examples
 
