@@ -10,6 +10,8 @@
 </p>
 
 <p align="center">
+  <a href="https://beui-svelte.pages.dev">Live site</a>
+  ·
   <a href="https://beui.dev">beUI (React)</a>
   ·
   <a href="https://github.com/starc007/ui-components">React source</a>
@@ -19,7 +21,7 @@
 
 Every component from [beUI](https://beui.dev) — 205 pages / 243 installable components across motion primitives, blocks, charts, casino games, micro-interactions, AI/agent interfaces, and synthesized interface sounds — reimplemented for **Svelte 5 (runes) + TypeScript + Tailwind CSS 4**, with the same springs, timings, keyboard models, and reduced-motion behavior as the React originals.
 
-Components are **plain Svelte source, not a runtime dependency**: they import only `svelte` itself plus small leaf libraries where noted, use relative imports between shipped files (no SvelteKit `$app`/`$lib` assumptions), and run unchanged in SvelteKit apps, Vite + Svelte SPAs, and any other Svelte 5 setup. This repo's SvelteKit app is only the playground used to develop and preview them.
+Components are **plain Svelte source, not a runtime dependency**: they import only `svelte` itself plus small leaf libraries where noted, use relative imports between shipped files (no SvelteKit `$app`/`$lib` assumptions), and run unchanged in SvelteKit apps, Vite + Svelte SPAs, and any other Svelte 5 setup. This repo's SvelteKit app is the docs and playground site, deployed at [beui-svelte.pages.dev](https://beui-svelte.pages.dev) (statically prerendered on Cloudflare Pages).
 
 ## Requirements
 
