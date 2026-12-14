@@ -124,7 +124,7 @@ bun add lucide-svelte clsx tailwind-merge`;
 				<ArrowRight class="size-4" />
 			</ButtonLink>
 			<ButtonLink
-				href="https://github.com/maulanashalihin/be-ui-svelte"
+				href="https://github.com/maulanashalihin/beui-svelte"
 				target="_blank"
 				rel="noreferrer"
 				variant="outline"
@@ -298,7 +298,7 @@ bun add lucide-svelte clsx tailwind-merge`;
 				<p class="mt-2 text-sm leading-relaxed text-muted-foreground">
 					Teach your agent the install steps, theme setup, and Svelte API patterns with one command:
 				</p>
-				<pre class="mt-4 overflow-x-auto rounded-2xl bg-neutral-950 px-4 py-3 font-mono text-xs whitespace-nowrap text-neutral-100">npx skills add maulanashalihin/be-ui-svelte --skill beui-svelte</pre>
+				<pre class="mt-4 overflow-x-auto rounded-2xl bg-neutral-950 px-4 py-3 font-mono text-xs whitespace-nowrap text-neutral-100">npx skills add maulanashalihin/beui-svelte --skill beui-svelte</pre>
 			</article>
 			<article class="rounded-3xl border border-border bg-card p-6">
 				<h3 class="font-medium text-foreground">Catalog manifest</h3>
@@ -338,7 +338,7 @@ bun add lucide-svelte clsx tailwind-merge`;
 					<span class="font-medium text-foreground">beUI elsewhere</span>
 					<a href="https://beui.dev" target="_blank" rel="noreferrer" class="text-muted-foreground transition-colors hover:text-foreground">React library</a>
 					<a href="https://github.com/starc007/beui-native" target="_blank" rel="noreferrer" class="text-muted-foreground transition-colors hover:text-foreground">React Native</a>
-					<a href="https://github.com/maulanashalihin/be-ui-svelte" target="_blank" rel="noreferrer" class="text-muted-foreground transition-colors hover:text-foreground">GitHub</a>
+					<a href="https://github.com/maulanashalihin/beui-svelte" target="_blank" rel="noreferrer" class="text-muted-foreground transition-colors hover:text-foreground">GitHub</a>
 				</div>
 			</nav>
 		</div>

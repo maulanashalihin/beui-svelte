@@ -7,7 +7,7 @@ description: Install and use beUI Svelte components (Svelte 5 motion component l
 
 beUI Svelte is the Svelte 5 port of [beUI](https://beui.dev): 205 pages / 243 installable components (motion primitives, blocks, charts, casino, micro-interactions, agent UI, 48 synthesized sounds). Distribution is **copy-paste source**, not an npm runtime dependency: you copy a component's `.svelte` files (plus the shared `src/lib` files it imports) into the user's project and own the code.
 
-Source repo: https://github.com/maulanashalihin/be-ui-svelte (this skill usually sits inside it at `skills/beui-svelte/`).
+Source repo: https://github.com/maulanashalihin/beui-svelte (this skill usually sits inside it at `skills/beui-svelte/`).
 
 ## Prerequisites (verify before installing anything)
 

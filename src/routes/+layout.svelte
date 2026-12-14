@@ -16,7 +16,7 @@
 			<a href="/#install" class="transition-colors hover:text-foreground">Install</a>
 			<a href="/#agents" class="transition-colors hover:text-foreground">For agents</a>
 			<a
-				href="https://github.com/maulanashalihin/be-ui-svelte"
+				href="https://github.com/maulanashalihin/beui-svelte"
 				target="_blank"
 				rel="noreferrer"
 				class="transition-colors hover:text-foreground"

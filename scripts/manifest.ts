@@ -218,10 +218,10 @@ for (const [slug, relFiles] of Object.entries(INSTALL_ALIASES)) {
 }
 
 const catalog = {
-	generatedFrom: `be-ui-svelte@${pkg.version}+${sha}`,
+	generatedFrom: `beui-svelte@${pkg.version}+${sha}`,
 	name: 'beUI Svelte',
 	version: pkg.version,
-	repository: 'https://github.com/starc007/be-ui-svelte',
+	repository: 'https://github.com/maulanashalihin/beui-svelte',
 	components: components.sort((a, b) => String(a.slug).localeCompare(String(b.slug)))
 };
 

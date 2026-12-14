@@ -5,7 +5,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/maulanashalihin/be-ui-svelte/blob/main/LICENSE"><img alt="License: MIT" src="https://img.shields.io/github/license/maulanashalihin/be-ui-svelte?color=000000&style=flat-square" /></a>
+  <a href="https://github.com/maulanashalihin/beui-svelte/blob/main/LICENSE"><img alt="License: MIT" src="https://img.shields.io/github/license/maulanashalihin/beui-svelte?color=000000&style=flat-square" /></a>
   <a href="https://beui.dev"><img alt="beUI" src="https://img.shields.io/badge/beui.dev-React%20%2B%20React%20Native-000000?style=flat-square" /></a>
 </p>
 
@@ -112,4 +112,4 @@ docs/PLAN.md            original porting plan & decisions
 
 ## License
 
-MIT — see [LICENSE](./LICENSE). beUI is by [Saurabh Chauhan](https://github.com/starc007); this Svelte port lives at [github.com/maulanashalihin/be-ui-svelte](https://github.com/maulanashalihin/be-ui-svelte). Docs site and registry integration: [beui.dev](https://beui.dev).
+MIT — see [LICENSE](./LICENSE). beUI is by [Saurabh Chauhan](https://github.com/starc007); this Svelte port lives at [github.com/maulanashalihin/beui-svelte](https://github.com/maulanashalihin/beui-svelte). Docs site and registry integration: [beui.dev](https://beui.dev).

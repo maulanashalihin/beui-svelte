@@ -36,7 +36,7 @@ Kontrak publik React di `/r/{name}.json` tidak disentuh.
 ## Target struktur
 
 ```
-be-ui-svelte/
+beui-svelte/
   src/lib/
     components/{motion,charts,agents}/   # *.svelte, satu komponen per file
     hooks/*.svelte.ts                    # rune modules: dismiss, focus-trap, row-cursor, ...
@@ -158,7 +158,7 @@ cek keyboard/focus + reduced motion manual. Test otomatis hanya aksesibilitas
 
 ### Phase 4 — Integrasi ke beUI (repo `../be-ui`)
 Setelah manifest stabil, tiru integrasi native:
-1. `scripts/sync-svelte.ts` di beUI → `lib/svelte/catalog.json` (+ `generatedFrom: be-ui-svelte@<commit>`).
+1. `scripts/sync-svelte.ts` di beUI → `lib/svelte/catalog.json` (+ `generatedFrom: beui-svelte@<commit>`).
 2. `lib/svelte-registry.ts` + route Worker `/svelte/r/*` (tambah ke `run_worker_first`).
 3. Halaman `/svelte` & `/svelte/[slug]`, markdown twin, entri `llms.txt`,
    switcher React/Svelte di sidebar (meniru platform switch native).
