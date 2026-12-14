@@ -126,6 +126,21 @@ function demoFor(slug: string, category: string, firstPath: string): string | nu
 	return null;
 }
 
+/**
+ * Landing/directory collection for an entry, derived from its demo route:
+ * charts/agents/sounds by catalog category, casino/micro/blocks by demo
+ * playground group, everything else is a core motion component.
+ */
+function collectionFor(demo: string | null, category: string): string {
+	if (category === 'charts') return 'charts';
+	if (category === 'agents') return 'agents';
+	if (category === 'sounds') return 'sounds';
+	if (demo === '/playground/casino') return 'casino';
+	if (demo?.startsWith('/playground/micro')) return 'micro';
+	if (demo?.startsWith('/playground/blocks')) return 'blocks';
+	return 'components';
+}
+
 const catalog = JSON.parse(readFileSync(catalogPath, 'utf8')) as { components: CatalogComponent[] };
 
 const entries = catalog.components
@@ -137,6 +152,7 @@ const entries = catalog.components
 		const demo = demoFor(c.slug, c.category, first);
 		return {
 			slug: c.slug,
+			collection: collectionFor(demo, c.category),
 			title: c.slug
 				.split('-')
 				.map((w) => w.charAt(0).toUpperCase() + w.slice(1))

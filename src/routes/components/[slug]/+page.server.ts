@@ -6,6 +6,7 @@ import directory from '$lib/component-directory.json';
 
 type DirEntry = {
 	slug: string;
+	collection: string;
 	title: string;
 	category: string;
 	src: string;
@@ -64,7 +65,7 @@ function catalogInfo(slug: string): { libraries: string[]; shared: string[] } {
 export const load: PageServerLoad = ({ params }) => {
 	const entry = entries.find((e) => e.slug === params.slug);
 	if (!entry) error(404, `Unknown component: ${params.slug}`);
-	const siblings = entries.filter((e) => e.category === entry.category);
+	const siblings = entries.filter((e) => e.collection === entry.collection);
 	const index = siblings.findIndex((e) => e.slug === entry.slug);
 	const { libraries, shared } = catalogInfo(entry.slug);
 	return {

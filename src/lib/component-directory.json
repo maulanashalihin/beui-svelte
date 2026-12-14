@@ -1,6 +1,7 @@
 [
   {
     "slug": "agent-action-button",
+    "collection": "agents",
     "title": "Agent Action Button",
     "category": "agents",
     "src": "lib/components/agents/agent-action-button.svelte",
@@ -10,6 +11,7 @@
   },
   {
     "slug": "agent-activity",
+    "collection": "agents",
     "title": "Agent Activity",
     "category": "agents",
     "src": "lib/components/agents/agent-activity",
@@ -19,6 +21,7 @@
   },
   {
     "slug": "agent-code",
+    "collection": "agents",
     "title": "Agent Code",
     "category": "agents",
     "src": "lib/components/agents/agent-code.svelte",
@@ -28,6 +31,7 @@
   },
   {
     "slug": "agent-code-line",
+    "collection": "agents",
     "title": "Agent Code Line",
     "category": "agents",
     "src": "lib/components/agents/agent-code-line.svelte",
@@ -37,6 +41,7 @@
   },
   {
     "slug": "agent-disclosure",
+    "collection": "agents",
     "title": "Agent Disclosure",
     "category": "agents",
     "src": "lib/components/agents/agent-disclosure.svelte",
@@ -46,6 +51,7 @@
   },
   {
     "slug": "ai-sidebar",
+    "collection": "agents",
     "title": "Ai Sidebar",
     "category": "agents",
     "src": "lib/components/agents/ai-sidebar",
@@ -55,6 +61,7 @@
   },
   {
     "slug": "approval-card",
+    "collection": "agents",
     "title": "Approval Card",
     "category": "agents",
     "src": "lib/components/agents/approval-card",
@@ -64,6 +71,7 @@
   },
   {
     "slug": "chat-app",
+    "collection": "agents",
     "title": "Chat App",
     "category": "agents",
     "src": "lib/components/agents/chat-app.svelte",
@@ -73,6 +81,7 @@
   },
   {
     "slug": "citation",
+    "collection": "agents",
     "title": "Citation",
     "category": "agents",
     "src": "lib/components/agents/citation.svelte",
@@ -82,6 +91,7 @@
   },
   {
     "slug": "citation-favicon",
+    "collection": "agents",
     "title": "Citation Favicon",
     "category": "agents",
     "src": "lib/components/agents/citation-favicon.svelte",
@@ -91,6 +101,7 @@
   },
   {
     "slug": "citation-list",
+    "collection": "agents",
     "title": "Citation List",
     "category": "agents",
     "src": "lib/components/agents/citation-list.svelte",
@@ -100,6 +111,7 @@
   },
   {
     "slug": "citation-stack",
+    "collection": "agents",
     "title": "Citation Stack",
     "category": "agents",
     "src": "lib/components/agents/citation-stack.svelte",
@@ -109,6 +121,7 @@
   },
   {
     "slug": "citations",
+    "collection": "agents",
     "title": "Citations",
     "category": "agents",
     "src": "lib/components/agents/citations.svelte",
@@ -118,6 +131,7 @@
   },
   {
     "slug": "clip-resize-frame",
+    "collection": "agents",
     "title": "Clip Resize Frame",
     "category": "agents",
     "src": "lib/components/agents/clip-resize-frame.svelte",
@@ -127,6 +141,7 @@
   },
   {
     "slug": "code-block",
+    "collection": "agents",
     "title": "Code Block",
     "category": "agents",
     "src": "lib/components/agents/code-block.svelte",
@@ -136,6 +151,7 @@
   },
   {
     "slug": "context-meter",
+    "collection": "agents",
     "title": "Context Meter",
     "category": "agents",
     "src": "lib/components/agents/context-meter.svelte",
@@ -145,6 +161,7 @@
   },
   {
     "slug": "file-diff",
+    "collection": "agents",
     "title": "File Diff",
     "category": "agents",
     "src": "lib/components/agents/file-diff.svelte",
@@ -154,6 +171,7 @@
   },
   {
     "slug": "icon-swap",
+    "collection": "agents",
     "title": "Icon Swap",
     "category": "agents",
     "src": "lib/components/agents/icon-swap.svelte",
@@ -163,6 +181,7 @@
   },
   {
     "slug": "image-generation",
+    "collection": "agents",
     "title": "Image Generation",
     "category": "agents",
     "src": "lib/components/agents/image-generation.svelte",
@@ -172,6 +191,7 @@
   },
   {
     "slug": "image-generation-dither",
+    "collection": "agents",
     "title": "Image Generation Dither",
     "category": "agents",
     "src": "lib/components/agents/image-generation-dither.svelte",
@@ -181,6 +201,7 @@
   },
   {
     "slug": "loading-states",
+    "collection": "agents",
     "title": "Loading States",
     "category": "agents",
     "src": "lib/components/agents/loading-states",
@@ -190,6 +211,7 @@
   },
   {
     "slug": "message",
+    "collection": "agents",
     "title": "Message",
     "category": "agents",
     "src": "lib/components/agents/message.svelte",
@@ -199,6 +221,7 @@
   },
   {
     "slug": "message-avatar",
+    "collection": "agents",
     "title": "Message Avatar",
     "category": "agents",
     "src": "lib/components/agents/message-avatar.svelte",
@@ -208,6 +231,7 @@
   },
   {
     "slug": "message-bubble",
+    "collection": "agents",
     "title": "Message Bubble",
     "category": "agents",
     "src": "lib/components/agents/message-bubble.svelte",
@@ -217,6 +241,7 @@
   },
   {
     "slug": "message-bubble-collapsible",
+    "collection": "agents",
     "title": "Message Bubble Collapsible",
     "category": "agents",
     "src": "lib/components/agents/message-bubble-collapsible.svelte",
@@ -226,6 +251,7 @@
   },
   {
     "slug": "message-bubble-content",
+    "collection": "agents",
     "title": "Message Bubble Content",
     "category": "agents",
     "src": "lib/components/agents/message-bubble-content.svelte",
@@ -235,6 +261,7 @@
   },
   {
     "slug": "message-bubble-group",
+    "collection": "agents",
     "title": "Message Bubble Group",
     "category": "agents",
     "src": "lib/components/agents/message-bubble-group.svelte",
@@ -244,6 +271,7 @@
   },
   {
     "slug": "message-content",
+    "collection": "agents",
     "title": "Message Content",
     "category": "agents",
     "src": "lib/components/agents/message-content.svelte",
@@ -253,6 +281,7 @@
   },
   {
     "slug": "message-footer",
+    "collection": "agents",
     "title": "Message Footer",
     "category": "agents",
     "src": "lib/components/agents/message-footer.svelte",
@@ -262,6 +291,7 @@
   },
   {
     "slug": "message-group",
+    "collection": "agents",
     "title": "Message Group",
     "category": "agents",
     "src": "lib/components/agents/message-group.svelte",
@@ -271,6 +301,7 @@
   },
   {
     "slug": "message-header",
+    "collection": "agents",
     "title": "Message Header",
     "category": "agents",
     "src": "lib/components/agents/message-header.svelte",
@@ -280,6 +311,7 @@
   },
   {
     "slug": "message-marker",
+    "collection": "agents",
     "title": "Message Marker",
     "category": "agents",
     "src": "lib/components/agents/message-marker.svelte",
@@ -289,6 +321,7 @@
   },
   {
     "slug": "message-scroller",
+    "collection": "agents",
     "title": "Message Scroller",
     "category": "agents",
     "src": "lib/components/agents/message-scroller.svelte",
@@ -298,6 +331,7 @@
   },
   {
     "slug": "message-typing",
+    "collection": "agents",
     "title": "Message Typing",
     "category": "agents",
     "src": "lib/components/agents/message-typing.svelte",
@@ -307,6 +341,7 @@
   },
   {
     "slug": "prompt-input",
+    "collection": "agents",
     "title": "Prompt Input",
     "category": "agents",
     "src": "lib/components/agents/prompt-input.svelte",
@@ -316,6 +351,7 @@
   },
   {
     "slug": "streaming-response",
+    "collection": "agents",
     "title": "Streaming Response",
     "category": "agents",
     "src": "lib/components/agents/streaming-response.svelte",
@@ -325,6 +361,7 @@
   },
   {
     "slug": "todo-list",
+    "collection": "agents",
     "title": "Todo List",
     "category": "agents",
     "src": "lib/components/agents/todo-list.svelte",
@@ -334,6 +371,7 @@
   },
   {
     "slug": "todo-status-icon",
+    "collection": "agents",
     "title": "Todo Status Icon",
     "category": "agents",
     "src": "lib/components/agents/todo-status-icon.svelte",
@@ -343,6 +381,7 @@
   },
   {
     "slug": "tool-approval",
+    "collection": "agents",
     "title": "Tool Approval",
     "category": "agents",
     "src": "lib/components/agents/tool-approval.svelte",
@@ -352,6 +391,7 @@
   },
   {
     "slug": "tool-approval-code",
+    "collection": "agents",
     "title": "Tool Approval Code",
     "category": "agents",
     "src": "lib/components/agents/tool-approval-code.svelte",
@@ -361,6 +401,7 @@
   },
   {
     "slug": "tool-result",
+    "collection": "agents",
     "title": "Tool Result",
     "category": "agents",
     "src": "lib/components/agents/tool-result.svelte",
@@ -370,6 +411,7 @@
   },
   {
     "slug": "tool-result-output",
+    "collection": "agents",
     "title": "Tool Result Output",
     "category": "agents",
     "src": "lib/components/agents/tool-result-output.svelte",
@@ -379,6 +421,7 @@
   },
   {
     "slug": "use-status-open",
+    "collection": "agents",
     "title": "Use Status Open",
     "category": "agents",
     "src": "lib/components/agents/use-status-open.svelte.ts",
@@ -388,6 +431,7 @@
   },
   {
     "slug": "voice-note",
+    "collection": "agents",
     "title": "Voice Note",
     "category": "agents",
     "src": "lib/components/agents/voice-note.svelte",
@@ -397,6 +441,7 @@
   },
   {
     "slug": "voice-orb",
+    "collection": "agents",
     "title": "Voice Orb",
     "category": "agents",
     "src": "lib/components/agents/voice-orb.svelte",
@@ -406,6 +451,7 @@
   },
   {
     "slug": "bar-chart",
+    "collection": "charts",
     "title": "Bar Chart",
     "category": "charts",
     "src": "lib/components/charts/bar-chart.svelte",
@@ -415,6 +461,7 @@
   },
   {
     "slug": "bump-chart",
+    "collection": "charts",
     "title": "Bump Chart",
     "category": "charts",
     "src": "lib/components/charts/bump-chart.svelte",
@@ -424,6 +471,7 @@
   },
   {
     "slug": "candlestick-chart",
+    "collection": "charts",
     "title": "Candlestick Chart",
     "category": "charts",
     "src": "lib/components/charts/candlestick-chart",
@@ -433,6 +481,7 @@
   },
   {
     "slug": "composition-chart",
+    "collection": "charts",
     "title": "Composition Chart",
     "category": "charts",
     "src": "lib/components/charts/composition-chart",
@@ -442,6 +491,7 @@
   },
   {
     "slug": "donut-chart",
+    "collection": "charts",
     "title": "Donut Chart",
     "category": "charts",
     "src": "lib/components/charts/donut-chart",
@@ -451,6 +501,7 @@
   },
   {
     "slug": "funnel-chart",
+    "collection": "charts",
     "title": "Funnel Chart",
     "category": "charts",
     "src": "lib/components/charts/funnel-chart.svelte",
@@ -460,6 +511,7 @@
   },
   {
     "slug": "heat-calendar",
+    "collection": "charts",
     "title": "Heat Calendar",
     "category": "charts",
     "src": "lib/components/charts/heat-calendar",
@@ -469,6 +521,7 @@
   },
   {
     "slug": "line-chart",
+    "collection": "charts",
     "title": "Line Chart",
     "category": "charts",
     "src": "lib/components/charts/line-chart",
@@ -478,6 +531,7 @@
   },
   {
     "slug": "liquidity-heatmap",
+    "collection": "charts",
     "title": "Liquidity Heatmap",
     "category": "charts",
     "src": "lib/components/charts/liquidity-heatmap",
@@ -487,6 +541,7 @@
   },
   {
     "slug": "order-book",
+    "collection": "charts",
     "title": "Order Book",
     "category": "charts",
     "src": "lib/components/charts/order-book",
@@ -496,6 +551,7 @@
   },
   {
     "slug": "price-target-fan",
+    "collection": "charts",
     "title": "Price Target Fan",
     "category": "charts",
     "src": "lib/components/charts/price-target-fan",
@@ -505,6 +561,7 @@
   },
   {
     "slug": "returns-calendar",
+    "collection": "charts",
     "title": "Returns Calendar",
     "category": "charts",
     "src": "lib/components/charts/returns-calendar",
@@ -514,6 +571,7 @@
   },
   {
     "slug": "sankey-chart",
+    "collection": "charts",
     "title": "Sankey Chart",
     "category": "charts",
     "src": "lib/components/charts/sankey-chart",
@@ -523,6 +581,7 @@
   },
   {
     "slug": "sparkline",
+    "collection": "charts",
     "title": "Sparkline",
     "category": "charts",
     "src": "lib/components/charts/sparkline.svelte",
@@ -532,6 +591,7 @@
   },
   {
     "slug": "status-bar",
+    "collection": "charts",
     "title": "Status Bar",
     "category": "charts",
     "src": "lib/components/charts/status-bar.svelte",
@@ -541,6 +601,7 @@
   },
   {
     "slug": "tooltip-anchor",
+    "collection": "charts",
     "title": "Tooltip Anchor",
     "category": "charts",
     "src": "lib/components/charts/tooltip-anchor.svelte",
@@ -550,6 +611,7 @@
   },
   {
     "slug": "treemap",
+    "collection": "charts",
     "title": "Treemap",
     "category": "charts",
     "src": "lib/components/charts/treemap",
@@ -559,6 +621,7 @@
   },
   {
     "slug": "volume-profile",
+    "collection": "charts",
     "title": "Volume Profile",
     "category": "charts",
     "src": "lib/components/charts/volume-profile",
@@ -568,6 +631,7 @@
   },
   {
     "slug": "xy",
+    "collection": "charts",
     "title": "Xy",
     "category": "charts",
     "src": "lib/components/charts/xy",
@@ -577,6 +641,7 @@
   },
   {
     "slug": "action-swap",
+    "collection": "components",
     "title": "Action Swap",
     "category": "motion",
     "src": "lib/components/motion/action-swap",
@@ -586,6 +651,7 @@
   },
   {
     "slug": "action-swap-blur",
+    "collection": "components",
     "title": "Action Swap Blur",
     "category": "motion",
     "src": "lib/components/motion/action-swap",
@@ -595,6 +661,7 @@
   },
   {
     "slug": "action-swap-cascade",
+    "collection": "components",
     "title": "Action Swap Cascade",
     "category": "motion",
     "src": "lib/components/motion/action-swap",
@@ -604,6 +671,7 @@
   },
   {
     "slug": "action-swap-roll",
+    "collection": "components",
     "title": "Action Swap Roll",
     "category": "motion",
     "src": "lib/components/motion/action-swap",
@@ -613,6 +681,7 @@
   },
   {
     "slug": "adaptive-stepper",
+    "collection": "components",
     "title": "Adaptive Stepper",
     "category": "motion",
     "src": "lib/components/motion/adaptive-stepper.svelte",
@@ -622,6 +691,7 @@
   },
   {
     "slug": "adaptive-stepper-action",
+    "collection": "components",
     "title": "Adaptive Stepper Action",
     "category": "motion",
     "src": "lib/components/motion/adaptive-stepper-action.svelte",
@@ -631,6 +701,7 @@
   },
   {
     "slug": "adaptive-stepper-decrement",
+    "collection": "components",
     "title": "Adaptive Stepper Decrement",
     "category": "motion",
     "src": "lib/components/motion/adaptive-stepper-decrement.svelte",
@@ -640,6 +711,7 @@
   },
   {
     "slug": "adaptive-stepper-increment",
+    "collection": "components",
     "title": "Adaptive Stepper Increment",
     "category": "motion",
     "src": "lib/components/motion/adaptive-stepper-increment.svelte",
@@ -649,6 +721,7 @@
   },
   {
     "slug": "adaptive-stepper-value",
+    "collection": "components",
     "title": "Adaptive Stepper Value",
     "category": "motion",
     "src": "lib/components/motion/adaptive-stepper-value.svelte",
@@ -658,6 +731,7 @@
   },
   {
     "slug": "add-to-cart",
+    "collection": "micro",
     "title": "Add To Cart",
     "category": "motion",
     "src": "lib/components/motion/add-to-cart.svelte",
@@ -667,6 +741,7 @@
   },
   {
     "slug": "agent-progress",
+    "collection": "components",
     "title": "Agent Progress",
     "category": "motion",
     "src": "lib/components/agents/loading-states/agent-progress.svelte",
@@ -676,6 +751,7 @@
   },
   {
     "slug": "alert",
+    "collection": "components",
     "title": "Alert",
     "category": "motion",
     "src": "lib/components/motion/alert.svelte",
@@ -685,6 +761,7 @@
   },
   {
     "slug": "alert-action",
+    "collection": "components",
     "title": "Alert Action",
     "category": "motion",
     "src": "lib/components/motion/alert-action.svelte",
@@ -694,6 +771,7 @@
   },
   {
     "slug": "alert-close",
+    "collection": "components",
     "title": "Alert Close",
     "category": "motion",
     "src": "lib/components/motion/alert-close.svelte",
@@ -703,6 +781,7 @@
   },
   {
     "slug": "alert-content",
+    "collection": "components",
     "title": "Alert Content",
     "category": "motion",
     "src": "lib/components/motion/alert-content.svelte",
@@ -712,6 +791,7 @@
   },
   {
     "slug": "alert-description",
+    "collection": "components",
     "title": "Alert Description",
     "category": "motion",
     "src": "lib/components/motion/alert-description.svelte",
@@ -721,6 +801,7 @@
   },
   {
     "slug": "alert-icon",
+    "collection": "components",
     "title": "Alert Icon",
     "category": "motion",
     "src": "lib/components/motion/alert-icon.svelte",
@@ -730,6 +811,7 @@
   },
   {
     "slug": "alert-title",
+    "collection": "components",
     "title": "Alert Title",
     "category": "motion",
     "src": "lib/components/motion/alert-title.svelte",
@@ -739,6 +821,7 @@
   },
   {
     "slug": "animated-badge",
+    "collection": "components",
     "title": "Animated Badge",
     "category": "motion",
     "src": "lib/components/motion/animated-badge.svelte",
@@ -748,6 +831,7 @@
   },
   {
     "slug": "animated-number",
+    "collection": "components",
     "title": "Animated Number",
     "category": "motion",
     "src": "lib/components/motion/animated-number.svelte",
@@ -757,6 +841,7 @@
   },
   {
     "slug": "animated-sidebar",
+    "collection": "components",
     "title": "Animated Sidebar",
     "category": "motion",
     "src": "lib/components/motion/animated-sidebar",
@@ -766,6 +851,7 @@
   },
   {
     "slug": "animated-toast-stack",
+    "collection": "components",
     "title": "Animated Toast Stack",
     "category": "motion",
     "src": "lib/components/motion/animated-toast-stack.svelte",
@@ -775,6 +861,7 @@
   },
   {
     "slug": "arc-picker",
+    "collection": "components",
     "title": "Arc Picker",
     "category": "motion",
     "src": "lib/components/motion/arc-picker/option.svelte",
@@ -784,6 +871,7 @@
   },
   {
     "slug": "aspect-ratio",
+    "collection": "components",
     "title": "Aspect Ratio",
     "category": "motion",
     "src": "lib/components/motion/aspect-ratio.svelte",
@@ -793,6 +881,7 @@
   },
   {
     "slug": "aspect-ratio-image",
+    "collection": "components",
     "title": "Aspect Ratio Image",
     "category": "motion",
     "src": "lib/components/motion/aspect-ratio-image.svelte",
@@ -802,6 +891,7 @@
   },
   {
     "slug": "attachment-upload",
+    "collection": "blocks",
     "title": "Attachment Upload",
     "category": "motion",
     "src": "lib/components/motion/attachment-upload",
@@ -811,6 +901,7 @@
   },
   {
     "slug": "availability-scheduler",
+    "collection": "blocks",
     "title": "Availability Scheduler",
     "category": "motion",
     "src": "lib/components/motion/availability-scheduler.svelte",
@@ -820,6 +911,7 @@
   },
   {
     "slug": "avatar",
+    "collection": "components",
     "title": "Avatar",
     "category": "motion",
     "src": "lib/components/motion/avatar.svelte",
@@ -829,6 +921,7 @@
   },
   {
     "slug": "avatar-group",
+    "collection": "components",
     "title": "Avatar Group",
     "category": "motion",
     "src": "lib/components/motion/avatar-group.svelte",
@@ -838,6 +931,7 @@
   },
   {
     "slug": "back-to-top",
+    "collection": "micro",
     "title": "Back To Top",
     "category": "motion",
     "src": "lib/components/motion/back-to-top.svelte",
@@ -847,6 +941,7 @@
   },
   {
     "slug": "before-after-slider",
+    "collection": "components",
     "title": "Before After Slider",
     "category": "motion",
     "src": "lib/components/motion/before-after-slider.svelte",
@@ -856,6 +951,7 @@
   },
   {
     "slug": "bloom-menu",
+    "collection": "blocks",
     "title": "Bloom Menu",
     "category": "motion",
     "src": "lib/components/motion/bloom-menu.svelte",
@@ -865,6 +961,7 @@
   },
   {
     "slug": "bookmark-button",
+    "collection": "micro",
     "title": "Bookmark Button",
     "category": "motion",
     "src": "lib/components/motion/bookmark-button.svelte",
@@ -874,6 +971,7 @@
   },
   {
     "slug": "bookshelf",
+    "collection": "components",
     "title": "Bookshelf",
     "category": "motion",
     "src": "lib/components/motion/bookshelf.svelte",
@@ -883,6 +981,7 @@
   },
   {
     "slug": "bottom-sheet",
+    "collection": "components",
     "title": "Bottom Sheet",
     "category": "motion",
     "src": "lib/components/motion/bottom-sheet.svelte",
@@ -892,6 +991,7 @@
   },
   {
     "slug": "bounce-sidebar",
+    "collection": "components",
     "title": "Bounce Sidebar",
     "category": "motion",
     "src": "lib/components/motion/bounce-sidebar.svelte",
@@ -901,6 +1001,7 @@
   },
   {
     "slug": "bouncy-accordion",
+    "collection": "components",
     "title": "Bouncy Accordion",
     "category": "motion",
     "src": "lib/components/motion/bouncy-accordion.svelte",
@@ -910,6 +1011,7 @@
   },
   {
     "slug": "bouncy-accordion-row",
+    "collection": "components",
     "title": "Bouncy Accordion Row",
     "category": "motion",
     "src": "lib/components/motion/bouncy-accordion-row.svelte",
@@ -919,6 +1021,7 @@
   },
   {
     "slug": "breadcrumb",
+    "collection": "components",
     "title": "Breadcrumb",
     "category": "motion",
     "src": "lib/components/motion/breadcrumb.svelte",
@@ -928,6 +1031,7 @@
   },
   {
     "slug": "breadcrumb-ellipsis",
+    "collection": "components",
     "title": "Breadcrumb Ellipsis",
     "category": "motion",
     "src": "lib/components/motion/breadcrumb-ellipsis.svelte",
@@ -937,6 +1041,7 @@
   },
   {
     "slug": "breadcrumb-item",
+    "collection": "components",
     "title": "Breadcrumb Item",
     "category": "motion",
     "src": "lib/components/motion/breadcrumb-item.svelte",
@@ -946,6 +1051,7 @@
   },
   {
     "slug": "breadcrumb-link",
+    "collection": "components",
     "title": "Breadcrumb Link",
     "category": "motion",
     "src": "lib/components/motion/breadcrumb-link.svelte",
@@ -955,6 +1061,7 @@
   },
   {
     "slug": "breadcrumb-list",
+    "collection": "components",
     "title": "Breadcrumb List",
     "category": "motion",
     "src": "lib/components/motion/breadcrumb-list.svelte",
@@ -964,6 +1071,7 @@
   },
   {
     "slug": "breadcrumb-page",
+    "collection": "components",
     "title": "Breadcrumb Page",
     "category": "motion",
     "src": "lib/components/motion/breadcrumb-page.svelte",
@@ -973,6 +1081,7 @@
   },
   {
     "slug": "breadcrumb-separator",
+    "collection": "components",
     "title": "Breadcrumb Separator",
     "category": "motion",
     "src": "lib/components/motion/breadcrumb-separator.svelte",
@@ -982,6 +1091,7 @@
   },
   {
     "slug": "button",
+    "collection": "components",
     "title": "Button",
     "category": "motion",
     "src": "lib/components/motion/button",
@@ -991,6 +1101,7 @@
   },
   {
     "slug": "button-base",
+    "collection": "components",
     "title": "Button Base",
     "category": "motion",
     "src": "lib/components/motion/button",
@@ -1000,6 +1111,7 @@
   },
   {
     "slug": "button-magnetic",
+    "collection": "components",
     "title": "Button Magnetic",
     "category": "motion",
     "src": "lib/components/motion/button/magnetic-button.svelte",
@@ -1009,6 +1121,7 @@
   },
   {
     "slug": "button-metallic",
+    "collection": "components",
     "title": "Button Metallic",
     "category": "motion",
     "src": "lib/components/motion/button/metallic-button.svelte",
@@ -1018,6 +1131,7 @@
   },
   {
     "slug": "button-stateful",
+    "collection": "components",
     "title": "Button Stateful",
     "category": "motion",
     "src": "lib/components/motion/button/stateful-button.svelte",
@@ -1027,6 +1141,7 @@
   },
   {
     "slug": "card",
+    "collection": "components",
     "title": "Card",
     "category": "motion",
     "src": "lib/components/motion/card.svelte",
@@ -1036,6 +1151,7 @@
   },
   {
     "slug": "card-action",
+    "collection": "components",
     "title": "Card Action",
     "category": "motion",
     "src": "lib/components/motion/card-action.svelte",
@@ -1045,6 +1161,7 @@
   },
   {
     "slug": "card-content",
+    "collection": "components",
     "title": "Card Content",
     "category": "motion",
     "src": "lib/components/motion/card-content.svelte",
@@ -1054,6 +1171,7 @@
   },
   {
     "slug": "card-dealer",
+    "collection": "blocks",
     "title": "Card Dealer",
     "category": "motion",
     "src": "lib/components/motion/card-dealer.svelte",
@@ -1063,6 +1181,7 @@
   },
   {
     "slug": "card-description",
+    "collection": "components",
     "title": "Card Description",
     "category": "motion",
     "src": "lib/components/motion/card-description.svelte",
@@ -1072,6 +1191,7 @@
   },
   {
     "slug": "card-folder",
+    "collection": "blocks",
     "title": "Card Folder",
     "category": "motion",
     "src": "lib/components/motion/card-folder.svelte",
@@ -1081,6 +1201,7 @@
   },
   {
     "slug": "card-footer",
+    "collection": "components",
     "title": "Card Footer",
     "category": "motion",
     "src": "lib/components/motion/card-footer.svelte",
@@ -1090,6 +1211,7 @@
   },
   {
     "slug": "card-header",
+    "collection": "components",
     "title": "Card Header",
     "category": "motion",
     "src": "lib/components/motion/card-header.svelte",
@@ -1099,6 +1221,7 @@
   },
   {
     "slug": "card-title",
+    "collection": "components",
     "title": "Card Title",
     "category": "motion",
     "src": "lib/components/motion/card-title.svelte",
@@ -1108,6 +1231,7 @@
   },
   {
     "slug": "casino",
+    "collection": "casino",
     "title": "Casino",
     "category": "motion",
     "src": "lib/components/motion/casino",
@@ -1117,6 +1241,7 @@
   },
   {
     "slug": "center-morph-modal",
+    "collection": "components",
     "title": "Center Morph Modal",
     "category": "motion",
     "src": "lib/components/motion/center-morph-modal.svelte",
@@ -1126,6 +1251,7 @@
   },
   {
     "slug": "center-morph-modal-close",
+    "collection": "components",
     "title": "Center Morph Modal Close",
     "category": "motion",
     "src": "lib/components/motion/center-morph-modal-close.svelte",
@@ -1135,6 +1261,7 @@
   },
   {
     "slug": "center-morph-modal-content",
+    "collection": "components",
     "title": "Center Morph Modal Content",
     "category": "motion",
     "src": "lib/components/motion/center-morph-modal-content.svelte",
@@ -1144,6 +1271,7 @@
   },
   {
     "slug": "center-morph-modal-trigger",
+    "collection": "components",
     "title": "Center Morph Modal Trigger",
     "category": "motion",
     "src": "lib/components/motion/center-morph-modal-trigger.svelte",
@@ -1153,6 +1281,7 @@
   },
   {
     "slug": "checkbox",
+    "collection": "components",
     "title": "Checkbox",
     "category": "motion",
     "src": "lib/components/motion/checkbox.svelte",
@@ -1162,6 +1291,7 @@
   },
   {
     "slug": "chromatic-text-reveal",
+    "collection": "components",
     "title": "Chromatic Text Reveal",
     "category": "motion",
     "src": "lib/components/motion/chromatic-text-reveal.svelte",
@@ -1171,6 +1301,7 @@
   },
   {
     "slug": "clap-button",
+    "collection": "micro",
     "title": "Clap Button",
     "category": "motion",
     "src": "lib/components/motion/clap-button.svelte",
@@ -1180,6 +1311,7 @@
   },
   {
     "slug": "click-burst",
+    "collection": "micro",
     "title": "Click Burst",
     "category": "motion",
     "src": "lib/components/motion/click-burst.svelte",
@@ -1189,6 +1321,7 @@
   },
   {
     "slug": "collapsible",
+    "collection": "components",
     "title": "Collapsible",
     "category": "motion",
     "src": "lib/components/motion/collapsible.svelte",
@@ -1198,6 +1331,7 @@
   },
   {
     "slug": "collapsible-content",
+    "collection": "components",
     "title": "Collapsible Content",
     "category": "motion",
     "src": "lib/components/motion/collapsible-content.svelte",
@@ -1207,6 +1341,7 @@
   },
   {
     "slug": "collapsible-indicator",
+    "collection": "components",
     "title": "Collapsible Indicator",
     "category": "motion",
     "src": "lib/components/motion/collapsible-indicator.svelte",
@@ -1216,6 +1351,7 @@
   },
   {
     "slug": "collapsible-trigger",
+    "collection": "components",
     "title": "Collapsible Trigger",
     "category": "motion",
     "src": "lib/components/motion/collapsible-trigger.svelte",
@@ -1225,6 +1361,7 @@
   },
   {
     "slug": "color-picker",
+    "collection": "components",
     "title": "Color Picker",
     "category": "motion",
     "src": "lib/components/motion/color-picker",
@@ -1234,6 +1371,7 @@
   },
   {
     "slug": "color-selector",
+    "collection": "components",
     "title": "Color Selector",
     "category": "motion",
     "src": "lib/components/motion/color-selector.svelte",
@@ -1243,6 +1381,7 @@
   },
   {
     "slug": "color-selector-item",
+    "collection": "components",
     "title": "Color Selector Item",
     "category": "motion",
     "src": "lib/components/motion/color-selector-item.svelte",
@@ -1252,6 +1391,7 @@
   },
   {
     "slug": "color-selector-label",
+    "collection": "components",
     "title": "Color Selector Label",
     "category": "motion",
     "src": "lib/components/motion/color-selector-label.svelte",
@@ -1261,6 +1401,7 @@
   },
   {
     "slug": "color-selector-list",
+    "collection": "components",
     "title": "Color Selector List",
     "category": "motion",
     "src": "lib/components/motion/color-selector-list.svelte",
@@ -1270,6 +1411,7 @@
   },
   {
     "slug": "combobox",
+    "collection": "components",
     "title": "Combobox",
     "category": "motion",
     "src": "lib/components/motion/combobox",
@@ -1279,6 +1421,7 @@
   },
   {
     "slug": "command-palette",
+    "collection": "blocks",
     "title": "Command Palette",
     "category": "motion",
     "src": "lib/components/motion/command-palette.svelte",
@@ -1288,6 +1431,7 @@
   },
   {
     "slug": "command-search",
+    "collection": "blocks",
     "title": "Command Search",
     "category": "motion",
     "src": "lib/components/motion/command-search.ts",
@@ -1297,6 +1441,7 @@
   },
   {
     "slug": "confetti",
+    "collection": "micro",
     "title": "Confetti",
     "category": "motion",
     "src": "lib/components/motion/confetti.svelte",
@@ -1306,6 +1451,7 @@
   },
   {
     "slug": "context-menu",
+    "collection": "components",
     "title": "Context Menu",
     "category": "motion",
     "src": "lib/components/motion/context-menu.svelte",
@@ -1315,6 +1461,7 @@
   },
   {
     "slug": "context-menu-checkbox-item",
+    "collection": "components",
     "title": "Context Menu Checkbox Item",
     "category": "motion",
     "src": "lib/components/motion/context-menu-checkbox-item.svelte",
@@ -1324,6 +1471,7 @@
   },
   {
     "slug": "context-menu-content",
+    "collection": "components",
     "title": "Context Menu Content",
     "category": "motion",
     "src": "lib/components/motion/context-menu-content.svelte",
@@ -1333,6 +1481,7 @@
   },
   {
     "slug": "context-menu-item",
+    "collection": "components",
     "title": "Context Menu Item",
     "category": "motion",
     "src": "lib/components/motion/context-menu-item.svelte",
@@ -1342,6 +1491,7 @@
   },
   {
     "slug": "context-menu-label",
+    "collection": "components",
     "title": "Context Menu Label",
     "category": "motion",
     "src": "lib/components/motion/context-menu-label.svelte",
@@ -1351,6 +1501,7 @@
   },
   {
     "slug": "context-menu-radio-group",
+    "collection": "components",
     "title": "Context Menu Radio Group",
     "category": "motion",
     "src": "lib/components/motion/context-menu-radio-group.svelte",
@@ -1360,6 +1511,7 @@
   },
   {
     "slug": "context-menu-radio-item",
+    "collection": "components",
     "title": "Context Menu Radio Item",
     "category": "motion",
     "src": "lib/components/motion/context-menu-radio-item.svelte",
@@ -1369,6 +1521,7 @@
   },
   {
     "slug": "context-menu-separator",
+    "collection": "components",
     "title": "Context Menu Separator",
     "category": "motion",
     "src": "lib/components/motion/context-menu-separator.svelte",
@@ -1378,6 +1531,7 @@
   },
   {
     "slug": "context-menu-shortcut",
+    "collection": "components",
     "title": "Context Menu Shortcut",
     "category": "motion",
     "src": "lib/components/motion/context-menu-shortcut.svelte",
@@ -1387,6 +1541,7 @@
   },
   {
     "slug": "context-menu-trigger",
+    "collection": "components",
     "title": "Context Menu Trigger",
     "category": "motion",
     "src": "lib/components/motion/context-menu-trigger.svelte",
@@ -1396,6 +1551,7 @@
   },
   {
     "slug": "copy-button",
+    "collection": "micro",
     "title": "Copy Button",
     "category": "motion",
     "src": "lib/components/motion/copy-button.svelte",
@@ -1405,6 +1561,7 @@
   },
   {
     "slug": "crash",
+    "collection": "casino",
     "title": "Crash",
     "category": "motion",
     "src": "lib/components/motion/crash",
@@ -1414,6 +1571,7 @@
   },
   {
     "slug": "crash-balloon",
+    "collection": "casino",
     "title": "Crash Balloon",
     "category": "motion",
     "src": "lib/components/motion/crash-balloon.svelte",
@@ -1423,6 +1581,7 @@
   },
   {
     "slug": "crash-tower",
+    "collection": "casino",
     "title": "Crash Tower",
     "category": "motion",
     "src": "lib/components/motion/crash-tower.svelte",
@@ -1432,6 +1591,7 @@
   },
   {
     "slug": "cylinder-carousel",
+    "collection": "components",
     "title": "Cylinder Carousel",
     "category": "motion",
     "src": "lib/components/motion/cylinder-carousel.svelte",
@@ -1441,6 +1601,7 @@
   },
   {
     "slug": "date-range-picker",
+    "collection": "components",
     "title": "Date Range Picker",
     "category": "motion",
     "src": "lib/components/motion/date-range-picker",
@@ -1450,6 +1611,7 @@
   },
   {
     "slug": "delete-button",
+    "collection": "micro",
     "title": "Delete Button",
     "category": "motion",
     "src": "lib/components/motion/delete-button.svelte",
@@ -1459,6 +1621,7 @@
   },
   {
     "slug": "digit-swap",
+    "collection": "components",
     "title": "Digit Swap",
     "category": "motion",
     "src": "lib/components/motion/digit-swap.svelte",
@@ -1468,6 +1631,7 @@
   },
   {
     "slug": "digit-swap-glyph",
+    "collection": "components",
     "title": "Digit Swap Glyph",
     "category": "motion",
     "src": "lib/components/motion/digit-swap-glyph.svelte",
@@ -1477,6 +1641,7 @@
   },
   {
     "slug": "dock",
+    "collection": "components",
     "title": "Dock",
     "category": "motion",
     "src": "lib/components/motion/dock.svelte",
@@ -1486,6 +1651,7 @@
   },
   {
     "slug": "dock-item",
+    "collection": "components",
     "title": "Dock Item",
     "category": "motion",
     "src": "lib/components/motion/dock-item.svelte",
@@ -1495,6 +1661,7 @@
   },
   {
     "slug": "dock-separator",
+    "collection": "components",
     "title": "Dock Separator",
     "category": "motion",
     "src": "lib/components/motion/dock-separator.svelte",
@@ -1504,6 +1671,7 @@
   },
   {
     "slug": "download-button",
+    "collection": "micro",
     "title": "Download Button",
     "category": "motion",
     "src": "lib/components/motion/download-button.svelte",
@@ -1513,6 +1681,7 @@
   },
   {
     "slug": "drawer",
+    "collection": "components",
     "title": "Drawer",
     "category": "motion",
     "src": "lib/components/motion/drawer.svelte",
@@ -1522,6 +1691,7 @@
   },
   {
     "slug": "dropdown-menu",
+    "collection": "components",
     "title": "Dropdown Menu",
     "category": "motion",
     "src": "lib/components/motion/dropdown-menu.svelte",
@@ -1531,6 +1701,7 @@
   },
   {
     "slug": "dropdown-menu-checkbox-item",
+    "collection": "components",
     "title": "Dropdown Menu Checkbox Item",
     "category": "motion",
     "src": "lib/components/motion/dropdown-menu-checkbox-item.svelte",
@@ -1540,6 +1711,7 @@
   },
   {
     "slug": "dropdown-menu-content",
+    "collection": "components",
     "title": "Dropdown Menu Content",
     "category": "motion",
     "src": "lib/components/motion/dropdown-menu-content.svelte",
@@ -1549,6 +1721,7 @@
   },
   {
     "slug": "dropdown-menu-item",
+    "collection": "components",
     "title": "Dropdown Menu Item",
     "category": "motion",
     "src": "lib/components/motion/dropdown-menu-item.svelte",
@@ -1558,6 +1731,7 @@
   },
   {
     "slug": "dropdown-menu-label",
+    "collection": "components",
     "title": "Dropdown Menu Label",
     "category": "motion",
     "src": "lib/components/motion/dropdown-menu-label.svelte",
@@ -1567,6 +1741,7 @@
   },
   {
     "slug": "dropdown-menu-radio-group",
+    "collection": "components",
     "title": "Dropdown Menu Radio Group",
     "category": "motion",
     "src": "lib/components/motion/dropdown-menu-radio-group.svelte",
@@ -1576,6 +1751,7 @@
   },
   {
     "slug": "dropdown-menu-radio-item",
+    "collection": "components",
     "title": "Dropdown Menu Radio Item",
     "category": "motion",
     "src": "lib/components/motion/dropdown-menu-radio-item.svelte",
@@ -1585,6 +1761,7 @@
   },
   {
     "slug": "dropdown-menu-separator",
+    "collection": "components",
     "title": "Dropdown Menu Separator",
     "category": "motion",
     "src": "lib/components/motion/dropdown-menu-separator.svelte",
@@ -1594,6 +1771,7 @@
   },
   {
     "slug": "dropdown-menu-shortcut",
+    "collection": "components",
     "title": "Dropdown Menu Shortcut",
     "category": "motion",
     "src": "lib/components/motion/dropdown-menu-shortcut.svelte",
@@ -1603,6 +1781,7 @@
   },
   {
     "slug": "dropdown-menu-sub",
+    "collection": "components",
     "title": "Dropdown Menu Sub",
     "category": "motion",
     "src": "lib/components/motion/dropdown-menu-sub.svelte",
@@ -1612,6 +1791,7 @@
   },
   {
     "slug": "dropdown-menu-sub-content",
+    "collection": "components",
     "title": "Dropdown Menu Sub Content",
     "category": "motion",
     "src": "lib/components/motion/dropdown-menu-sub-content.svelte",
@@ -1621,6 +1801,7 @@
   },
   {
     "slug": "dropdown-menu-sub-trigger",
+    "collection": "components",
     "title": "Dropdown Menu Sub Trigger",
     "category": "motion",
     "src": "lib/components/motion/dropdown-menu-sub-trigger.svelte",
@@ -1630,6 +1811,7 @@
   },
   {
     "slug": "dropdown-menu-trigger",
+    "collection": "components",
     "title": "Dropdown Menu Trigger",
     "category": "motion",
     "src": "lib/components/motion/dropdown-menu-trigger.svelte",
@@ -1639,6 +1821,7 @@
   },
   {
     "slug": "dynamic-island",
+    "collection": "blocks",
     "title": "Dynamic Island",
     "category": "motion",
     "src": "lib/components/motion/dynamic-island.svelte",
@@ -1648,6 +1831,7 @@
   },
   {
     "slug": "dynamic-island-view",
+    "collection": "blocks",
     "title": "Dynamic Island View",
     "category": "motion",
     "src": "lib/components/motion/dynamic-island-view.svelte",
@@ -1657,6 +1841,7 @@
   },
   {
     "slug": "expandable-action-bar",
+    "collection": "blocks",
     "title": "Expandable Action Bar",
     "category": "motion",
     "src": "lib/components/motion/expandable-action-bar.svelte",
@@ -1666,6 +1851,7 @@
   },
   {
     "slug": "expandable-action-bar-item",
+    "collection": "blocks",
     "title": "Expandable Action Bar Item",
     "category": "motion",
     "src": "lib/components/motion/expandable-action-bar-item.svelte",
@@ -1675,6 +1861,7 @@
   },
   {
     "slug": "expandable-button",
+    "collection": "components",
     "title": "Expandable Button",
     "category": "motion",
     "src": "lib/components/motion/expandable-button.svelte",
@@ -1684,6 +1871,7 @@
   },
   {
     "slug": "expandable-chip",
+    "collection": "components",
     "title": "Expandable Chip",
     "category": "motion",
     "src": "lib/components/motion/expandable-chip.svelte",
@@ -1693,6 +1881,7 @@
   },
   {
     "slug": "expandable-control",
+    "collection": "components",
     "title": "Expandable Control",
     "category": "motion",
     "src": "lib/components/motion",
@@ -1702,6 +1891,7 @@
   },
   {
     "slug": "expandable-tabs",
+    "collection": "blocks",
     "title": "Expandable Tabs",
     "category": "motion",
     "src": "lib/components/motion/expandable-tabs.svelte",
@@ -1711,6 +1901,7 @@
   },
   {
     "slug": "expandable-tabs-button",
+    "collection": "blocks",
     "title": "Expandable Tabs Button",
     "category": "motion",
     "src": "lib/components/motion/expandable-tabs-button.svelte",
@@ -1720,6 +1911,7 @@
   },
   {
     "slug": "expanding-arrow-button",
+    "collection": "components",
     "title": "Expanding Arrow Button",
     "category": "motion",
     "src": "lib/components/motion/expanding-arrow-button.svelte",
@@ -1729,6 +1921,7 @@
   },
   {
     "slug": "feedback-widget",
+    "collection": "blocks",
     "title": "Feedback Widget",
     "category": "motion",
     "src": "lib/components/motion/feedback-widget.svelte",
@@ -1738,6 +1931,7 @@
   },
   {
     "slug": "file-tree",
+    "collection": "components",
     "title": "File Tree",
     "category": "motion",
     "src": "lib/components/motion/file-tree.svelte",
@@ -1747,6 +1941,7 @@
   },
   {
     "slug": "file-upload",
+    "collection": "blocks",
     "title": "File Upload",
     "category": "motion",
     "src": "lib/components/motion/file-upload.svelte",
@@ -1756,6 +1951,7 @@
   },
   {
     "slug": "flight-seat-map",
+    "collection": "blocks",
     "title": "Flight Seat Map",
     "category": "motion",
     "src": "lib/components/motion/flight-seat-map.svelte",
@@ -1765,6 +1961,7 @@
   },
   {
     "slug": "follow-button",
+    "collection": "micro",
     "title": "Follow Button",
     "category": "motion",
     "src": "lib/components/motion/follow-button.svelte",
@@ -1774,6 +1971,7 @@
   },
   {
     "slug": "hold-action-button",
+    "collection": "components",
     "title": "Hold Action Button",
     "category": "motion",
     "src": "lib/components/motion/hold-action-button.svelte",
@@ -1783,6 +1981,7 @@
   },
   {
     "slug": "image-viewer",
+    "collection": "components",
     "title": "Image Viewer",
     "category": "motion",
     "src": "lib/components/motion/image-viewer.svelte",
@@ -1792,6 +1991,7 @@
   },
   {
     "slug": "infinite-masonry",
+    "collection": "blocks",
     "title": "Infinite Masonry",
     "category": "motion",
     "src": "lib/components/motion/infinite-masonry.svelte",
@@ -1801,6 +2001,7 @@
   },
   {
     "slug": "input",
+    "collection": "components",
     "title": "Input",
     "category": "motion",
     "src": "lib/components/motion/input.svelte",
@@ -1810,6 +2011,7 @@
   },
   {
     "slug": "knockout-bracket",
+    "collection": "blocks",
     "title": "Knockout Bracket",
     "category": "motion",
     "src": "lib/components/motion/knockout-bracket.svelte",
@@ -1819,6 +2021,7 @@
   },
   {
     "slug": "knockout-wheel",
+    "collection": "blocks",
     "title": "Knockout Wheel",
     "category": "motion",
     "src": "lib/components/motion/knockout-wheel.svelte",
@@ -1828,6 +2031,7 @@
   },
   {
     "slug": "like-button",
+    "collection": "micro",
     "title": "Like Button",
     "category": "motion",
     "src": "lib/components/motion/like-button.svelte",
@@ -1837,6 +2041,7 @@
   },
   {
     "slug": "liquid",
+    "collection": "components",
     "title": "Liquid",
     "category": "motion",
     "src": "lib/components/motion/liquid.svelte",
@@ -1846,6 +2051,7 @@
   },
   {
     "slug": "liquid-item",
+    "collection": "components",
     "title": "Liquid Item",
     "category": "motion",
     "src": "lib/components/motion/liquid-item.svelte",
@@ -1855,6 +2061,7 @@
   },
   {
     "slug": "loader",
+    "collection": "components",
     "title": "Loader",
     "category": "motion",
     "src": "lib/components/motion/loader.svelte",
@@ -1864,6 +2071,7 @@
   },
   {
     "slug": "lock-toggle",
+    "collection": "micro",
     "title": "Lock Toggle",
     "category": "motion",
     "src": "lib/components/motion/lock-toggle.svelte",
@@ -1873,6 +2081,7 @@
   },
   {
     "slug": "magnetic",
+    "collection": "components",
     "title": "Magnetic",
     "category": "motion",
     "src": "lib/components/motion/magnetic.svelte",
@@ -1882,6 +2091,7 @@
   },
   {
     "slug": "marquee",
+    "collection": "components",
     "title": "Marquee",
     "category": "motion",
     "src": "lib/components/motion/marquee.svelte",
@@ -1891,6 +2101,7 @@
   },
   {
     "slug": "menu",
+    "collection": "components",
     "title": "Menu",
     "category": "motion",
     "src": "lib/components/motion/menu",
@@ -1900,6 +2111,7 @@
   },
   {
     "slug": "message-status",
+    "collection": "micro",
     "title": "Message Status",
     "category": "motion",
     "src": "lib/components/motion/message-status.svelte",
@@ -1909,6 +2121,7 @@
   },
   {
     "slug": "mines",
+    "collection": "casino",
     "title": "Mines",
     "category": "motion",
     "src": "lib/components/motion/mines.svelte",
@@ -1918,6 +2131,7 @@
   },
   {
     "slug": "morphing-lightbox",
+    "collection": "components",
     "title": "Morphing Lightbox",
     "category": "motion",
     "src": "lib/components/motion/morphing-lightbox.svelte",
@@ -1927,6 +2141,7 @@
   },
   {
     "slug": "morphing-modal",
+    "collection": "components",
     "title": "Morphing Modal",
     "category": "motion",
     "src": "lib/components/motion/morphing-modal.svelte",
@@ -1936,6 +2151,7 @@
   },
   {
     "slug": "morphing-search",
+    "collection": "blocks",
     "title": "Morphing Search",
     "category": "motion",
     "src": "lib/components/motion/morphing-search.svelte",
@@ -1945,6 +2161,7 @@
   },
   {
     "slug": "morphing-search-chips",
+    "collection": "components",
     "title": "Morphing Search Chips",
     "category": "motion",
     "src": "lib/components/motion/morphing-search-chips.svelte",
@@ -1954,6 +2171,7 @@
   },
   {
     "slug": "morphing-tabs",
+    "collection": "blocks",
     "title": "Morphing Tabs",
     "category": "motion",
     "src": "lib/components/motion/morphing-tabs.svelte",
@@ -1963,6 +2181,7 @@
   },
   {
     "slug": "morphing-tabs-tab",
+    "collection": "blocks",
     "title": "Morphing Tabs Tab",
     "category": "motion",
     "src": "lib/components/motion/morphing-tabs-tab.svelte",
@@ -1972,6 +2191,7 @@
   },
   {
     "slug": "multi-select",
+    "collection": "components",
     "title": "Multi Select",
     "category": "motion",
     "src": "lib/components/motion/multi-select",
@@ -1981,6 +2201,7 @@
   },
   {
     "slug": "mute-toggle",
+    "collection": "micro",
     "title": "Mute Toggle",
     "category": "motion",
     "src": "lib/components/motion/mute-toggle.svelte",
@@ -1990,6 +2211,7 @@
   },
   {
     "slug": "not-found",
+    "collection": "blocks",
     "title": "Not Found",
     "category": "motion",
     "src": "lib/components/motion/not-found",
@@ -1999,6 +2221,7 @@
   },
   {
     "slug": "not-found-glitch",
+    "collection": "blocks",
     "title": "Not Found Glitch",
     "category": "motion",
     "src": "lib/components/motion/not-found/glitch.svelte",
@@ -2008,6 +2231,7 @@
   },
   {
     "slug": "not-found-magnetic",
+    "collection": "blocks",
     "title": "Not Found Magnetic",
     "category": "motion",
     "src": "lib/components/motion/not-found/magnetic.svelte",
@@ -2017,6 +2241,7 @@
   },
   {
     "slug": "not-found-spotlight",
+    "collection": "blocks",
     "title": "Not Found Spotlight",
     "category": "motion",
     "src": "lib/components/motion/not-found/spotlight.svelte",
@@ -2026,6 +2251,7 @@
   },
   {
     "slug": "not-found-stacked",
+    "collection": "blocks",
     "title": "Not Found Stacked",
     "category": "motion",
     "src": "lib/components/motion/not-found/stacked.svelte",
@@ -2035,6 +2261,7 @@
   },
   {
     "slug": "not-found-terminal",
+    "collection": "blocks",
     "title": "Not Found Terminal",
     "category": "motion",
     "src": "lib/components/motion/not-found/terminal.svelte",
@@ -2044,6 +2271,7 @@
   },
   {
     "slug": "notification-bell",
+    "collection": "micro",
     "title": "Notification Bell",
     "category": "motion",
     "src": "lib/components/motion/notification-bell.svelte",
@@ -2053,6 +2281,7 @@
   },
   {
     "slug": "notification-stack",
+    "collection": "blocks",
     "title": "Notification Stack",
     "category": "motion",
     "src": "lib/components/motion/notification-stack.svelte",
@@ -2062,6 +2291,7 @@
   },
   {
     "slug": "number-ticker",
+    "collection": "components",
     "title": "Number Ticker",
     "category": "motion",
     "src": "lib/components/motion/number-ticker.svelte",
@@ -2071,6 +2301,7 @@
   },
   {
     "slug": "number-ticker-digit",
+    "collection": "components",
     "title": "Number Ticker Digit",
     "category": "motion",
     "src": "lib/components/motion/number-ticker-digit.svelte",
@@ -2080,6 +2311,7 @@
   },
   {
     "slug": "otp-input",
+    "collection": "components",
     "title": "Otp Input",
     "category": "motion",
     "src": "lib/components/motion/otp-input.svelte",
@@ -2089,6 +2321,7 @@
   },
   {
     "slug": "overflow-actions",
+    "collection": "blocks",
     "title": "Overflow Actions",
     "category": "motion",
     "src": "lib/components/motion/overflow-actions.svelte",
@@ -2098,6 +2331,7 @@
   },
   {
     "slug": "overflow-actions-action",
+    "collection": "blocks",
     "title": "Overflow Actions Action",
     "category": "motion",
     "src": "lib/components/motion/overflow-actions-action.svelte",
@@ -2107,6 +2341,7 @@
   },
   {
     "slug": "pagination",
+    "collection": "components",
     "title": "Pagination",
     "category": "motion",
     "src": "lib/components/motion/pagination.svelte",
@@ -2116,6 +2351,7 @@
   },
   {
     "slug": "parallax",
+    "collection": "components",
     "title": "Parallax",
     "category": "motion",
     "src": "lib/components/motion/parallax.svelte",
@@ -2125,6 +2361,7 @@
   },
   {
     "slug": "password-reveal",
+    "collection": "micro",
     "title": "Password Reveal",
     "category": "motion",
     "src": "lib/components/motion/password-reveal.svelte",
@@ -2134,6 +2371,7 @@
   },
   {
     "slug": "pin-button",
+    "collection": "micro",
     "title": "Pin Button",
     "category": "motion",
     "src": "lib/components/motion/pin-button.svelte",
@@ -2143,6 +2381,7 @@
   },
   {
     "slug": "plinko",
+    "collection": "casino",
     "title": "Plinko",
     "category": "motion",
     "src": "lib/components/motion/plinko.svelte",
@@ -2152,6 +2391,7 @@
   },
   {
     "slug": "poll-vote",
+    "collection": "micro",
     "title": "Poll Vote",
     "category": "motion",
     "src": "lib/components/motion/poll-vote.svelte",
@@ -2161,6 +2401,7 @@
   },
   {
     "slug": "popover",
+    "collection": "components",
     "title": "Popover",
     "category": "motion",
     "src": "lib/components/motion/popover.svelte",
@@ -2170,6 +2411,7 @@
   },
   {
     "slug": "popover-content",
+    "collection": "components",
     "title": "Popover Content",
     "category": "motion",
     "src": "lib/components/motion/popover-content.svelte",
@@ -2179,6 +2421,7 @@
   },
   {
     "slug": "popover-morph",
+    "collection": "components",
     "title": "Popover Morph",
     "category": "motion",
     "src": "lib/components/motion/popover-morph.svelte",
@@ -2188,6 +2431,7 @@
   },
   {
     "slug": "popover-morph-content",
+    "collection": "components",
     "title": "Popover Morph Content",
     "category": "motion",
     "src": "lib/components/motion/popover-morph-content.svelte",
@@ -2197,6 +2441,7 @@
   },
   {
     "slug": "popover-morph-surface",
+    "collection": "components",
     "title": "Popover Morph Surface",
     "category": "motion",
     "src": "lib/components/motion/popover-morph-surface.svelte",
@@ -2206,6 +2451,7 @@
   },
   {
     "slug": "popover-morph-trigger",
+    "collection": "components",
     "title": "Popover Morph Trigger",
     "category": "motion",
     "src": "lib/components/motion/popover-morph-trigger.svelte",
@@ -2215,6 +2461,7 @@
   },
   {
     "slug": "popover-position",
+    "collection": "components",
     "title": "Popover Position",
     "category": "motion",
     "src": "lib/components/motion/popover-position.ts",
@@ -2224,6 +2471,7 @@
   },
   {
     "slug": "popover-trigger",
+    "collection": "components",
     "title": "Popover Trigger",
     "category": "motion",
     "src": "lib/components/motion/popover-trigger.svelte",
@@ -2233,6 +2481,7 @@
   },
   {
     "slug": "prediction-market",
+    "collection": "blocks",
     "title": "Prediction Market",
     "category": "motion",
     "src": "lib/components/motion/prediction-market.svelte",
@@ -2242,6 +2491,7 @@
   },
   {
     "slug": "prediction-market-card",
+    "collection": "blocks",
     "title": "Prediction Market Card",
     "category": "motion",
     "src": "lib/components/motion/prediction-market-card.svelte",
@@ -2251,6 +2501,7 @@
   },
   {
     "slug": "preview-rail",
+    "collection": "components",
     "title": "Preview Rail",
     "category": "motion",
     "src": "lib/components/motion/preview-rail.svelte",
@@ -2260,6 +2511,7 @@
   },
   {
     "slug": "project-folder",
+    "collection": "blocks",
     "title": "Project Folder",
     "category": "motion",
     "src": "lib/components/motion/project-folder.svelte",
@@ -2269,6 +2521,7 @@
   },
   {
     "slug": "pull-to-refresh",
+    "collection": "components",
     "title": "Pull To Refresh",
     "category": "motion",
     "src": "lib/components/motion/pull-to-refresh.svelte",
@@ -2278,6 +2531,7 @@
   },
   {
     "slug": "qr-code",
+    "collection": "components",
     "title": "Qr Code",
     "category": "motion",
     "src": "lib/components/motion/qr-code.svelte",
@@ -2287,6 +2541,7 @@
   },
   {
     "slug": "radio",
+    "collection": "components",
     "title": "Radio",
     "category": "motion",
     "src": "lib/components/motion",
@@ -2296,6 +2551,7 @@
   },
   {
     "slug": "radio-group",
+    "collection": "components",
     "title": "Radio Group",
     "category": "motion",
     "src": "lib/components/motion/radio-group.svelte",
@@ -2305,6 +2561,7 @@
   },
   {
     "slug": "radio-group-item",
+    "collection": "components",
     "title": "Radio Group Item",
     "category": "motion",
     "src": "lib/components/motion/radio-group-item.svelte",
@@ -2314,6 +2571,7 @@
   },
   {
     "slug": "range-slider",
+    "collection": "components",
     "title": "Range Slider",
     "category": "motion",
     "src": "lib/components/motion/range-slider.svelte",
@@ -2323,6 +2581,7 @@
   },
   {
     "slug": "range-slider-bubble",
+    "collection": "components",
     "title": "Range Slider Bubble",
     "category": "motion",
     "src": "lib/components/motion/range-slider-bubble.svelte",
@@ -2332,6 +2591,7 @@
   },
   {
     "slug": "range-slider-fluid",
+    "collection": "components",
     "title": "Range Slider Fluid",
     "category": "motion",
     "src": "lib/components/motion/range-slider-fluid.svelte",
@@ -2341,6 +2601,7 @@
   },
   {
     "slug": "range-slider-inline",
+    "collection": "components",
     "title": "Range Slider Inline",
     "category": "motion",
     "src": "lib/components/motion/range-slider-inline.svelte",
@@ -2350,6 +2611,7 @@
   },
   {
     "slug": "range-slider-ruler",
+    "collection": "components",
     "title": "Range Slider Ruler",
     "category": "motion",
     "src": "lib/components/motion/range-slider-ruler.svelte",
@@ -2359,6 +2621,7 @@
   },
   {
     "slug": "range-slider-wave",
+    "collection": "components",
     "title": "Range Slider Wave",
     "category": "motion",
     "src": "lib/components/motion/range-slider-wave.svelte",
@@ -2368,6 +2631,7 @@
   },
   {
     "slug": "reaction-picker",
+    "collection": "micro",
     "title": "Reaction Picker",
     "category": "motion",
     "src": "lib/components/motion/reaction-picker.svelte",
@@ -2377,6 +2641,7 @@
   },
   {
     "slug": "reasoning-text",
+    "collection": "components",
     "title": "Reasoning Text",
     "category": "motion",
     "src": "lib/components/agents/loading-states/reasoning-text.svelte",
@@ -2386,6 +2651,7 @@
   },
   {
     "slug": "refresh-button",
+    "collection": "micro",
     "title": "Refresh Button",
     "category": "motion",
     "src": "lib/components/motion/refresh-button.svelte",
@@ -2395,6 +2661,7 @@
   },
   {
     "slug": "resend-button",
+    "collection": "micro",
     "title": "Resend Button",
     "category": "motion",
     "src": "lib/components/motion/resend-button.svelte",
@@ -2404,6 +2671,7 @@
   },
   {
     "slug": "scroll-progress",
+    "collection": "components",
     "title": "Scroll Progress",
     "category": "motion",
     "src": "lib/components/motion/scroll-progress.svelte",
@@ -2413,6 +2681,7 @@
   },
   {
     "slug": "scroll-reveal",
+    "collection": "components",
     "title": "Scroll Reveal",
     "category": "motion",
     "src": "lib/components/motion/scroll-reveal.svelte",
@@ -2422,6 +2691,7 @@
   },
   {
     "slug": "scroll-to",
+    "collection": "components",
     "title": "Scroll To",
     "category": "motion",
     "src": "lib/components/motion/scroll-to.svelte",
@@ -2431,6 +2701,7 @@
   },
   {
     "slug": "select",
+    "collection": "components",
     "title": "Select",
     "category": "motion",
     "src": "lib/components/motion/select.svelte",
@@ -2440,6 +2711,7 @@
   },
   {
     "slug": "select-content",
+    "collection": "components",
     "title": "Select Content",
     "category": "motion",
     "src": "lib/components/motion/select-content.svelte",
@@ -2449,6 +2721,7 @@
   },
   {
     "slug": "select-item",
+    "collection": "components",
     "title": "Select Item",
     "category": "motion",
     "src": "lib/components/motion/select-item.svelte",
@@ -2458,6 +2731,7 @@
   },
   {
     "slug": "select-morph",
+    "collection": "components",
     "title": "Select Morph",
     "category": "motion",
     "src": "lib/components/motion/select-morph.svelte",
@@ -2467,6 +2741,7 @@
   },
   {
     "slug": "select-morph-content",
+    "collection": "components",
     "title": "Select Morph Content",
     "category": "motion",
     "src": "lib/components/motion/select-morph-content.svelte",
@@ -2476,6 +2751,7 @@
   },
   {
     "slug": "select-morph-item",
+    "collection": "components",
     "title": "Select Morph Item",
     "category": "motion",
     "src": "lib/components/motion/select-morph-item.svelte",
@@ -2485,6 +2761,7 @@
   },
   {
     "slug": "select-morph-trigger",
+    "collection": "components",
     "title": "Select Morph Trigger",
     "category": "motion",
     "src": "lib/components/motion/select-morph-trigger.svelte",
@@ -2494,6 +2771,7 @@
   },
   {
     "slug": "select-morph-value",
+    "collection": "components",
     "title": "Select Morph Value",
     "category": "motion",
     "src": "lib/components/motion/select-morph-value.svelte",
@@ -2503,6 +2781,7 @@
   },
   {
     "slug": "select-trigger",
+    "collection": "components",
     "title": "Select Trigger",
     "category": "motion",
     "src": "lib/components/motion/select-trigger.svelte",
@@ -2512,6 +2791,7 @@
   },
   {
     "slug": "select-value",
+    "collection": "components",
     "title": "Select Value",
     "category": "motion",
     "src": "lib/components/motion/select-value.svelte",
@@ -2521,6 +2801,7 @@
   },
   {
     "slug": "send-button",
+    "collection": "micro",
     "title": "Send Button",
     "category": "motion",
     "src": "lib/components/motion/send-button.svelte",
@@ -2530,6 +2811,7 @@
   },
   {
     "slug": "shader-background",
+    "collection": "components",
     "title": "Shader Background",
     "category": "motion",
     "src": "lib/components/motion/shader-background.svelte",
@@ -2539,6 +2821,7 @@
   },
   {
     "slug": "share-button",
+    "collection": "micro",
     "title": "Share Button",
     "category": "motion",
     "src": "lib/components/motion/share-button.svelte",
@@ -2548,6 +2831,7 @@
   },
   {
     "slug": "shared-layout-bg",
+    "collection": "components",
     "title": "Shared Layout Bg",
     "category": "motion",
     "src": "lib/components/motion/shared-layout-bg.svelte",
@@ -2557,6 +2841,7 @@
   },
   {
     "slug": "shared-layout-bg-item",
+    "collection": "components",
     "title": "Shared Layout Bg Item",
     "category": "motion",
     "src": "lib/components/motion/shared-layout-bg-item.svelte",
@@ -2566,6 +2851,7 @@
   },
   {
     "slug": "signup-form",
+    "collection": "blocks",
     "title": "Signup Form",
     "category": "motion",
     "src": "lib/components/motion/signup-form.svelte",
@@ -2575,6 +2861,7 @@
   },
   {
     "slug": "slide-action-button",
+    "collection": "components",
     "title": "Slide Action Button",
     "category": "motion",
     "src": "lib/components/motion/slide-action-button.svelte",
@@ -2584,6 +2871,7 @@
   },
   {
     "slug": "slide-game",
+    "collection": "casino",
     "title": "Slide Game",
     "category": "motion",
     "src": "lib/components/motion/slide-game.svelte",
@@ -2593,6 +2881,7 @@
   },
   {
     "slug": "smooth-scroll",
+    "collection": "components",
     "title": "Smooth Scroll",
     "category": "motion",
     "src": "lib/components/motion/smooth-scroll.svelte",
@@ -2602,6 +2891,7 @@
   },
   {
     "slug": "sortable-list",
+    "collection": "components",
     "title": "Sortable List",
     "category": "motion",
     "src": "lib/components/motion/sortable-list.svelte",
@@ -2611,6 +2901,7 @@
   },
   {
     "slug": "sortable-stack",
+    "collection": "components",
     "title": "Sortable Stack",
     "category": "motion",
     "src": "lib/components/motion/sortable-stack.svelte",
@@ -2620,6 +2911,7 @@
   },
   {
     "slug": "sound-kit",
+    "collection": "components",
     "title": "Sound Kit",
     "category": "motion",
     "src": "lib/sounds/index.ts",
@@ -2629,6 +2921,7 @@
   },
   {
     "slug": "star-rating",
+    "collection": "micro",
     "title": "Star Rating",
     "category": "motion",
     "src": "lib/components/motion/star-rating.svelte",
@@ -2638,6 +2931,7 @@
   },
   {
     "slug": "status-icon",
+    "collection": "micro",
     "title": "Status Icon",
     "category": "motion",
     "src": "lib/components/motion/status-icon.svelte",
@@ -2647,6 +2941,7 @@
   },
   {
     "slug": "swap",
+    "collection": "blocks",
     "title": "Swap",
     "category": "motion",
     "src": "lib/components/motion/swap",
@@ -2656,6 +2951,7 @@
   },
   {
     "slug": "swipe-deck",
+    "collection": "blocks",
     "title": "Swipe Deck",
     "category": "motion",
     "src": "lib/components/motion/swipe-deck.svelte",
@@ -2665,6 +2961,7 @@
   },
   {
     "slug": "swipeable-list",
+    "collection": "blocks",
     "title": "Swipeable List",
     "category": "motion",
     "src": "lib/components/motion/swipeable-list.svelte",
@@ -2674,6 +2971,7 @@
   },
   {
     "slug": "switch",
+    "collection": "components",
     "title": "Switch",
     "category": "motion",
     "src": "lib/components/motion/switch.svelte",
@@ -2683,6 +2981,7 @@
   },
   {
     "slug": "table",
+    "collection": "components",
     "title": "Table",
     "category": "motion",
     "src": "lib/components/motion/table",
@@ -2692,6 +2991,7 @@
   },
   {
     "slug": "table-async",
+    "collection": "components",
     "title": "Table Async",
     "category": "motion",
     "src": "lib/components/motion/table/index.svelte",
@@ -2701,6 +3001,7 @@
   },
   {
     "slug": "table-editable",
+    "collection": "components",
     "title": "Table Editable",
     "category": "motion",
     "src": "lib/components/motion/table/index.svelte",
@@ -2710,6 +3011,7 @@
   },
   {
     "slug": "tabs",
+    "collection": "components",
     "title": "Tabs",
     "category": "motion",
     "src": "lib/components/motion/tabs.svelte",
@@ -2719,6 +3021,7 @@
   },
   {
     "slug": "tabs-content",
+    "collection": "components",
     "title": "Tabs Content",
     "category": "motion",
     "src": "lib/components/motion/tabs-content.svelte",
@@ -2728,6 +3031,7 @@
   },
   {
     "slug": "tabs-list",
+    "collection": "components",
     "title": "Tabs List",
     "category": "motion",
     "src": "lib/components/motion/tabs-list.svelte",
@@ -2737,6 +3041,7 @@
   },
   {
     "slug": "tabs-trigger",
+    "collection": "components",
     "title": "Tabs Trigger",
     "category": "motion",
     "src": "lib/components/motion/tabs-trigger.svelte",
@@ -2746,6 +3051,7 @@
   },
   {
     "slug": "task-check",
+    "collection": "micro",
     "title": "Task Check",
     "category": "motion",
     "src": "lib/components/motion/task-check.svelte",
@@ -2755,6 +3061,7 @@
   },
   {
     "slug": "text-cascade",
+    "collection": "components",
     "title": "Text Cascade",
     "category": "motion",
     "src": "lib/components/motion/text-cascade.svelte",
@@ -2764,6 +3071,7 @@
   },
   {
     "slug": "text-morph",
+    "collection": "micro",
     "title": "Text Morph",
     "category": "motion",
     "src": "lib/components/motion/text-morph.svelte",
@@ -2773,6 +3081,7 @@
   },
   {
     "slug": "text-reveal",
+    "collection": "components",
     "title": "Text Reveal",
     "category": "motion",
     "src": "lib/components/motion/text-reveal.svelte",
@@ -2782,6 +3091,7 @@
   },
   {
     "slug": "text-scramble",
+    "collection": "components",
     "title": "Text Scramble",
     "category": "motion",
     "src": "lib/components/motion/text-scramble.svelte",
@@ -2791,6 +3101,7 @@
   },
   {
     "slug": "text-shimmer",
+    "collection": "components",
     "title": "Text Shimmer",
     "category": "motion",
     "src": "lib/components/motion/text-shimmer.svelte",
@@ -2800,6 +3111,7 @@
   },
   {
     "slug": "theme-toggle",
+    "collection": "components",
     "title": "Theme Toggle",
     "category": "motion",
     "src": "lib/components/motion/theme-toggle.svelte",
@@ -2809,6 +3121,7 @@
   },
   {
     "slug": "thinking-shimmer",
+    "collection": "components",
     "title": "Thinking Shimmer",
     "category": "motion",
     "src": "lib/components/agents/loading-states/thinking-shimmer.svelte",
@@ -2818,6 +3131,7 @@
   },
   {
     "slug": "tilt-card",
+    "collection": "components",
     "title": "Tilt Card",
     "category": "motion",
     "src": "lib/components/motion/tilt-card.svelte",
@@ -2827,6 +3141,7 @@
   },
   {
     "slug": "timeline",
+    "collection": "components",
     "title": "Timeline",
     "category": "motion",
     "src": "lib/components/motion/timeline.svelte",
@@ -2836,6 +3151,7 @@
   },
   {
     "slug": "tooltip",
+    "collection": "components",
     "title": "Tooltip",
     "category": "motion",
     "src": "lib/components/motion/tooltip",
@@ -2845,6 +3161,7 @@
   },
   {
     "slug": "upvote-button",
+    "collection": "micro",
     "title": "Upvote Button",
     "category": "motion",
     "src": "lib/components/motion/upvote-button.svelte",
@@ -2854,6 +3171,7 @@
   },
   {
     "slug": "use-expandable-action-bar",
+    "collection": "blocks",
     "title": "Use Expandable Action Bar",
     "category": "motion",
     "src": "lib/components/motion/use-expandable-action-bar.svelte.ts",
@@ -2863,6 +3181,7 @@
   },
   {
     "slug": "wallet-card",
+    "collection": "blocks",
     "title": "Wallet Card",
     "category": "motion",
     "src": "lib/components/motion/wallet-card",
@@ -2872,6 +3191,7 @@
   },
   {
     "slug": "wave-reveal",
+    "collection": "components",
     "title": "Wave Reveal",
     "category": "motion",
     "src": "lib/components/motion/wave-reveal.svelte",
@@ -2881,6 +3201,7 @@
   },
   {
     "slug": "wheel-picker",
+    "collection": "components",
     "title": "Wheel Picker",
     "category": "motion",
     "src": "lib/components/motion/wheel-picker.svelte",
@@ -2890,6 +3211,7 @@
   },
   {
     "slug": "bell-sound",
+    "collection": "sounds",
     "title": "Bell Sound",
     "category": "sounds",
     "src": "lib/sounds/bell.ts",
@@ -2899,6 +3221,7 @@
   },
   {
     "slug": "bubble-sound",
+    "collection": "sounds",
     "title": "Bubble Sound",
     "category": "sounds",
     "src": "lib/sounds/bubble.ts",
@@ -2908,6 +3231,7 @@
   },
   {
     "slug": "burst-sound",
+    "collection": "sounds",
     "title": "Burst Sound",
     "category": "sounds",
     "src": "lib/sounds/burst.ts",
@@ -2917,6 +3241,7 @@
   },
   {
     "slug": "buzz-sound",
+    "collection": "sounds",
     "title": "Buzz Sound",
     "category": "sounds",
     "src": "lib/sounds/buzz.ts",
@@ -2926,6 +3251,7 @@
   },
   {
     "slug": "camera-sound",
+    "collection": "sounds",
     "title": "Camera Sound",
     "category": "sounds",
     "src": "lib/sounds/camera.ts",
@@ -2935,6 +3261,7 @@
   },
   {
     "slug": "check-sound",
+    "collection": "sounds",
     "title": "Check Sound",
     "category": "sounds",
     "src": "lib/sounds/check.ts",
@@ -2944,6 +3271,7 @@
   },
   {
     "slug": "chime-sound",
+    "collection": "sounds",
     "title": "Chime Sound",
     "category": "sounds",
     "src": "lib/sounds/chime.ts",
@@ -2953,6 +3281,7 @@
   },
   {
     "slug": "close-sound",
+    "collection": "sounds",
     "title": "Close Sound",
     "category": "sounds",
     "src": "lib/sounds/close.ts",
@@ -2962,6 +3291,7 @@
   },
   {
     "slug": "coin-sound",
+    "collection": "sounds",
     "title": "Coin Sound",
     "category": "sounds",
     "src": "lib/sounds/coin.ts",
@@ -2971,6 +3301,7 @@
   },
   {
     "slug": "collapse-sound",
+    "collection": "sounds",
     "title": "Collapse Sound",
     "category": "sounds",
     "src": "lib/sounds/collapse.ts",
@@ -2980,6 +3311,7 @@
   },
   {
     "slug": "connect-sound",
+    "collection": "sounds",
     "title": "Connect Sound",
     "category": "sounds",
     "src": "lib/sounds/connect.ts",
@@ -2989,6 +3321,7 @@
   },
   {
     "slug": "copy-sound",
+    "collection": "sounds",
     "title": "Copy Sound",
     "category": "sounds",
     "src": "lib/sounds/copy.ts",
@@ -2998,6 +3331,7 @@
   },
   {
     "slug": "delete-sound",
+    "collection": "sounds",
     "title": "Delete Sound",
     "category": "sounds",
     "src": "lib/sounds/delete.ts",
@@ -3007,6 +3341,7 @@
   },
   {
     "slug": "disconnect-sound",
+    "collection": "sounds",
     "title": "Disconnect Sound",
     "category": "sounds",
     "src": "lib/sounds/disconnect.ts",
@@ -3016,6 +3351,7 @@
   },
   {
     "slug": "dismiss-sound",
+    "collection": "sounds",
     "title": "Dismiss Sound",
     "category": "sounds",
     "src": "lib/sounds/dismiss.ts",
@@ -3025,6 +3361,7 @@
   },
   {
     "slug": "dock-sound",
+    "collection": "sounds",
     "title": "Dock Sound",
     "category": "sounds",
     "src": "lib/sounds/dock.ts",
@@ -3034,6 +3371,7 @@
   },
   {
     "slug": "drop-sound",
+    "collection": "sounds",
     "title": "Drop Sound",
     "category": "sounds",
     "src": "lib/sounds/drop.ts",
@@ -3043,6 +3381,7 @@
   },
   {
     "slug": "error-sound",
+    "collection": "sounds",
     "title": "Error Sound",
     "category": "sounds",
     "src": "lib/sounds/error.ts",
@@ -3052,6 +3391,7 @@
   },
   {
     "slug": "expand-sound",
+    "collection": "sounds",
     "title": "Expand Sound",
     "category": "sounds",
     "src": "lib/sounds/expand.ts",
@@ -3061,6 +3401,7 @@
   },
   {
     "slug": "heart-sound",
+    "collection": "sounds",
     "title": "Heart Sound",
     "category": "sounds",
     "src": "lib/sounds/heart.ts",
@@ -3070,6 +3411,7 @@
   },
   {
     "slug": "lift-sound",
+    "collection": "sounds",
     "title": "Lift Sound",
     "category": "sounds",
     "src": "lib/sounds/lift.ts",
@@ -3079,6 +3421,7 @@
   },
   {
     "slug": "lock-sound",
+    "collection": "sounds",
     "title": "Lock Sound",
     "category": "sounds",
     "src": "lib/sounds/lock.ts",
@@ -3088,6 +3431,7 @@
   },
   {
     "slug": "navigate-sound",
+    "collection": "sounds",
     "title": "Navigate Sound",
     "category": "sounds",
     "src": "lib/sounds/navigate.ts",
@@ -3097,6 +3441,7 @@
   },
   {
     "slug": "notify-sound",
+    "collection": "sounds",
     "title": "Notify Sound",
     "category": "sounds",
     "src": "lib/sounds/notify.ts",
@@ -3106,6 +3451,7 @@
   },
   {
     "slug": "open-sound",
+    "collection": "sounds",
     "title": "Open Sound",
     "category": "sounds",
     "src": "lib/sounds/open.ts",
@@ -3115,6 +3461,7 @@
   },
   {
     "slug": "ping-sound",
+    "collection": "sounds",
     "title": "Ping Sound",
     "category": "sounds",
     "src": "lib/sounds/ping.ts",
@@ -3124,6 +3471,7 @@
   },
   {
     "slug": "pop-sound",
+    "collection": "sounds",
     "title": "Pop Sound",
     "category": "sounds",
     "src": "lib/sounds/pop.ts",
@@ -3133,6 +3481,7 @@
   },
   {
     "slug": "press-sound",
+    "collection": "sounds",
     "title": "Press Sound",
     "category": "sounds",
     "src": "lib/sounds/press.ts",
@@ -3142,6 +3491,7 @@
   },
   {
     "slug": "receive-sound",
+    "collection": "sounds",
     "title": "Receive Sound",
     "category": "sounds",
     "src": "lib/sounds/receive.ts",
@@ -3151,6 +3501,7 @@
   },
   {
     "slug": "refresh-sound",
+    "collection": "sounds",
     "title": "Refresh Sound",
     "category": "sounds",
     "src": "lib/sounds/refresh.ts",
@@ -3160,6 +3511,7 @@
   },
   {
     "slug": "reveal-sound",
+    "collection": "sounds",
     "title": "Reveal Sound",
     "category": "sounds",
     "src": "lib/sounds/reveal.ts",
@@ -3169,6 +3521,7 @@
   },
   {
     "slug": "select-sound",
+    "collection": "sounds",
     "title": "Select Sound",
     "category": "sounds",
     "src": "lib/sounds/select.ts",
@@ -3178,6 +3531,7 @@
   },
   {
     "slug": "send-sound",
+    "collection": "sounds",
     "title": "Send Sound",
     "category": "sounds",
     "src": "lib/sounds/send.ts",
@@ -3187,6 +3541,7 @@
   },
   {
     "slug": "shutter-sound",
+    "collection": "sounds",
     "title": "Shutter Sound",
     "category": "sounds",
     "src": "lib/sounds/shutter.ts",
@@ -3196,6 +3551,7 @@
   },
   {
     "slug": "snap-sound",
+    "collection": "sounds",
     "title": "Snap Sound",
     "category": "sounds",
     "src": "lib/sounds/snap.ts",
@@ -3205,6 +3561,7 @@
   },
   {
     "slug": "star-sound",
+    "collection": "sounds",
     "title": "Star Sound",
     "category": "sounds",
     "src": "lib/sounds/star.ts",
@@ -3214,6 +3571,7 @@
   },
   {
     "slug": "success-sound",
+    "collection": "sounds",
     "title": "Success Sound",
     "category": "sounds",
     "src": "lib/sounds/success.ts",
@@ -3223,6 +3581,7 @@
   },
   {
     "slug": "swipe-sound",
+    "collection": "sounds",
     "title": "Swipe Sound",
     "category": "sounds",
     "src": "lib/sounds/swipe.ts",
@@ -3232,6 +3591,7 @@
   },
   {
     "slug": "switch-sound",
+    "collection": "sounds",
     "title": "Switch Sound",
     "category": "sounds",
     "src": "lib/sounds/switch.ts",
@@ -3241,6 +3601,7 @@
   },
   {
     "slug": "tap-sound",
+    "collection": "sounds",
     "title": "Tap Sound",
     "category": "sounds",
     "src": "lib/sounds/tap.ts",
@@ -3250,6 +3611,7 @@
   },
   {
     "slug": "tick-sound",
+    "collection": "sounds",
     "title": "Tick Sound",
     "category": "sounds",
     "src": "lib/sounds/tick.ts",
@@ -3259,6 +3621,7 @@
   },
   {
     "slug": "timer-sound",
+    "collection": "sounds",
     "title": "Timer Sound",
     "category": "sounds",
     "src": "lib/sounds/timer.ts",
@@ -3268,6 +3631,7 @@
   },
   {
     "slug": "toggle-sound",
+    "collection": "sounds",
     "title": "Toggle Sound",
     "category": "sounds",
     "src": "lib/sounds/toggle.ts",
@@ -3277,6 +3641,7 @@
   },
   {
     "slug": "trash-sound",
+    "collection": "sounds",
     "title": "Trash Sound",
     "category": "sounds",
     "src": "lib/sounds/trash.ts",
@@ -3286,6 +3651,7 @@
   },
   {
     "slug": "type-sound",
+    "collection": "sounds",
     "title": "Type Sound",
     "category": "sounds",
     "src": "lib/sounds/type.ts",
@@ -3295,6 +3661,7 @@
   },
   {
     "slug": "unlock-sound",
+    "collection": "sounds",
     "title": "Unlock Sound",
     "category": "sounds",
     "src": "lib/sounds/unlock.ts",
@@ -3304,6 +3671,7 @@
   },
   {
     "slug": "warning-sound",
+    "collection": "sounds",
     "title": "Warning Sound",
     "category": "sounds",
     "src": "lib/sounds/warning.ts",
@@ -3313,6 +3681,7 @@
   },
   {
     "slug": "whisper-sound",
+    "collection": "sounds",
     "title": "Whisper Sound",
     "category": "sounds",
     "src": "lib/sounds/whisper.ts",

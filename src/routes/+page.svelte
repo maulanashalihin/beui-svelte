@@ -19,6 +19,7 @@
 	import TabsTrigger from '$lib/components/motion/tabs-trigger.svelte';
 	import WheelPicker from '$lib/components/motion/wheel-picker.svelte';
 	import SoundProvider from '$lib/sound-provider.svelte';
+	import directory from '$lib/component-directory.json';
 	import { cn } from '$lib/utils';
 
 	type Tag = 'all' | 'hover' | 'press' | 'drag' | 'type' | 'loading' | 'sound';
@@ -52,14 +53,16 @@
 		filter === 'all' ? TILES : TILES.filter((tile) => tile.tags.includes(filter))
 	);
 
+	const collectionCount = (id: string) =>
+		directory.filter((e) => (e as { collection?: string }).collection === id).length;
 	const CATEGORIES = [
-		{ name: 'Components', count: '61 pages', text: 'Buttons, tabs, overlays, pickers, sidebars and everyday primitives.', href: '/playground/motion-big' },
-		{ name: 'Blocks', count: '26 pages', text: 'Command palette, swap, wallet, dynamic island, swipe decks and composed widgets.', href: '/playground/blocks-a' },
-		{ name: 'Charts', count: '17 charts', text: 'Line, bar, sankey, treemap, calendars and financial visualizations on a shared xy foundation.', href: '/playground/charts-a' },
-		{ name: 'Casino', count: '4 games', text: 'Crash (plane, balloon, tower), Mines, Plinko and Slide — with synthesized sound.', href: '/playground/casino' },
-		{ name: 'Micro-interactions', count: '28 controls', text: 'Like, clap, send, share, reactions and other small animated controls.', href: '/playground/micro-a' },
-		{ name: 'AI agents', count: '20 components', text: 'Chat shells, prompt inputs, approvals, streaming activity and voice.', href: '/playground/agents-a' },
-		{ name: 'Sounds', count: '48 sounds', text: 'Interface sounds synthesized live with Web Audio — one file each, or the full kit.', href: '/playground/sounds' }
+		{ name: 'Components', id: 'components', text: 'Buttons, tabs, overlays, pickers, sidebars and everyday primitives.', href: '/directory?col=components' },
+		{ name: 'Blocks', id: 'blocks', text: 'Command palette, swap, wallet, dynamic island, swipe decks and composed widgets.', href: '/directory?col=blocks' },
+		{ name: 'Charts', id: 'charts', text: 'Line, bar, sankey, treemap, calendars and financial visualizations on a shared xy foundation.', href: '/directory?col=charts' },
+		{ name: 'Casino', id: 'casino', text: 'Crash (plane, balloon, tower), Mines, Plinko and Slide — with synthesized sound.', href: '/directory?col=casino' },
+		{ name: 'Micro-interactions', id: 'micro', text: 'Like, clap, send, share, reactions and other small animated controls.', href: '/directory?col=micro' },
+		{ name: 'AI agents', id: 'agents', text: 'Chat shells, prompt inputs, approvals, streaming activity and voice.', href: '/directory?col=agents' },
+		{ name: 'Sounds', id: 'sounds', text: 'Interface sounds synthesized live with Web Audio — one file each, or the full kit.', href: '/directory?col=sounds' }
 	];
 
 	const INSTALL_SNIPPET = `# 1. Theme tokens, once (after @import "tailwindcss")
@@ -273,11 +276,11 @@ bun add lucide-svelte clsx tailwind-merge`;
 				>
 					<div class="flex items-center justify-between">
 						<span class="font-medium text-foreground">{cat.name}</span>
-						<span class="text-sm text-muted-foreground">{cat.count}</span>
+						<span class="text-sm text-muted-foreground">{collectionCount(cat.id)} components</span>
 					</div>
 					<p class="mt-2 text-sm leading-relaxed text-muted-foreground">{cat.text}</p>
 					<span class="mt-4 inline-flex items-center gap-1 text-sm font-medium text-foreground">
-						Open playground
+						Browse components
 						<ArrowRight class="size-3.5 transition-transform group-hover:translate-x-0.5" />
 					</span>
 				</a>

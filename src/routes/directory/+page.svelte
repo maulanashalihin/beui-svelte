@@ -7,6 +7,7 @@
 
 	type Entry = {
 		slug: string;
+		collection: string;
 		title: string;
 		category: string;
 		src: string;
@@ -16,27 +17,30 @@
 	};
 
 	const all = entries as Entry[];
-	const CATEGORY_LABELS: Record<string, string> = {
-		motion: 'Motion',
-		charts: 'Charts',
-		agents: 'Agents',
-		sounds: 'Sounds'
-	};
-	const categories = [...new Set(all.map((e) => e.category))].sort(
-		(a, b) => (CATEGORY_LABELS[a] ?? a).localeCompare(CATEGORY_LABELS[b] ?? b)
+	const COLLECTIONS: Array<{ id: string; label: string }> = [
+		{ id: 'components', label: 'Components' },
+		{ id: 'blocks', label: 'Blocks' },
+		{ id: 'charts', label: 'Charts' },
+		{ id: 'casino', label: 'Casino' },
+		{ id: 'micro', label: 'Micro-interactions' },
+		{ id: 'agents', label: 'AI agents' },
+		{ id: 'sounds', label: 'Sounds' }
+	];
+	const COLLECTION_LABELS: Record<string, string> = Object.fromEntries(
+		COLLECTIONS.map((c) => [c.id, c.label])
 	);
-	const countFor = (cat: string) => all.filter((e) => e.category === cat).length;
+	const countFor = (id: string) => all.filter((e) => e.collection === id).length;
 
 	let query = $state(untrack(() => page.url.searchParams.get('q') ?? ''));
-	let category = $state<string>(untrack(() => page.url.searchParams.get('cat') ?? 'all'));
+	let collection = $state<string>(untrack(() => page.url.searchParams.get('col') ?? 'all'));
 	let searchEl = $state<HTMLInputElement | null>(null);
 
 	const results = $derived.by(() => {
 		const q = query.trim().toLowerCase().replace(/[-_]+/g, ' ');
 		return all.filter((e) => {
-			if (category !== 'all' && e.category !== category) return false;
+			if (collection !== 'all' && e.collection !== collection) return false;
 			if (!q) return true;
-			const haystack = `${e.slug} ${e.title} ${e.category} ${e.demoLabel ?? ''}`
+			const haystack = `${e.slug} ${e.title} ${e.collection} ${e.demoLabel ?? ''}`
 				.toLowerCase()
 				.replace(/[-_]+/g, ' ');
 			return q.split(/\s+/).every((word) => haystack.includes(word));
@@ -102,40 +106,40 @@
 		{/if}
 	</div>
 
-	<div class="mt-4 flex flex-wrap gap-1.5" role="group" aria-label="Filter by category">
+	<div class="mt-4 flex flex-wrap gap-1.5" role="group" aria-label="Filter by collection">
 		<button
 			type="button"
-			aria-pressed={category === 'all'}
-			onclick={() => (category = 'all')}
+			aria-pressed={collection === 'all'}
+			onclick={() => (collection = 'all')}
 			class={cn(
 				'rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring',
-				category === 'all'
+				collection === 'all'
 					? 'bg-primary text-primary-foreground'
 					: 'bg-muted text-muted-foreground hover:text-foreground'
 			)}
 		>
 			All · {all.length}
 		</button>
-		{#each categories as cat (cat)}
+		{#each COLLECTIONS as col (col.id)}
 			<button
 				type="button"
-				aria-pressed={category === cat}
-				onclick={() => (category = cat)}
+				aria-pressed={collection === col.id}
+				onclick={() => (collection = col.id)}
 				class={cn(
 					'rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring',
-					category === cat
+					collection === col.id
 						? 'bg-primary text-primary-foreground'
 						: 'bg-muted text-muted-foreground hover:text-foreground'
 				)}
 			>
-				{CATEGORY_LABELS[cat] ?? cat} · {countFor(cat)}
+				{col.label} · {countFor(col.id)}
 			</button>
 		{/each}
 	</div>
 
 	<p class="mt-6 text-sm text-muted-foreground" aria-live="polite">
 		{results.length} {results.length === 1 ? 'component' : 'components'}
-		{#if query || category !== 'all'}
+		{#if query || collection !== 'all'}
 			found
 		{/if}
 	</p>
@@ -144,13 +148,13 @@
 		<div class="mt-4 rounded-3xl border border-border bg-card p-10 text-center">
 			<p class="font-medium text-foreground">No component matches “{query}”</p>
 			<p class="mt-2 text-sm text-muted-foreground">
-				Try a shorter name, or browse a category above.
+				Try a shorter name, or browse a collection above.
 			</p>
 			<button
 				type="button"
 				onclick={() => {
 					query = '';
-					category = 'all';
+					collection = 'all';
 				}}
 				class="mt-5 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
 			>
@@ -173,7 +177,7 @@
 							</a>
 						</h2>
 						<span class="shrink-0 rounded-full bg-muted px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
-							{CATEGORY_LABELS[entry.category] ?? entry.category}
+							{COLLECTION_LABELS[entry.collection] ?? entry.collection}
 						</span>
 					</div>
 					<p class="mt-1 truncate font-mono text-xs text-muted-foreground">{entry.slug}</p>

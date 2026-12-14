@@ -8,8 +8,15 @@
 	const entry = $derived(data.entry);
 	const demoUrl = $derived(entry.demo ? `${entry.demo}#${entry.slug}` : null);
 	const categoryLabel = $derived(
-		{ motion: 'Motion', charts: 'Charts', agents: 'Agents', sounds: 'Sounds' }[entry.category] ??
-			entry.category
+		{
+			components: 'Components',
+			blocks: 'Blocks',
+			charts: 'Charts',
+			casino: 'Casino',
+			micro: 'Micro-interactions',
+			agents: 'AI agents',
+			sounds: 'Sounds'
+		}[entry.collection] ?? entry.collection
 	);
 	const githubUrl = $derived(
 		`https://github.com/maulanashalihin/beui-svelte/${entry.srcIsDir ? 'tree' : 'blob'}/main/src/${entry.src}`
@@ -42,7 +49,7 @@
 <nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
 	<a href="/directory" class="transition-colors outline-none hover:text-foreground focus-visible:underline">Directory</a>
 	<span aria-hidden="true">/</span>
-	<a href="/directory?cat={entry.category}" class="transition-colors outline-none hover:text-foreground focus-visible:underline">{categoryLabel}</a>
+	<a href="/directory?col={entry.collection}" class="transition-colors outline-none hover:text-foreground focus-visible:underline">{categoryLabel}</a>
 	<span aria-hidden="true">/</span>
 	<span aria-current="page" class="text-foreground">{entry.title}</span>
 </nav>
