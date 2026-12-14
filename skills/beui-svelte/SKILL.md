@@ -5,7 +5,7 @@ description: Install and use beUI Svelte components (Svelte 5 motion component l
 
 # beUI Svelte
 
-beUI Svelte is the Svelte 5 port of [beUI](https://beui.dev): 205 pages / 243 installable components (motion primitives, blocks, charts, casino, micro-interactions, agent UI, 48 synthesized sounds). Distribution is **copy-paste source**, not an npm runtime dependency: you copy a component's `.svelte` files (plus the shared `src/lib` files it imports) into the user's project and own the code.
+beUI Svelte is the Svelte 5 port of [beUI](https://beui.dev). The docs site has 369 component entries — compound parts, aliases, and the 48 synthesized sounds each get their own page and install manifest. The full slug list at the bottom of this skill is generated from that directory, so use those slugs for `install.json` lookups. Distribution is **copy-paste source**, not an npm runtime dependency: you copy a component's `.svelte` files (plus the shared `src/lib` files it imports) into the user's project and own the code.
 
 Source repo: https://github.com/maulanashalihin/beui-svelte (this skill usually sits inside it at `skills/beui-svelte/`).
 
@@ -35,7 +35,7 @@ If any of these is missing, set it up first; do not try to shim around them.
 
 ## Component picker
 
-Pick by job, then read that component's exported props interface (module script, JSDoc on every prop) before using it:
+Pick by job, then read that component's exported props interface (in the module script, with JSDoc) before using it:
 
 - **Buttons & actions:** `button-base`, `button-stateful`, `button-magnetic`, `button-metallic`, `expanding-arrow-button`, `hold-action-button`, `slide-action-button`
 - **Overlays:** `tooltip`, `popover` (gooey), `popover-morph`, `dropdown-menu`, `context-menu`, `dialog` equivalents are `morphing-modal`, `center-morph-modal`, `bottom-sheet`, `drawer`, `command-palette`, `morphing-search`, `morphing-search-chips`
@@ -49,7 +49,7 @@ Pick by job, then read that component's exported props interface (module script,
 - **Agents/AI:** `message`, `message-bubble`, `message-scroller`, `prompt-input`, `todo-list`, `code-block`, `citations`, `streaming-response`, `image-generation`, `tool-result`, `voice-orb`, `voice-note`, `context-meter`, `approval-card`, `tool-approval`, `file-diff`, `agent-activity`, `loading-states`, `ai-sidebar`, `chat-app`
 - **Casino:** `crash`, `crash-balloon`, `crash-tower`, `mines`, `plinko`, `slide-game`
 - **Micro-interactions:** `like-button`, `bookmark-button`, `upvote-button`, `copy-button`, `follow-button`, `star-rating`, `add-to-cart`, `delete-button`, `download-button`, `send-button`, `refresh-button`, `share-button`, `mute-toggle`, `lock-toggle`, `pin-button`, `clap-button`, `task-check`, `password-reveal`, `resend-button`, `back-to-top`, `message-status`, `status-icon`, `poll-vote`, `notification-bell`, `reaction-picker`, `confetti`, `click-burst`
-- **Sounds:** 48 one-file sounds in `lib/sounds/` (e.g. `press-sound`, `tick-sound`) built on `lib/sounds/engine.ts`; components take a `sound` boolean prop wired through `useSound`.
+- **Sounds:** 48 one-file sounds in `lib/sounds/` (e.g. `press-sound`, `tick-sound`) built on `lib/sounds/engine.ts`; most interactive components accept a `sound` boolean prop (default off) wired through `useSound`.
 
 Full slug list per category (generated from the catalog):
 
