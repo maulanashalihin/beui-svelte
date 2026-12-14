@@ -51,6 +51,72 @@
 	import AdaptiveStepperIncrement from '$lib/components/motion/adaptive-stepper-increment.svelte';
 	import AdaptiveStepperValue from '$lib/components/motion/adaptive-stepper-value.svelte';
 	import SoundProvider from '$lib/sound-provider.svelte';
+	import BookmarkButton from '$lib/components/motion/bookmark-button.svelte';
+	import UpvoteButton from '$lib/components/motion/upvote-button.svelte';
+	import CopyButton from '$lib/components/motion/copy-button.svelte';
+	import FollowButton from '$lib/components/motion/follow-button.svelte';
+	import AddToCart from '$lib/components/motion/add-to-cart.svelte';
+	import DeleteButton from '$lib/components/motion/delete-button.svelte';
+	import DownloadButton from '$lib/components/motion/download-button.svelte';
+	import SendButton from '$lib/components/motion/send-button.svelte';
+	import RefreshButton from '$lib/components/motion/refresh-button.svelte';
+	import ShareButton from '$lib/components/motion/share-button.svelte';
+	import MuteToggle from '$lib/components/motion/mute-toggle.svelte';
+	import LockToggle from '$lib/components/motion/lock-toggle.svelte';
+	import PinButton from '$lib/components/motion/pin-button.svelte';
+	import ClapButton from '$lib/components/motion/clap-button.svelte';
+	import TaskCheck from '$lib/components/motion/task-check.svelte';
+	import PasswordReveal from '$lib/components/motion/password-reveal.svelte';
+	import ResendButton from '$lib/components/motion/resend-button.svelte';
+	import BackToTop from '$lib/components/motion/back-to-top.svelte';
+	import MessageStatus from '$lib/components/motion/message-status.svelte';
+	import PollVote from '$lib/components/motion/poll-vote.svelte';
+	import NotificationBell from '$lib/components/motion/notification-bell.svelte';
+	import LineChart from '$lib/components/charts/line-chart.svelte';
+	import BarChart from '$lib/components/charts/bar-chart.svelte';
+	import DonutChart from '$lib/components/charts/donut-chart.svelte';
+	import DonutChartPlot from '$lib/components/charts/donut-chart/plot.svelte';
+	import DonutChartCenter from '$lib/components/charts/donut-chart/center.svelte';
+	import DonutChartLegend from '$lib/components/charts/donut-chart/legend.svelte';
+	import StatusBar from '$lib/components/charts/status-bar.svelte';
+	import StatusBarPlot from '$lib/components/charts/status-bar/plot.svelte';
+	import StatusBarTooltip from '$lib/components/charts/status-bar/tooltip.svelte';
+	import { STATUS_BAR_STATUSES } from '$lib/components/charts/status-bar/context.svelte';
+	import AgentActionButton from '$lib/components/agents/agent-action-button.svelte';
+	import MessageBubble from '$lib/components/agents/message-bubble.svelte';
+	import MessageBubbleContent from '$lib/components/agents/message-bubble-content.svelte';
+	import PromptInput from '$lib/components/agents/prompt-input.svelte';
+	import TodoList from '$lib/components/agents/todo-list.svelte';
+	import Citations from '$lib/components/agents/citations.svelte';
+	import StreamingResponse from '$lib/components/agents/streaming-response.svelte';
+	import CodeBlock from '$lib/components/agents/code-block.svelte';
+	import ToolResult from '$lib/components/agents/tool-result.svelte';
+	import ToolResultOutput from '$lib/components/agents/tool-result-output.svelte';
+	import DropdownMenu from '$lib/components/motion/dropdown-menu.svelte';
+	import DropdownMenuTrigger from '$lib/components/motion/dropdown-menu-trigger.svelte';
+	import DropdownMenuContent from '$lib/components/motion/dropdown-menu-content.svelte';
+	import DropdownMenuItem from '$lib/components/motion/dropdown-menu-item.svelte';
+	import DropdownMenuLabel from '$lib/components/motion/dropdown-menu-label.svelte';
+	import DropdownMenuShortcut from '$lib/components/motion/dropdown-menu-shortcut.svelte';
+	import Drawer from '$lib/components/motion/drawer.svelte';
+	import BottomSheet from '$lib/components/motion/bottom-sheet.svelte';
+	import Crash from '$lib/components/motion/crash.svelte';
+	import Mines from '$lib/components/motion/mines.svelte';
+	import Plinko from '$lib/components/motion/plinko.svelte';
+	import SlideGame from '$lib/components/motion/slide-game.svelte';
+	import Card from '$lib/components/motion/card.svelte';
+	import CardHeader from '$lib/components/motion/card-header.svelte';
+	import CardTitle from '$lib/components/motion/card-title.svelte';
+	import CardDescription from '$lib/components/motion/card-description.svelte';
+	import CardContent from '$lib/components/motion/card-content.svelte';
+	import CardFooter from '$lib/components/motion/card-footer.svelte';
+	import Alert from '$lib/components/motion/alert.svelte';
+	import AlertIcon from '$lib/components/motion/alert-icon.svelte';
+	import AlertContent from '$lib/components/motion/alert-content.svelte';
+	import AlertTitle from '$lib/components/motion/alert-title.svelte';
+	import AlertDescription from '$lib/components/motion/alert-description.svelte';
+	import AlertClose from '$lib/components/motion/alert-close.svelte';
+	import { ArrowRight as PvArrowRight, Copy as PvCopy, ThumbsUp } from 'lucide-svelte';
 	import { cn } from '$lib/utils';
 	import type { PageData } from './$types';
 
@@ -134,7 +200,125 @@
 		{ id: 'returns', title: 'Returns', description: 'Free returns within 30 days, no questions asked.' },
 		{ id: 'support', title: 'Support', description: 'Real humans, seven days a week, in under five minutes.' }
 	];
+
+	// Preview coverage: slugs with a hand-written inline preview above, plus
+	// part -> parent mapping so compound parts show their parent's preview
+	// instead of an empty placeholder.
+	const PREVIEW_SLUGS = new Set([
+		'button-base', 'button', 'switch', 'checkbox', 'radio-group', 'radio', 'input', 'select',
+		'tabs', 'tooltip', 'sparkline', 'range-slider', 'range-slider-fluid', 'range-slider-wave',
+		'range-slider-bubble', 'range-slider-ruler', 'range-slider-inline', 'wheel-picker',
+		'otp-input', 'like-button', 'star-rating', 'color-selector', 'loader', 'animated-badge',
+		'animated-number', 'number-ticker', 'digit-swap', 'before-after-slider', 'adaptive-stepper',
+		'pagination', 'theme-toggle', 'collapsible', 'bouncy-accordion', 'avatar-group', 'marquee',
+		'tilt-card', 'text-reveal',
+		// micro-interactions
+		'bookmark-button', 'upvote-button', 'copy-button', 'follow-button', 'add-to-cart',
+		'delete-button', 'download-button', 'send-button', 'refresh-button', 'share-button',
+		'mute-toggle', 'lock-toggle', 'pin-button', 'clap-button', 'task-check', 'password-reveal',
+		'resend-button', 'back-to-top', 'message-status', 'poll-vote', 'notification-bell',
+		// charts
+		'line-chart', 'bar-chart', 'donut-chart', 'status-bar',
+		// agents
+		'agent-action-button', 'message-bubble', 'prompt-input', 'todo-list', 'citations',
+		'streaming-response', 'code-block', 'tool-result',
+		// overlays & casino
+		'dropdown-menu', 'drawer', 'bottom-sheet', 'crash', 'mines', 'plinko', 'slide-game',
+		'card', 'alert'
+	]);
+	const PARENT_PREVIEW: Record<string, string> = {
+		'select-trigger': 'select', 'select-content': 'select', 'select-item': 'select',
+		'select-value': 'select', 'tabs-trigger': 'tabs', 'tabs-list': 'tabs',
+		'tabs-content': 'tabs', 'collapsible-trigger': 'collapsible',
+		'collapsible-content': 'collapsible', 'collapsible-indicator': 'collapsible',
+		'card-header': 'card', 'card-title': 'card', 'card-content': 'card',
+		'card-footer': 'card', 'card-description': 'card', 'card-action': 'card',
+		'alert-icon': 'alert', 'alert-content': 'alert', 'alert-title': 'alert',
+		'alert-description': 'alert', 'alert-action': 'alert', 'alert-close': 'alert',
+		'avatar': 'avatar-group', 'radio-group-item': 'radio-group',
+		'color-selector-item': 'color-selector', 'color-selector-list': 'color-selector',
+		'color-selector-label': 'color-selector',
+		'adaptive-stepper-action': 'adaptive-stepper', 'adaptive-stepper-value': 'adaptive-stepper',
+		'adaptive-stepper-decrement': 'adaptive-stepper', 'adaptive-stepper-increment': 'adaptive-stepper',
+		'digit-swap-glyph': 'digit-swap', 'number-ticker-digit': 'number-ticker',
+		'bouncy-accordion-row': 'bouncy-accordion',
+		'dropdown-menu-item': 'dropdown-menu', 'dropdown-menu-trigger': 'dropdown-menu',
+		'dropdown-menu-content': 'dropdown-menu', 'dropdown-menu-checkbox-item': 'dropdown-menu',
+		'dropdown-menu-radio-item': 'dropdown-menu', 'dropdown-menu-radio-group': 'dropdown-menu',
+		'dropdown-menu-label': 'dropdown-menu', 'dropdown-menu-separator': 'dropdown-menu',
+		'dropdown-menu-shortcut': 'dropdown-menu', 'dropdown-menu-sub': 'dropdown-menu',
+		'dropdown-menu-sub-trigger': 'dropdown-menu', 'dropdown-menu-sub-content': 'dropdown-menu',
+		'liquid-item': 'adaptive-stepper', 'liquid': 'adaptive-stepper'
+	};
+	const previewSlug = $derived(
+		PREVIEW_SLUGS.has(entry.slug)
+			? entry.slug
+			: (PARENT_PREVIEW[entry.slug] ?? null)
+	);
+
+	// Extra preview state/data for the added previews.
+	let pvSaved = $state(false);
+	let pvVoted = $state(false);
+	let pvFollowing = $state(false);
+	let pvMuted = $state(false);
+	let pvLocked = $state(true);
+	let pvPassword = $state('');
+	let pvPasswordVisible = $state(false);
+	let pvBell = $state(3);
+	let pvDrawerOpen = $state(false);
+	let pvSheetOpen = $state(false);
+	let pvAgentActive = $state(false);
+	const PV_LINE_SERIES = [
+		{ id: 'this-year', name: 'This year', color: '#2563eb', values: [38, 42, 40, 47, 45, 52, 50, 57, 55, 62, 60, 68] },
+		{ id: 'last-year', name: 'Last year', color: '#a1a1aa', values: [32, 35, 34, 38, 37, 41, 40, 44, 43, 47, 46, 50] }
+	];
+	const PV_CHART_MONTHS = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+	const PV_BAR_SERIES = [
+		{ id: 'subscriptions', name: 'Subscriptions', color: '#2563eb', values: [120, 102, 84, 48, 36, 24] },
+		{ id: 'services', name: 'Services', color: '#38bdf8', values: [70, 60, 49, 28, 21, 14] }
+	];
+	const PV_REGIONS = ['North America', 'Europe', 'Asia Pacific', 'Latin America', 'Middle East', 'Africa'];
+	const PV_SEGMENTS = [
+		{ id: 'team', name: 'Team', value: 42900, color: '#2563eb' },
+		{ id: 'business', name: 'Business', value: 31250, color: '#38bdf8' },
+		{ id: 'enterprise', name: 'Enterprise', value: 22600, color: '#0d9488' },
+		{ id: 'starter', name: 'Starter', value: 18400, color: '#fbbf24' }
+	];
+	const PV_POLLS = [
+		{ id: 'yes', label: 'Ship it', votes: 128 },
+		{ id: 'no', label: 'Wait', votes: 42 }
+	];
+	const PV_TODOS = [
+		{ id: 'task-1', title: 'Inspect the repository', status: 'completed' as const },
+		{ id: 'task-2', title: 'Run the checks', status: 'in-progress' as const, progress: 60 },
+		{ id: 'task-3', title: 'Prepare the update', status: 'pending' as const }
+	];
+	const PV_CITATIONS = [
+		{ id: 'motion', title: 'Motion documentation', domain: 'motion.dev', url: 'https://motion.dev/docs/react' },
+		{ id: 'wai', title: 'WAI accessibility patterns', domain: 'w3.org', url: 'https://www.w3.org/WAI/ARIA/apg/' }
+	];
+	let pvPoll = $state<string | undefined>(undefined);
+	let pvDonut = $state<string | null>(null);
+	const PV_STATUS_HISTORY = Array.from({ length: 48 }, (_, i) => {
+		const date = new Date(Date.UTC(2026, 7, 21 + i));
+		return {
+			id: date.toISOString().slice(0, 10),
+			label: date.toLocaleDateString('en', { month: 'short', day: 'numeric', timeZone: 'UTC' }),
+			status: i === 8 ? ('degraded' as const) : ('operational' as const),
+			description: i === 8 ? 'Elevated response times for 12 minutes.' : 'All checks passed.'
+		};
+	});
 </script>
+
+{#snippet pvThumbsIcon()}
+	<ThumbsUp class="size-4" />
+{/snippet}
+{#snippet pvCopyIcon()}
+	<PvCopy class="size-4" />
+{/snippet}
+{#snippet pvDonutTotal()}
+	$115K
+{/snippet}
 
 {#snippet pvTip()}
 	More context
@@ -146,26 +330,26 @@
 	<div class="h-full w-full bg-[repeating-linear-gradient(45deg,#6366f1_0_14px,#a5b4fc_14px_28px)]"></div>
 {/snippet}
 
-{#snippet previewArea()}
-	{#if entry.slug === 'button-base' || entry.slug === 'button'}
+{#snippet previewFor(s: string)}
+	{#if s === 'button-base' || s === 'button'}
 		<div class="flex gap-2">
 			<Button variant="primary" size="md" sound>Continue</Button>
 			<Button variant="secondary" size="md">Cancel</Button>
 			<Button variant="outline" size="md">Outline</Button>
 		</div>
-	{:else if entry.slug === 'switch'}
+	{:else if s === 'switch'}
 		<Switch bind:checked={pvSwitch} label="Enable notifications" sound />
-	{:else if entry.slug === 'checkbox'}
+	{:else if s === 'checkbox'}
 		<Checkbox bind:checked={pvCheck} label="Accept terms and conditions" description="One email a month. No spam." />
-	{:else if entry.slug === 'radio-group' || entry.slug === 'radio'}
+	{:else if s === 'radio-group' || s === 'radio'}
 		<RadioGroup bind:value={pvRadio}>
 			<RadioGroupItem value="starter" label="Starter, free" />
 			<RadioGroupItem value="pro" label="Pro, $12/mo" />
 			<RadioGroupItem value="team" label="Team, $29/mo" />
 		</RadioGroup>
-	{:else if entry.slug === 'input'}
+	{:else if s === 'input'}
 		<Input label="Email" type="email" placeholder="you@example.com" bind:value={pvInput} class="w-72" />
-	{:else if entry.slug === 'select'}
+	{:else if s === 'select'}
 		<Select bind:value={pvSelect} class="w-56">
 			<SelectTrigger><SelectValue placeholder="Select country" /></SelectTrigger>
 			<SelectContent>
@@ -175,7 +359,7 @@
 				<SelectItem value="de" labelText="Germany">Germany</SelectItem>
 			</SelectContent>
 		</Select>
-	{:else if entry.slug === 'tabs'}
+	{:else if s === 'tabs'}
 		<Tabs defaultValue="overview" variant="pill">
 			<TabsList>
 				<TabsTrigger value="overview">Overview</TabsTrigger>
@@ -183,35 +367,35 @@
 				<TabsTrigger value="settings">Settings</TabsTrigger>
 			</TabsList>
 		</Tabs>
-	{:else if entry.slug === 'tooltip'}
+	{:else if s === 'tooltip'}
 		<Tooltip content={pvTip} side="top" arrow>
 			<Button variant="outline" size="md">Hover me</Button>
 		</Tooltip>
-	{:else if entry.slug === 'sparkline'}
+	{:else if s === 'sparkline'}
 		<div class="w-full max-w-64">
 			<Sparkline data={PV_SPARK} label="Revenue, last 16 days" variant="area" interactive height={64} />
 		</div>
-	{:else if entry.slug === 'range-slider'}
+	{:else if s === 'range-slider'}
 		<div class="w-full max-w-80"><RangeSlider bind:value={pvSlider} sound aria-label="Volume" /></div>
-	{:else if entry.slug === 'range-slider-fluid'}
+	{:else if s === 'range-slider-fluid'}
 		<div class="w-full max-w-80"><FluidSlider bind:value={pvFluid} label="Opacity" sound aria-label="Opacity" /></div>
-	{:else if entry.slug === 'range-slider-wave'}
+	{:else if s === 'range-slider-wave'}
 		<div class="w-full max-w-80"><RangeSliderWave bind:value={pvWave} sound aria-label="Wave volume" /></div>
-	{:else if entry.slug === 'range-slider-bubble'}
+	{:else if s === 'range-slider-bubble'}
 		<div class="w-full max-w-80"><BubbleSlider bind:value={pvBubble} sound aria-label="Bubble volume" format={(v) => `${v}%`} /></div>
-	{:else if entry.slug === 'range-slider-ruler'}
+	{:else if s === 'range-slider-ruler'}
 		<div class="w-full max-w-80"><RulerSlider bind:value={pvRuler} step={0.5} unit="kg" sound aria-label="Weight" /></div>
-	{:else if entry.slug === 'range-slider-inline'}
+	{:else if s === 'range-slider-inline'}
 		<div class="w-full max-w-80"><InlineSlider bind:value={pvInline} label="Brightness" sound aria-label="Brightness" /></div>
-	{:else if entry.slug === 'wheel-picker'}
+	{:else if s === 'wheel-picker'}
 		<WheelPicker options={PV_MONTHS} bind:value={pvMonth} aria-label="Month" class="w-40" />
-	{:else if entry.slug === 'otp-input'}
+	{:else if s === 'otp-input'}
 		<OTPInput length={4} bind:value={pvOtp} aria-label="Passcode" />
-	{:else if entry.slug === 'like-button'}
+	{:else if s === 'like-button'}
 		<LikeButton bind:liked={pvLiked} count={128} sound />
-	{:else if entry.slug === 'star-rating'}
+	{:else if s === 'star-rating'}
 		<StarRating bind:value={pvStars} size={32} />
-	{:else if entry.slug === 'color-selector'}
+	{:else if s === 'color-selector'}
 		<ColorSelector bind:value={pvColor} name="preview-color">
 			<ColorSelectorList>
 				{#each PV_SWATCHES as s (s.value)}
@@ -219,29 +403,29 @@
 				{/each}
 			</ColorSelectorList>
 		</ColorSelector>
-	{:else if entry.slug === 'loader'}
+	{:else if s === 'loader'}
 		<Loader variant="morph" size={48} />
-	{:else if entry.slug === 'animated-badge'}
+	{:else if s === 'animated-badge'}
 		<AnimatedBadge status="success" size="md" labelText="Synced">Synced</AnimatedBadge>
-	{:else if entry.slug === 'animated-number'}
+	{:else if s === 'animated-number'}
 		<AnimatedNumber value={129480} format={(n) => `$${Math.round(n).toLocaleString()}`} class="text-4xl font-semibold" />
-	{:else if entry.slug === 'number-ticker'}
+	{:else if s === 'number-ticker'}
 		<NumberTicker value={pvNumber} class="text-4xl font-semibold" format={(n) => n.toLocaleString('en-US')} />
-	{:else if entry.slug === 'digit-swap'}
+	{:else if s === 'digit-swap'}
 		<DigitSwap value="4242 4242" class="font-mono text-xl tabular-nums" />
-	{:else if entry.slug === 'before-after-slider'}
+	{:else if s === 'before-after-slider'}
 		<div class="w-full max-w-sm"><BeforeAfterSlider before={pvBefore} after={pvAfter} /></div>
-	{:else if entry.slug === 'adaptive-stepper'}
+	{:else if s === 'adaptive-stepper'}
 		<AdaptiveStepper bind:value={pvQty} min={0} max={10} name="qty">
 			<AdaptiveStepperDecrement />
 			<AdaptiveStepperValue />
 			<AdaptiveStepperIncrement />
 		</AdaptiveStepper>
-	{:else if entry.slug === 'pagination'}
+	{:else if s === 'pagination'}
 		<Pagination totalPages={12} bind:page={pvPage} aria-label="Preview pagination" />
-	{:else if entry.slug === 'theme-toggle'}
+	{:else if s === 'theme-toggle'}
 		<ThemeToggle bind:dark={pvDark} variant="circle" class="size-6" iconClass="size-6" />
-	{:else if entry.slug === 'collapsible'}
+	{:else if s === 'collapsible'}
 		<Collapsible class="w-full max-w-sm rounded-2xl border border-border">
 			<CollapsibleTrigger>
 				Product details
@@ -251,23 +435,204 @@
 				<p class="px-3 pb-3 text-sm text-neutral-500">Hand-finished in small batches. Ships plastic-free.</p>
 			</CollapsibleContent>
 		</Collapsible>
-	{:else if entry.slug === 'bouncy-accordion'}
+	{:else if s === 'bouncy-accordion'}
 		<div class="w-full max-w-sm"><BouncyAccordion items={PV_FAQ} defaultValue="shipping" /></div>
-	{:else if entry.slug === 'avatar-group'}
+	{:else if s === 'avatar-group'}
 		<AvatarGroup members={PV_MEMBERS} max={4} size="lg" label="Project members" />
-	{:else if entry.slug === 'marquee'}
+	{:else if s === 'marquee'}
 		<Marquee class="max-w-sm">
 			{#each ['Motion', 'Spring', 'Gesture', 'Layout', 'Presence', 'A11y'] as word (word)}
 				<span class="rounded-full border border-border bg-card px-4 py-1.5 text-sm font-medium whitespace-nowrap">{word}</span>
 			{/each}
 		</Marquee>
-	{:else if entry.slug === 'tilt-card'}
+	{:else if s === 'tilt-card'}
 		<TiltCard class="w-56 border border-border bg-card p-6 text-center">
 			<p class="font-semibold">Hover me</p>
 			<p class="text-sm text-neutral-500">The card tilts toward your cursor.</p>
 		</TiltCard>
-	{:else if entry.slug === 'text-reveal'}
+	{:else if s === 'text-reveal'}
 		<TextReveal text={['Motion that feels', 'considered.']} class="text-3xl font-semibold tracking-tight" />
+	{:else if s === 'bookmark-button'}
+		<BookmarkButton bind:saved={pvSaved} sound />
+	{:else if s === 'upvote-button'}
+		<UpvoteButton bind:voted={pvVoted} count={482} sound />
+	{:else if s === 'copy-button'}
+		<CopyButton value="hello@example.com" sound showLabel />
+	{:else if s === 'follow-button'}
+		<FollowButton bind:following={pvFollowing} name="Maya Chen" sound />
+	{:else if s === 'add-to-cart'}
+		<AddToCart sound />
+	{:else if s === 'delete-button'}
+		<DeleteButton sound onDelete={() => new Promise<void>((resolve) => setTimeout(resolve, 800))} />
+	{:else if s === 'download-button'}
+		<DownloadButton sound />
+	{:else if s === 'send-button'}
+		<SendButton sound onSend={() => new Promise<void>((resolve) => setTimeout(resolve, 900))} />
+	{:else if s === 'refresh-button'}
+		<RefreshButton sound onRefresh={() => new Promise<void>((resolve) => setTimeout(resolve, 1200))} />
+	{:else if s === 'share-button'}
+		<ShareButton sound />
+	{:else if s === 'mute-toggle'}
+		<MuteToggle bind:muted={pvMuted} sound />
+	{:else if s === 'lock-toggle'}
+		<LockToggle bind:locked={pvLocked} sound />
+	{:else if s === 'pin-button'}
+		<PinButton sound />
+	{:else if s === 'clap-button'}
+		<ClapButton maxClaps={12} sound />
+	{:else if s === 'task-check'}
+		<TaskCheck>Mark task complete</TaskCheck>
+	{:else if s === 'password-reveal'}
+		<PasswordReveal bind:value={pvPassword} bind:visible={pvPasswordVisible} sound class="w-72" />
+	{:else if s === 'resend-button'}
+		<ResendButton sound />
+	{:else if s === 'back-to-top'}
+		<div class="text-center">
+			<p class="mb-3 text-sm text-muted-foreground">Scroll-safe: appears after scrolling the page.</p>
+			<BackToTop sound />
+		</div>
+	{:else if s === 'message-status'}
+		<MessageStatus status="read" showLabel />
+	{:else if s === 'poll-vote'}
+		<div class="w-full max-w-sm">
+			<PollVote options={PV_POLLS} bind:value={pvPoll} sound />
+		</div>
+	{:else if s === 'notification-bell'}
+		<NotificationBell bind:count={pvBell} sound />
+	{:else if s === 'line-chart'}
+		<div class="w-full max-w-lg">
+			<LineChart series={PV_LINE_SERIES} categories={PV_CHART_MONTHS} label="Illustrative monthly revenue" formatValue={(v) => `$${v.toFixed(1)}K`} formatTick={(v) => (v === 0 ? '$0' : `$${v}K`)} />
+		</div>
+	{:else if s === 'bar-chart'}
+		<div class="w-full max-w-lg">
+			<BarChart series={PV_BAR_SERIES} categories={PV_REGIONS} label="Illustrative revenue by region" formatValue={(v) => `$${v}K`} formatTick={(v) => (v === 0 ? '$0' : `$${v}K`)} />
+		</div>
+	{:else if s === 'donut-chart'}
+		<div class="w-full max-w-lg">
+			<DonutChart segments={PV_SEGMENTS} formatValue={(v) => `$${Math.round(v / 1000)}K`} label="Monthly revenue by plan" selectedId={pvDonut} onSelect={(id: string | null) => (pvDonut = pvDonut === id ? null : id)}>
+				<div class="grid items-center gap-6 sm:grid-cols-[minmax(0,15rem)_1fr]">
+					<DonutChartPlot>
+						<DonutChartCenter totalLabel={pvDonutTotal} />
+					</DonutChartPlot>
+					<DonutChartLegend />
+				</div>
+			</DonutChart>
+		</div>
+	{:else if s === 'status-bar'}
+		<div class="w-full max-w-lg">
+			<StatusBar data={PV_STATUS_HISTORY} statuses={STATUS_BAR_STATUSES.slice(0, 3)} label="API status">
+				<span class="font-medium">API</span>
+				<span class="text-muted-foreground">Operational</span>
+				<StatusBarPlot />
+				<StatusBarTooltip />
+			</StatusBar>
+		</div>
+	{:else if s === 'agent-action-button'}
+		<div class="flex items-start gap-8">
+			<div class="flex flex-col items-center gap-2">
+				<AgentActionButton label="Copy response" active={pvAgentActive} onclick={() => (pvAgentActive = !pvAgentActive)}>
+					{@render pvCopyIcon()}
+				</AgentActionButton>
+				<span class="text-xs text-muted-foreground">Toggle — click me</span>
+			</div>
+			<div class="flex flex-col items-center gap-2">
+				<AgentActionButton label="Like response" active={true} onclick={() => {}}>
+					{@render pvThumbsIcon()}
+				</AgentActionButton>
+				<span class="text-xs text-muted-foreground">Active</span>
+			</div>
+		</div>
+	{:else if s === 'message-bubble'}
+		<MessageBubble>
+			<MessageBubbleContent>
+				<p>Here is the summary you asked for — the checks all pass and the rollout is ready.</p>
+			</MessageBubbleContent>
+		</MessageBubble>
+	{:else if s === 'prompt-input'}
+		<div class="w-full max-w-lg">
+			<PromptInput placeholder="Send a message…" onSubmit={() => {}} />
+		</div>
+	{:else if s === 'todo-list'}
+		<div class="w-full max-w-sm">
+			<TodoList items={PV_TODOS} title="Implementation plan" />
+		</div>
+	{:else if s === 'citations'}
+		<div class="w-full max-w-lg">
+			<Citations idPrefix="preview-source" citations={PV_CITATIONS} defaultOpen />
+		</div>
+	{:else if s === 'streaming-response'}
+		<div class="w-full max-w-lg">
+			<StreamingResponse status="complete" showActions={false}>
+				<p>The release is ready for a focused rollout. Keyboard navigation, error recovery, and reduced-motion behavior are all covered.</p>
+			</StreamingResponse>
+		</div>
+	{:else if s === 'code-block'}
+		<div class="w-full max-w-lg">
+			<CodeBlock filename="summarize.ts" language="typescript" code={'const total = items.reduce((sum, item) => sum + item.price, 0);'} status="complete" />
+		</div>
+	{:else if s === 'tool-result'}
+		<div class="w-full max-w-lg">
+			<ToolResult tool="terminal.run" title="Tests passed" kind="terminal" status="success" meta="2.9s" copyText="12 passed">
+				<ToolResultOutput code={'✓ accessibility checks (12)\n✓ unit tests (48)'} />
+			</ToolResult>
+		</div>
+	{:else if s === 'dropdown-menu'}
+		<DropdownMenu sound>
+			<DropdownMenuTrigger class="inline-flex h-10 items-center gap-1.5 rounded-full border border-border bg-card pr-4 pl-5 text-sm font-medium text-foreground outline-none transition-colors hover:bg-muted/60 focus-visible:ring-2 focus-visible:ring-ring">
+				Options
+				<PvArrowRight class="size-4 text-muted-foreground" />
+			</DropdownMenuTrigger>
+			<DropdownMenuContent class="w-56">
+				<DropdownMenuLabel>My account</DropdownMenuLabel>
+				<DropdownMenuItem>Profile<DropdownMenuShortcut>⇧⌘P</DropdownMenuShortcut></DropdownMenuItem>
+				<DropdownMenuItem>Billing<DropdownMenuShortcut>⌘B</DropdownMenuShortcut></DropdownMenuItem>
+				<DropdownMenuItem>Settings<DropdownMenuShortcut>⌘,</DropdownMenuShortcut></DropdownMenuItem>
+			</DropdownMenuContent>
+		</DropdownMenu>
+	{:else if s === 'drawer'}
+		<div class="text-center">
+			<Button variant="primary" size="md" onclick={() => (pvDrawerOpen = true)}>Open drawer</Button>
+			<Drawer bind:open={pvDrawerOpen} side="right" ariaLabel="Preview drawer" class="gap-4 p-6">
+				<h3 class="text-sm font-medium text-foreground">Drawer</h3>
+				<p class="text-sm text-muted-foreground">Slides in from the right. Press Esc or click outside to close.</p>
+			</Drawer>
+		</div>
+	{:else if s === 'bottom-sheet'}
+		<div class="text-center">
+			<Button variant="primary" size="md" onclick={() => (pvSheetOpen = true)}>Open sheet</Button>
+			<BottomSheet bind:open={pvSheetOpen} snapPoints={[0.4, 0.85]} title="Quick actions" description="Drag the handle, fling, or swipe down to dismiss.">
+				<ul class="divide-y divide-border">
+					<li class="py-3 text-sm text-foreground">Share</li>
+					<li class="py-3 text-sm text-foreground">Copy link</li>
+				</ul>
+			</BottomSheet>
+		</div>
+	{:else if s === 'crash'}
+		<div class="w-full max-w-md"><Crash onCashOut={() => {}} /></div>
+	{:else if s === 'mines'}
+		<div class="w-full max-w-md"><Mines onCashOut={() => {}} /></div>
+	{:else if s === 'plinko'}
+		<div class="w-full max-w-md"><Plinko rows={12} onLand={() => {}} /></div>
+	{:else if s === 'slide-game'}
+		<div class="w-full max-w-md"><SlideGame onResult={() => {}} /></div>
+	{:else if s === 'card'}
+		<Card class="w-80">
+			<CardHeader>
+				<CardTitle>Pro plan</CardTitle>
+				<CardDescription>Everything you need to ship faster.</CardDescription>
+			</CardHeader>
+			<CardContent>Unlimited projects, priority support, custom domains.</CardContent>
+			<CardFooter><span class="text-xs text-muted-foreground">$12/mo</span></CardFooter>
+		</Card>
+	{:else if s === 'alert'}
+		<Alert variant="success" class="max-w-md">
+			<AlertIcon />
+			<AlertContent>
+				<AlertTitle>Changes saved</AlertTitle>
+				<AlertDescription>Your profile was updated successfully.</AlertDescription>
+			</AlertContent>
+			<AlertClose />
+		</Alert>
 	{:else}
 		<div class="max-w-sm text-center">
 			<p class="font-medium text-foreground">No inline preview for this component yet</p>
@@ -305,7 +670,16 @@
 	<h2 class="text-xl font-semibold tracking-tight text-foreground">Preview</h2>
 	<SoundProvider>
 		<div class="mt-4 grid min-h-56 place-items-center overflow-hidden rounded-3xl border border-border bg-card px-6 py-10">
-			{@render previewArea()}
+			{#if previewSlug}
+				{@render previewFor(previewSlug)}
+			{:else}
+				<div class="max-w-sm text-center">
+					<p class="font-medium text-foreground">No inline preview for this component yet</p>
+					<p class="mt-1 text-sm text-muted-foreground">
+						Read its source below and copy it into your project to try it live.
+					</p>
+				</div>
+			{/if}
 		</div>
 	</SoundProvider>
 	<p class="mt-3 text-sm text-muted-foreground">
