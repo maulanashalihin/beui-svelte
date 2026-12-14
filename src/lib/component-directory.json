@@ -1,0 +1,3323 @@
+[
+  {
+    "slug": "agent-action-button",
+    "title": "Agent Action Button",
+    "category": "agents",
+    "src": "lib/components/agents/agent-action-button.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/agents-a",
+    "demoLabel": "Agents A"
+  },
+  {
+    "slug": "agent-activity",
+    "title": "Agent Activity",
+    "category": "agents",
+    "src": "lib/components/agents/agent-activity",
+    "srcIsDir": true,
+    "demo": "/playground/agents-b",
+    "demoLabel": "Agents B"
+  },
+  {
+    "slug": "agent-code",
+    "title": "Agent Code",
+    "category": "agents",
+    "src": "lib/components/agents/agent-code.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/agents-a",
+    "demoLabel": "Agents A"
+  },
+  {
+    "slug": "agent-code-line",
+    "title": "Agent Code Line",
+    "category": "agents",
+    "src": "lib/components/agents/agent-code-line.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/agents-a",
+    "demoLabel": "Agents A"
+  },
+  {
+    "slug": "agent-disclosure",
+    "title": "Agent Disclosure",
+    "category": "agents",
+    "src": "lib/components/agents/agent-disclosure.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/agents-a",
+    "demoLabel": "Agents A"
+  },
+  {
+    "slug": "ai-sidebar",
+    "title": "Ai Sidebar",
+    "category": "agents",
+    "src": "lib/components/agents/ai-sidebar",
+    "srcIsDir": true,
+    "demo": "/playground/agents-b",
+    "demoLabel": "Agents B"
+  },
+  {
+    "slug": "approval-card",
+    "title": "Approval Card",
+    "category": "agents",
+    "src": "lib/components/agents/approval-card",
+    "srcIsDir": true,
+    "demo": "/playground/agents-b",
+    "demoLabel": "Agents B"
+  },
+  {
+    "slug": "chat-app",
+    "title": "Chat App",
+    "category": "agents",
+    "src": "lib/components/agents/chat-app.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/agents-b",
+    "demoLabel": "Agents B"
+  },
+  {
+    "slug": "citation",
+    "title": "Citation",
+    "category": "agents",
+    "src": "lib/components/agents/citation.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/agents-a",
+    "demoLabel": "Agents A"
+  },
+  {
+    "slug": "citation-favicon",
+    "title": "Citation Favicon",
+    "category": "agents",
+    "src": "lib/components/agents/citation-favicon.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/agents-a",
+    "demoLabel": "Agents A"
+  },
+  {
+    "slug": "citation-list",
+    "title": "Citation List",
+    "category": "agents",
+    "src": "lib/components/agents/citation-list.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/agents-a",
+    "demoLabel": "Agents A"
+  },
+  {
+    "slug": "citation-stack",
+    "title": "Citation Stack",
+    "category": "agents",
+    "src": "lib/components/agents/citation-stack.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/agents-a",
+    "demoLabel": "Agents A"
+  },
+  {
+    "slug": "citations",
+    "title": "Citations",
+    "category": "agents",
+    "src": "lib/components/agents/citations.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/agents-a",
+    "demoLabel": "Agents A"
+  },
+  {
+    "slug": "clip-resize-frame",
+    "title": "Clip Resize Frame",
+    "category": "agents",
+    "src": "lib/components/agents/clip-resize-frame.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/agents-a",
+    "demoLabel": "Agents A"
+  },
+  {
+    "slug": "code-block",
+    "title": "Code Block",
+    "category": "agents",
+    "src": "lib/components/agents/code-block.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/agents-a",
+    "demoLabel": "Agents A"
+  },
+  {
+    "slug": "context-meter",
+    "title": "Context Meter",
+    "category": "agents",
+    "src": "lib/components/agents/context-meter.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/agents-b",
+    "demoLabel": "Agents B"
+  },
+  {
+    "slug": "file-diff",
+    "title": "File Diff",
+    "category": "agents",
+    "src": "lib/components/agents/file-diff.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/agents-b",
+    "demoLabel": "Agents B"
+  },
+  {
+    "slug": "icon-swap",
+    "title": "Icon Swap",
+    "category": "agents",
+    "src": "lib/components/agents/icon-swap.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/agents-a",
+    "demoLabel": "Agents A"
+  },
+  {
+    "slug": "image-generation",
+    "title": "Image Generation",
+    "category": "agents",
+    "src": "lib/components/agents/image-generation.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/agents-a",
+    "demoLabel": "Agents A"
+  },
+  {
+    "slug": "image-generation-dither",
+    "title": "Image Generation Dither",
+    "category": "agents",
+    "src": "lib/components/agents/image-generation-dither.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/agents-a",
+    "demoLabel": "Agents A"
+  },
+  {
+    "slug": "loading-states",
+    "title": "Loading States",
+    "category": "agents",
+    "src": "lib/components/agents/loading-states",
+    "srcIsDir": true,
+    "demo": "/playground/agents-b",
+    "demoLabel": "Agents B"
+  },
+  {
+    "slug": "message",
+    "title": "Message",
+    "category": "agents",
+    "src": "lib/components/agents/message.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/agents-a",
+    "demoLabel": "Agents A"
+  },
+  {
+    "slug": "message-avatar",
+    "title": "Message Avatar",
+    "category": "agents",
+    "src": "lib/components/agents/message-avatar.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/agents-a",
+    "demoLabel": "Agents A"
+  },
+  {
+    "slug": "message-bubble",
+    "title": "Message Bubble",
+    "category": "agents",
+    "src": "lib/components/agents/message-bubble.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/agents-a",
+    "demoLabel": "Agents A"
+  },
+  {
+    "slug": "message-bubble-collapsible",
+    "title": "Message Bubble Collapsible",
+    "category": "agents",
+    "src": "lib/components/agents/message-bubble-collapsible.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/agents-a",
+    "demoLabel": "Agents A"
+  },
+  {
+    "slug": "message-bubble-content",
+    "title": "Message Bubble Content",
+    "category": "agents",
+    "src": "lib/components/agents/message-bubble-content.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/agents-a",
+    "demoLabel": "Agents A"
+  },
+  {
+    "slug": "message-bubble-group",
+    "title": "Message Bubble Group",
+    "category": "agents",
+    "src": "lib/components/agents/message-bubble-group.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/agents-a",
+    "demoLabel": "Agents A"
+  },
+  {
+    "slug": "message-content",
+    "title": "Message Content",
+    "category": "agents",
+    "src": "lib/components/agents/message-content.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/agents-a",
+    "demoLabel": "Agents A"
+  },
+  {
+    "slug": "message-footer",
+    "title": "Message Footer",
+    "category": "agents",
+    "src": "lib/components/agents/message-footer.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/agents-a",
+    "demoLabel": "Agents A"
+  },
+  {
+    "slug": "message-group",
+    "title": "Message Group",
+    "category": "agents",
+    "src": "lib/components/agents/message-group.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/agents-a",
+    "demoLabel": "Agents A"
+  },
+  {
+    "slug": "message-header",
+    "title": "Message Header",
+    "category": "agents",
+    "src": "lib/components/agents/message-header.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/agents-a",
+    "demoLabel": "Agents A"
+  },
+  {
+    "slug": "message-marker",
+    "title": "Message Marker",
+    "category": "agents",
+    "src": "lib/components/agents/message-marker.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/agents-a",
+    "demoLabel": "Agents A"
+  },
+  {
+    "slug": "message-scroller",
+    "title": "Message Scroller",
+    "category": "agents",
+    "src": "lib/components/agents/message-scroller.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/agents-a",
+    "demoLabel": "Agents A"
+  },
+  {
+    "slug": "message-typing",
+    "title": "Message Typing",
+    "category": "agents",
+    "src": "lib/components/agents/message-typing.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/agents-a",
+    "demoLabel": "Agents A"
+  },
+  {
+    "slug": "prompt-input",
+    "title": "Prompt Input",
+    "category": "agents",
+    "src": "lib/components/agents/prompt-input.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/agents-a",
+    "demoLabel": "Agents A"
+  },
+  {
+    "slug": "streaming-response",
+    "title": "Streaming Response",
+    "category": "agents",
+    "src": "lib/components/agents/streaming-response.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/agents-a",
+    "demoLabel": "Agents A"
+  },
+  {
+    "slug": "todo-list",
+    "title": "Todo List",
+    "category": "agents",
+    "src": "lib/components/agents/todo-list.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/agents-a",
+    "demoLabel": "Agents A"
+  },
+  {
+    "slug": "todo-status-icon",
+    "title": "Todo Status Icon",
+    "category": "agents",
+    "src": "lib/components/agents/todo-status-icon.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/agents-a",
+    "demoLabel": "Agents A"
+  },
+  {
+    "slug": "tool-approval",
+    "title": "Tool Approval",
+    "category": "agents",
+    "src": "lib/components/agents/tool-approval.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/agents-b",
+    "demoLabel": "Agents B"
+  },
+  {
+    "slug": "tool-approval-code",
+    "title": "Tool Approval Code",
+    "category": "agents",
+    "src": "lib/components/agents/tool-approval-code.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/agents-b",
+    "demoLabel": "Agents B"
+  },
+  {
+    "slug": "tool-result",
+    "title": "Tool Result",
+    "category": "agents",
+    "src": "lib/components/agents/tool-result.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/agents-a",
+    "demoLabel": "Agents A"
+  },
+  {
+    "slug": "tool-result-output",
+    "title": "Tool Result Output",
+    "category": "agents",
+    "src": "lib/components/agents/tool-result-output.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/agents-a",
+    "demoLabel": "Agents A"
+  },
+  {
+    "slug": "use-status-open",
+    "title": "Use Status Open",
+    "category": "agents",
+    "src": "lib/components/agents/use-status-open.svelte.ts",
+    "srcIsDir": false,
+    "demo": "/playground/agents-b",
+    "demoLabel": "Agents B"
+  },
+  {
+    "slug": "voice-note",
+    "title": "Voice Note",
+    "category": "agents",
+    "src": "lib/components/agents/voice-note.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/agents-b",
+    "demoLabel": "Agents B"
+  },
+  {
+    "slug": "voice-orb",
+    "title": "Voice Orb",
+    "category": "agents",
+    "src": "lib/components/agents/voice-orb.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/agents-b",
+    "demoLabel": "Agents B"
+  },
+  {
+    "slug": "bar-chart",
+    "title": "Bar Chart",
+    "category": "charts",
+    "src": "lib/components/charts/bar-chart.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/charts-a",
+    "demoLabel": "Charts A"
+  },
+  {
+    "slug": "bump-chart",
+    "title": "Bump Chart",
+    "category": "charts",
+    "src": "lib/components/charts/bump-chart.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/charts-b",
+    "demoLabel": "Charts B"
+  },
+  {
+    "slug": "candlestick-chart",
+    "title": "Candlestick Chart",
+    "category": "charts",
+    "src": "lib/components/charts/candlestick-chart",
+    "srcIsDir": true,
+    "demo": "/playground/charts-b",
+    "demoLabel": "Charts B"
+  },
+  {
+    "slug": "composition-chart",
+    "title": "Composition Chart",
+    "category": "charts",
+    "src": "lib/components/charts/composition-chart",
+    "srcIsDir": true,
+    "demo": "/playground/charts-b",
+    "demoLabel": "Charts B"
+  },
+  {
+    "slug": "donut-chart",
+    "title": "Donut Chart",
+    "category": "charts",
+    "src": "lib/components/charts/donut-chart",
+    "srcIsDir": true,
+    "demo": "/playground/charts-a",
+    "demoLabel": "Charts A"
+  },
+  {
+    "slug": "funnel-chart",
+    "title": "Funnel Chart",
+    "category": "charts",
+    "src": "lib/components/charts/funnel-chart.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/charts-b",
+    "demoLabel": "Charts B"
+  },
+  {
+    "slug": "heat-calendar",
+    "title": "Heat Calendar",
+    "category": "charts",
+    "src": "lib/components/charts/heat-calendar",
+    "srcIsDir": true,
+    "demo": "/playground/charts-b",
+    "demoLabel": "Charts B"
+  },
+  {
+    "slug": "line-chart",
+    "title": "Line Chart",
+    "category": "charts",
+    "src": "lib/components/charts/line-chart",
+    "srcIsDir": true,
+    "demo": "/playground/charts-a",
+    "demoLabel": "Charts A"
+  },
+  {
+    "slug": "liquidity-heatmap",
+    "title": "Liquidity Heatmap",
+    "category": "charts",
+    "src": "lib/components/charts/liquidity-heatmap",
+    "srcIsDir": true,
+    "demo": "/playground/charts-b",
+    "demoLabel": "Charts B"
+  },
+  {
+    "slug": "order-book",
+    "title": "Order Book",
+    "category": "charts",
+    "src": "lib/components/charts/order-book",
+    "srcIsDir": true,
+    "demo": "/playground/charts-b",
+    "demoLabel": "Charts B"
+  },
+  {
+    "slug": "price-target-fan",
+    "title": "Price Target Fan",
+    "category": "charts",
+    "src": "lib/components/charts/price-target-fan",
+    "srcIsDir": true,
+    "demo": "/playground/charts-b",
+    "demoLabel": "Charts B"
+  },
+  {
+    "slug": "returns-calendar",
+    "title": "Returns Calendar",
+    "category": "charts",
+    "src": "lib/components/charts/returns-calendar",
+    "srcIsDir": true,
+    "demo": "/playground/charts-b",
+    "demoLabel": "Charts B"
+  },
+  {
+    "slug": "sankey-chart",
+    "title": "Sankey Chart",
+    "category": "charts",
+    "src": "lib/components/charts/sankey-chart",
+    "srcIsDir": true,
+    "demo": "/playground/charts-b",
+    "demoLabel": "Charts B"
+  },
+  {
+    "slug": "sparkline",
+    "title": "Sparkline",
+    "category": "charts",
+    "src": "lib/components/charts/sparkline.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/charts-a",
+    "demoLabel": "Charts A"
+  },
+  {
+    "slug": "status-bar",
+    "title": "Status Bar",
+    "category": "charts",
+    "src": "lib/components/charts/status-bar.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/charts-a",
+    "demoLabel": "Charts A"
+  },
+  {
+    "slug": "tooltip-anchor",
+    "title": "Tooltip Anchor",
+    "category": "charts",
+    "src": "lib/components/charts/tooltip-anchor.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/charts-b",
+    "demoLabel": "Charts B"
+  },
+  {
+    "slug": "treemap",
+    "title": "Treemap",
+    "category": "charts",
+    "src": "lib/components/charts/treemap",
+    "srcIsDir": true,
+    "demo": "/playground/charts-b",
+    "demoLabel": "Charts B"
+  },
+  {
+    "slug": "volume-profile",
+    "title": "Volume Profile",
+    "category": "charts",
+    "src": "lib/components/charts/volume-profile",
+    "srcIsDir": true,
+    "demo": "/playground/charts-b",
+    "demoLabel": "Charts B"
+  },
+  {
+    "slug": "xy",
+    "title": "Xy",
+    "category": "charts",
+    "src": "lib/components/charts/xy",
+    "srcIsDir": true,
+    "demo": "/playground/charts-b",
+    "demoLabel": "Charts B"
+  },
+  {
+    "slug": "action-swap",
+    "title": "Action Swap",
+    "category": "motion",
+    "src": "lib/components/motion/action-swap",
+    "srcIsDir": true,
+    "demo": "/playground/action-swap-roll",
+    "demoLabel": "Action swap roll"
+  },
+  {
+    "slug": "action-swap-blur",
+    "title": "Action Swap Blur",
+    "category": "motion",
+    "src": "lib/components/motion/action-swap",
+    "srcIsDir": true,
+    "demo": "/playground/action-swap-roll",
+    "demoLabel": "Action swap roll"
+  },
+  {
+    "slug": "action-swap-cascade",
+    "title": "Action Swap Cascade",
+    "category": "motion",
+    "src": "lib/components/motion/action-swap",
+    "srcIsDir": true,
+    "demo": "/playground/action-swap-roll",
+    "demoLabel": "Action swap roll"
+  },
+  {
+    "slug": "action-swap-roll",
+    "title": "Action Swap Roll",
+    "category": "motion",
+    "src": "lib/components/motion/action-swap",
+    "srcIsDir": true,
+    "demo": "/playground/action-swap-roll",
+    "demoLabel": "Action swap roll"
+  },
+  {
+    "slug": "adaptive-stepper",
+    "title": "Adaptive Stepper",
+    "category": "motion",
+    "src": "lib/components/motion/adaptive-stepper.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/stepper-shared",
+    "demoLabel": "Stepper & shared bg"
+  },
+  {
+    "slug": "adaptive-stepper-action",
+    "title": "Adaptive Stepper Action",
+    "category": "motion",
+    "src": "lib/components/motion/adaptive-stepper-action.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/stepper-shared",
+    "demoLabel": "Stepper & shared bg"
+  },
+  {
+    "slug": "adaptive-stepper-decrement",
+    "title": "Adaptive Stepper Decrement",
+    "category": "motion",
+    "src": "lib/components/motion/adaptive-stepper-decrement.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/stepper-shared",
+    "demoLabel": "Stepper & shared bg"
+  },
+  {
+    "slug": "adaptive-stepper-increment",
+    "title": "Adaptive Stepper Increment",
+    "category": "motion",
+    "src": "lib/components/motion/adaptive-stepper-increment.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/stepper-shared",
+    "demoLabel": "Stepper & shared bg"
+  },
+  {
+    "slug": "adaptive-stepper-value",
+    "title": "Adaptive Stepper Value",
+    "category": "motion",
+    "src": "lib/components/motion/adaptive-stepper-value.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/stepper-shared",
+    "demoLabel": "Stepper & shared bg"
+  },
+  {
+    "slug": "add-to-cart",
+    "title": "Add To Cart",
+    "category": "motion",
+    "src": "lib/components/motion/add-to-cart.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/micro-a",
+    "demoLabel": "Micro-interactions A"
+  },
+  {
+    "slug": "agent-progress",
+    "title": "Agent Progress",
+    "category": "motion",
+    "src": "lib/components/agents/loading-states/agent-progress.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/agents-b",
+    "demoLabel": "Agents B"
+  },
+  {
+    "slug": "alert",
+    "title": "Alert",
+    "category": "motion",
+    "src": "lib/components/motion/alert.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/layout",
+    "demoLabel": "Layout blocks"
+  },
+  {
+    "slug": "alert-action",
+    "title": "Alert Action",
+    "category": "motion",
+    "src": "lib/components/motion/alert-action.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/layout",
+    "demoLabel": "Layout blocks"
+  },
+  {
+    "slug": "alert-close",
+    "title": "Alert Close",
+    "category": "motion",
+    "src": "lib/components/motion/alert-close.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/layout",
+    "demoLabel": "Layout blocks"
+  },
+  {
+    "slug": "alert-content",
+    "title": "Alert Content",
+    "category": "motion",
+    "src": "lib/components/motion/alert-content.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/layout",
+    "demoLabel": "Layout blocks"
+  },
+  {
+    "slug": "alert-description",
+    "title": "Alert Description",
+    "category": "motion",
+    "src": "lib/components/motion/alert-description.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/layout",
+    "demoLabel": "Layout blocks"
+  },
+  {
+    "slug": "alert-icon",
+    "title": "Alert Icon",
+    "category": "motion",
+    "src": "lib/components/motion/alert-icon.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/layout",
+    "demoLabel": "Layout blocks"
+  },
+  {
+    "slug": "alert-title",
+    "title": "Alert Title",
+    "category": "motion",
+    "src": "lib/components/motion/alert-title.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/layout",
+    "demoLabel": "Layout blocks"
+  },
+  {
+    "slug": "animated-badge",
+    "title": "Animated Badge",
+    "category": "motion",
+    "src": "lib/components/motion/animated-badge.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/text-and-numbers",
+    "demoLabel": "Text & numbers"
+  },
+  {
+    "slug": "animated-number",
+    "title": "Animated Number",
+    "category": "motion",
+    "src": "lib/components/motion/animated-number.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/text-and-numbers",
+    "demoLabel": "Text & numbers"
+  },
+  {
+    "slug": "animated-sidebar",
+    "title": "Animated Sidebar",
+    "category": "motion",
+    "src": "lib/components/motion/animated-sidebar",
+    "srcIsDir": true,
+    "demo": "/playground/sidebars",
+    "demoLabel": "Sidebars"
+  },
+  {
+    "slug": "animated-toast-stack",
+    "title": "Animated Toast Stack",
+    "category": "motion",
+    "src": "lib/components/motion/animated-toast-stack.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/table-toast",
+    "demoLabel": "Table & toasts"
+  },
+  {
+    "slug": "arc-picker",
+    "title": "Arc Picker",
+    "category": "motion",
+    "src": "lib/components/motion/arc-picker/option.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/motion-big",
+    "demoLabel": "Big motion components"
+  },
+  {
+    "slug": "aspect-ratio",
+    "title": "Aspect Ratio",
+    "category": "motion",
+    "src": "lib/components/motion/aspect-ratio.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/layout",
+    "demoLabel": "Layout blocks"
+  },
+  {
+    "slug": "aspect-ratio-image",
+    "title": "Aspect Ratio Image",
+    "category": "motion",
+    "src": "lib/components/motion/aspect-ratio-image.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/layout",
+    "demoLabel": "Layout blocks"
+  },
+  {
+    "slug": "attachment-upload",
+    "title": "Attachment Upload",
+    "category": "motion",
+    "src": "lib/components/motion/attachment-upload",
+    "srcIsDir": true,
+    "demo": "/playground/blocks-d",
+    "demoLabel": "Blocks D"
+  },
+  {
+    "slug": "availability-scheduler",
+    "title": "Availability Scheduler",
+    "category": "motion",
+    "src": "lib/components/motion/availability-scheduler.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/blocks-d",
+    "demoLabel": "Blocks D"
+  },
+  {
+    "slug": "avatar",
+    "title": "Avatar",
+    "category": "motion",
+    "src": "lib/components/motion/avatar.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/layout",
+    "demoLabel": "Layout blocks"
+  },
+  {
+    "slug": "avatar-group",
+    "title": "Avatar Group",
+    "category": "motion",
+    "src": "lib/components/motion/avatar-group.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/layout",
+    "demoLabel": "Layout blocks"
+  },
+  {
+    "slug": "back-to-top",
+    "title": "Back To Top",
+    "category": "motion",
+    "src": "lib/components/motion/back-to-top.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/micro-c",
+    "demoLabel": "Micro buttons C"
+  },
+  {
+    "slug": "before-after-slider",
+    "title": "Before After Slider",
+    "category": "motion",
+    "src": "lib/components/motion/before-after-slider.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/stepper-shared",
+    "demoLabel": "Stepper & shared bg"
+  },
+  {
+    "slug": "bloom-menu",
+    "title": "Bloom Menu",
+    "category": "motion",
+    "src": "lib/components/motion/bloom-menu.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/blocks-d",
+    "demoLabel": "Blocks D"
+  },
+  {
+    "slug": "bookmark-button",
+    "title": "Bookmark Button",
+    "category": "motion",
+    "src": "lib/components/motion/bookmark-button.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/micro-a",
+    "demoLabel": "Micro-interactions A"
+  },
+  {
+    "slug": "bookshelf",
+    "title": "Bookshelf",
+    "category": "motion",
+    "src": "lib/components/motion/bookshelf.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/motion-big",
+    "demoLabel": "Big motion components"
+  },
+  {
+    "slug": "bottom-sheet",
+    "title": "Bottom Sheet",
+    "category": "motion",
+    "src": "lib/components/motion/bottom-sheet.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/dialogs",
+    "demoLabel": "Dialogs"
+  },
+  {
+    "slug": "bounce-sidebar",
+    "title": "Bounce Sidebar",
+    "category": "motion",
+    "src": "lib/components/motion/bounce-sidebar.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/sidebars",
+    "demoLabel": "Sidebars"
+  },
+  {
+    "slug": "bouncy-accordion",
+    "title": "Bouncy Accordion",
+    "category": "motion",
+    "src": "lib/components/motion/bouncy-accordion.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/navigation",
+    "demoLabel": "Navigation & disclosure"
+  },
+  {
+    "slug": "bouncy-accordion-row",
+    "title": "Bouncy Accordion Row",
+    "category": "motion",
+    "src": "lib/components/motion/bouncy-accordion-row.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/navigation",
+    "demoLabel": "Navigation & disclosure"
+  },
+  {
+    "slug": "breadcrumb",
+    "title": "Breadcrumb",
+    "category": "motion",
+    "src": "lib/components/motion/breadcrumb.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/combobox",
+    "demoLabel": "Combobox, multi-select & breadcrumb"
+  },
+  {
+    "slug": "breadcrumb-ellipsis",
+    "title": "Breadcrumb Ellipsis",
+    "category": "motion",
+    "src": "lib/components/motion/breadcrumb-ellipsis.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/combobox",
+    "demoLabel": "Combobox, multi-select & breadcrumb"
+  },
+  {
+    "slug": "breadcrumb-item",
+    "title": "Breadcrumb Item",
+    "category": "motion",
+    "src": "lib/components/motion/breadcrumb-item.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/combobox",
+    "demoLabel": "Combobox, multi-select & breadcrumb"
+  },
+  {
+    "slug": "breadcrumb-link",
+    "title": "Breadcrumb Link",
+    "category": "motion",
+    "src": "lib/components/motion/breadcrumb-link.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/combobox",
+    "demoLabel": "Combobox, multi-select & breadcrumb"
+  },
+  {
+    "slug": "breadcrumb-list",
+    "title": "Breadcrumb List",
+    "category": "motion",
+    "src": "lib/components/motion/breadcrumb-list.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/combobox",
+    "demoLabel": "Combobox, multi-select & breadcrumb"
+  },
+  {
+    "slug": "breadcrumb-page",
+    "title": "Breadcrumb Page",
+    "category": "motion",
+    "src": "lib/components/motion/breadcrumb-page.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/combobox",
+    "demoLabel": "Combobox, multi-select & breadcrumb"
+  },
+  {
+    "slug": "breadcrumb-separator",
+    "title": "Breadcrumb Separator",
+    "category": "motion",
+    "src": "lib/components/motion/breadcrumb-separator.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/combobox",
+    "demoLabel": "Combobox, multi-select & breadcrumb"
+  },
+  {
+    "slug": "button",
+    "title": "Button",
+    "category": "motion",
+    "src": "lib/components/motion/button",
+    "srcIsDir": true,
+    "demo": "/playground/button",
+    "demoLabel": "Button"
+  },
+  {
+    "slug": "button-base",
+    "title": "Button Base",
+    "category": "motion",
+    "src": "lib/components/motion/button",
+    "srcIsDir": true,
+    "demo": "/playground/button",
+    "demoLabel": "Button"
+  },
+  {
+    "slug": "button-magnetic",
+    "title": "Button Magnetic",
+    "category": "motion",
+    "src": "lib/components/motion/button/magnetic-button.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/button-variants",
+    "demoLabel": "Button variants"
+  },
+  {
+    "slug": "button-metallic",
+    "title": "Button Metallic",
+    "category": "motion",
+    "src": "lib/components/motion/button/metallic-button.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/button-variants",
+    "demoLabel": "Button variants"
+  },
+  {
+    "slug": "button-stateful",
+    "title": "Button Stateful",
+    "category": "motion",
+    "src": "lib/components/motion/button/stateful-button.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/button-variants",
+    "demoLabel": "Button variants"
+  },
+  {
+    "slug": "card",
+    "title": "Card",
+    "category": "motion",
+    "src": "lib/components/motion/card.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/layout",
+    "demoLabel": "Layout blocks"
+  },
+  {
+    "slug": "card-action",
+    "title": "Card Action",
+    "category": "motion",
+    "src": "lib/components/motion/card-action.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/layout",
+    "demoLabel": "Layout blocks"
+  },
+  {
+    "slug": "card-content",
+    "title": "Card Content",
+    "category": "motion",
+    "src": "lib/components/motion/card-content.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/layout",
+    "demoLabel": "Layout blocks"
+  },
+  {
+    "slug": "card-dealer",
+    "title": "Card Dealer",
+    "category": "motion",
+    "src": "lib/components/motion/card-dealer.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/blocks-d",
+    "demoLabel": "Blocks D"
+  },
+  {
+    "slug": "card-description",
+    "title": "Card Description",
+    "category": "motion",
+    "src": "lib/components/motion/card-description.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/layout",
+    "demoLabel": "Layout blocks"
+  },
+  {
+    "slug": "card-folder",
+    "title": "Card Folder",
+    "category": "motion",
+    "src": "lib/components/motion/card-folder.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/blocks-b",
+    "demoLabel": "Blocks B"
+  },
+  {
+    "slug": "card-footer",
+    "title": "Card Footer",
+    "category": "motion",
+    "src": "lib/components/motion/card-footer.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/layout",
+    "demoLabel": "Layout blocks"
+  },
+  {
+    "slug": "card-header",
+    "title": "Card Header",
+    "category": "motion",
+    "src": "lib/components/motion/card-header.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/layout",
+    "demoLabel": "Layout blocks"
+  },
+  {
+    "slug": "card-title",
+    "title": "Card Title",
+    "category": "motion",
+    "src": "lib/components/motion/card-title.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/layout",
+    "demoLabel": "Layout blocks"
+  },
+  {
+    "slug": "casino",
+    "title": "Casino",
+    "category": "motion",
+    "src": "lib/components/motion/casino",
+    "srcIsDir": true,
+    "demo": "/playground/casino",
+    "demoLabel": "Casino games"
+  },
+  {
+    "slug": "center-morph-modal",
+    "title": "Center Morph Modal",
+    "category": "motion",
+    "src": "lib/components/motion/center-morph-modal.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/dialogs",
+    "demoLabel": "Dialogs"
+  },
+  {
+    "slug": "center-morph-modal-close",
+    "title": "Center Morph Modal Close",
+    "category": "motion",
+    "src": "lib/components/motion/center-morph-modal-close.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/dialogs",
+    "demoLabel": "Dialogs"
+  },
+  {
+    "slug": "center-morph-modal-content",
+    "title": "Center Morph Modal Content",
+    "category": "motion",
+    "src": "lib/components/motion/center-morph-modal-content.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/dialogs",
+    "demoLabel": "Dialogs"
+  },
+  {
+    "slug": "center-morph-modal-trigger",
+    "title": "Center Morph Modal Trigger",
+    "category": "motion",
+    "src": "lib/components/motion/center-morph-modal-trigger.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/dialogs",
+    "demoLabel": "Dialogs"
+  },
+  {
+    "slug": "checkbox",
+    "title": "Checkbox",
+    "category": "motion",
+    "src": "lib/components/motion/checkbox.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/form",
+    "demoLabel": "Form primitives"
+  },
+  {
+    "slug": "chromatic-text-reveal",
+    "title": "Chromatic Text Reveal",
+    "category": "motion",
+    "src": "lib/components/motion/chromatic-text-reveal.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/text-and-numbers",
+    "demoLabel": "Text & numbers"
+  },
+  {
+    "slug": "clap-button",
+    "title": "Clap Button",
+    "category": "motion",
+    "src": "lib/components/motion/clap-button.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/micro-c",
+    "demoLabel": "Micro buttons C"
+  },
+  {
+    "slug": "click-burst",
+    "title": "Click Burst",
+    "category": "motion",
+    "src": "lib/components/motion/click-burst.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/micro-d",
+    "demoLabel": "Micro D"
+  },
+  {
+    "slug": "collapsible",
+    "title": "Collapsible",
+    "category": "motion",
+    "src": "lib/components/motion/collapsible.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/navigation",
+    "demoLabel": "Navigation & disclosure"
+  },
+  {
+    "slug": "collapsible-content",
+    "title": "Collapsible Content",
+    "category": "motion",
+    "src": "lib/components/motion/collapsible-content.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/navigation",
+    "demoLabel": "Navigation & disclosure"
+  },
+  {
+    "slug": "collapsible-indicator",
+    "title": "Collapsible Indicator",
+    "category": "motion",
+    "src": "lib/components/motion/collapsible-indicator.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/navigation",
+    "demoLabel": "Navigation & disclosure"
+  },
+  {
+    "slug": "collapsible-trigger",
+    "title": "Collapsible Trigger",
+    "category": "motion",
+    "src": "lib/components/motion/collapsible-trigger.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/navigation",
+    "demoLabel": "Navigation & disclosure"
+  },
+  {
+    "slug": "color-picker",
+    "title": "Color Picker",
+    "category": "motion",
+    "src": "lib/components/motion/color-picker",
+    "srcIsDir": true,
+    "demo": "/playground/pickers",
+    "demoLabel": "Pickers"
+  },
+  {
+    "slug": "color-selector",
+    "title": "Color Selector",
+    "category": "motion",
+    "src": "lib/components/motion/color-selector.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/more",
+    "demoLabel": "More components"
+  },
+  {
+    "slug": "color-selector-item",
+    "title": "Color Selector Item",
+    "category": "motion",
+    "src": "lib/components/motion/color-selector-item.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/more",
+    "demoLabel": "More components"
+  },
+  {
+    "slug": "color-selector-label",
+    "title": "Color Selector Label",
+    "category": "motion",
+    "src": "lib/components/motion/color-selector-label.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/more",
+    "demoLabel": "More components"
+  },
+  {
+    "slug": "color-selector-list",
+    "title": "Color Selector List",
+    "category": "motion",
+    "src": "lib/components/motion/color-selector-list.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/more",
+    "demoLabel": "More components"
+  },
+  {
+    "slug": "combobox",
+    "title": "Combobox",
+    "category": "motion",
+    "src": "lib/components/motion/combobox",
+    "srcIsDir": true,
+    "demo": "/playground/combobox",
+    "demoLabel": "Combobox, multi-select & breadcrumb"
+  },
+  {
+    "slug": "command-palette",
+    "title": "Command Palette",
+    "category": "motion",
+    "src": "lib/components/motion/command-palette.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/blocks-a",
+    "demoLabel": "Blocks A"
+  },
+  {
+    "slug": "command-search",
+    "title": "Command Search",
+    "category": "motion",
+    "src": "lib/components/motion/command-search.ts",
+    "srcIsDir": false,
+    "demo": "/playground/blocks-a",
+    "demoLabel": "Blocks A"
+  },
+  {
+    "slug": "confetti",
+    "title": "Confetti",
+    "category": "motion",
+    "src": "lib/components/motion/confetti.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/micro-d",
+    "demoLabel": "Micro D"
+  },
+  {
+    "slug": "context-menu",
+    "title": "Context Menu",
+    "category": "motion",
+    "src": "lib/components/motion/context-menu.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/dialogs",
+    "demoLabel": "Dialogs"
+  },
+  {
+    "slug": "context-menu-checkbox-item",
+    "title": "Context Menu Checkbox Item",
+    "category": "motion",
+    "src": "lib/components/motion/context-menu-checkbox-item.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/dialogs",
+    "demoLabel": "Dialogs"
+  },
+  {
+    "slug": "context-menu-content",
+    "title": "Context Menu Content",
+    "category": "motion",
+    "src": "lib/components/motion/context-menu-content.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/dialogs",
+    "demoLabel": "Dialogs"
+  },
+  {
+    "slug": "context-menu-item",
+    "title": "Context Menu Item",
+    "category": "motion",
+    "src": "lib/components/motion/context-menu-item.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/dialogs",
+    "demoLabel": "Dialogs"
+  },
+  {
+    "slug": "context-menu-label",
+    "title": "Context Menu Label",
+    "category": "motion",
+    "src": "lib/components/motion/context-menu-label.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/dialogs",
+    "demoLabel": "Dialogs"
+  },
+  {
+    "slug": "context-menu-radio-group",
+    "title": "Context Menu Radio Group",
+    "category": "motion",
+    "src": "lib/components/motion/context-menu-radio-group.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/dialogs",
+    "demoLabel": "Dialogs"
+  },
+  {
+    "slug": "context-menu-radio-item",
+    "title": "Context Menu Radio Item",
+    "category": "motion",
+    "src": "lib/components/motion/context-menu-radio-item.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/dialogs",
+    "demoLabel": "Dialogs"
+  },
+  {
+    "slug": "context-menu-separator",
+    "title": "Context Menu Separator",
+    "category": "motion",
+    "src": "lib/components/motion/context-menu-separator.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/dialogs",
+    "demoLabel": "Dialogs"
+  },
+  {
+    "slug": "context-menu-shortcut",
+    "title": "Context Menu Shortcut",
+    "category": "motion",
+    "src": "lib/components/motion/context-menu-shortcut.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/dialogs",
+    "demoLabel": "Dialogs"
+  },
+  {
+    "slug": "context-menu-trigger",
+    "title": "Context Menu Trigger",
+    "category": "motion",
+    "src": "lib/components/motion/context-menu-trigger.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/dialogs",
+    "demoLabel": "Dialogs"
+  },
+  {
+    "slug": "copy-button",
+    "title": "Copy Button",
+    "category": "motion",
+    "src": "lib/components/motion/copy-button.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/micro-a",
+    "demoLabel": "Micro-interactions A"
+  },
+  {
+    "slug": "crash",
+    "title": "Crash",
+    "category": "motion",
+    "src": "lib/components/motion/crash",
+    "srcIsDir": true,
+    "demo": "/playground/casino",
+    "demoLabel": "Casino games"
+  },
+  {
+    "slug": "crash-balloon",
+    "title": "Crash Balloon",
+    "category": "motion",
+    "src": "lib/components/motion/crash-balloon.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/casino",
+    "demoLabel": "Casino games"
+  },
+  {
+    "slug": "crash-tower",
+    "title": "Crash Tower",
+    "category": "motion",
+    "src": "lib/components/motion/crash-tower.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/casino",
+    "demoLabel": "Casino games"
+  },
+  {
+    "slug": "cylinder-carousel",
+    "title": "Cylinder Carousel",
+    "category": "motion",
+    "src": "lib/components/motion/cylinder-carousel.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/pickers",
+    "demoLabel": "Pickers"
+  },
+  {
+    "slug": "date-range-picker",
+    "title": "Date Range Picker",
+    "category": "motion",
+    "src": "lib/components/motion/date-range-picker",
+    "srcIsDir": true,
+    "demo": "/playground/pickers",
+    "demoLabel": "Pickers"
+  },
+  {
+    "slug": "delete-button",
+    "title": "Delete Button",
+    "category": "motion",
+    "src": "lib/components/motion/delete-button.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/micro-b",
+    "demoLabel": "Micro buttons B"
+  },
+  {
+    "slug": "digit-swap",
+    "title": "Digit Swap",
+    "category": "motion",
+    "src": "lib/components/motion/digit-swap.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/text-and-numbers",
+    "demoLabel": "Text & numbers"
+  },
+  {
+    "slug": "digit-swap-glyph",
+    "title": "Digit Swap Glyph",
+    "category": "motion",
+    "src": "lib/components/motion/digit-swap-glyph.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/text-and-numbers",
+    "demoLabel": "Text & numbers"
+  },
+  {
+    "slug": "dock",
+    "title": "Dock",
+    "category": "motion",
+    "src": "lib/components/motion/dock.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/dock-tree",
+    "demoLabel": "Dock, file tree & preview rail"
+  },
+  {
+    "slug": "dock-item",
+    "title": "Dock Item",
+    "category": "motion",
+    "src": "lib/components/motion/dock-item.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/dock-tree",
+    "demoLabel": "Dock, file tree & preview rail"
+  },
+  {
+    "slug": "dock-separator",
+    "title": "Dock Separator",
+    "category": "motion",
+    "src": "lib/components/motion/dock-separator.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/dock-tree",
+    "demoLabel": "Dock, file tree & preview rail"
+  },
+  {
+    "slug": "download-button",
+    "title": "Download Button",
+    "category": "motion",
+    "src": "lib/components/motion/download-button.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/micro-b",
+    "demoLabel": "Micro buttons B"
+  },
+  {
+    "slug": "drawer",
+    "title": "Drawer",
+    "category": "motion",
+    "src": "lib/components/motion/drawer.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/dialogs",
+    "demoLabel": "Dialogs"
+  },
+  {
+    "slug": "dropdown-menu",
+    "title": "Dropdown Menu",
+    "category": "motion",
+    "src": "lib/components/motion/dropdown-menu.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/popover-dropdown",
+    "demoLabel": "Popover & dropdown"
+  },
+  {
+    "slug": "dropdown-menu-checkbox-item",
+    "title": "Dropdown Menu Checkbox Item",
+    "category": "motion",
+    "src": "lib/components/motion/dropdown-menu-checkbox-item.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/popover-dropdown",
+    "demoLabel": "Popover & dropdown"
+  },
+  {
+    "slug": "dropdown-menu-content",
+    "title": "Dropdown Menu Content",
+    "category": "motion",
+    "src": "lib/components/motion/dropdown-menu-content.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/popover-dropdown",
+    "demoLabel": "Popover & dropdown"
+  },
+  {
+    "slug": "dropdown-menu-item",
+    "title": "Dropdown Menu Item",
+    "category": "motion",
+    "src": "lib/components/motion/dropdown-menu-item.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/popover-dropdown",
+    "demoLabel": "Popover & dropdown"
+  },
+  {
+    "slug": "dropdown-menu-label",
+    "title": "Dropdown Menu Label",
+    "category": "motion",
+    "src": "lib/components/motion/dropdown-menu-label.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/popover-dropdown",
+    "demoLabel": "Popover & dropdown"
+  },
+  {
+    "slug": "dropdown-menu-radio-group",
+    "title": "Dropdown Menu Radio Group",
+    "category": "motion",
+    "src": "lib/components/motion/dropdown-menu-radio-group.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/popover-dropdown",
+    "demoLabel": "Popover & dropdown"
+  },
+  {
+    "slug": "dropdown-menu-radio-item",
+    "title": "Dropdown Menu Radio Item",
+    "category": "motion",
+    "src": "lib/components/motion/dropdown-menu-radio-item.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/popover-dropdown",
+    "demoLabel": "Popover & dropdown"
+  },
+  {
+    "slug": "dropdown-menu-separator",
+    "title": "Dropdown Menu Separator",
+    "category": "motion",
+    "src": "lib/components/motion/dropdown-menu-separator.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/popover-dropdown",
+    "demoLabel": "Popover & dropdown"
+  },
+  {
+    "slug": "dropdown-menu-shortcut",
+    "title": "Dropdown Menu Shortcut",
+    "category": "motion",
+    "src": "lib/components/motion/dropdown-menu-shortcut.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/popover-dropdown",
+    "demoLabel": "Popover & dropdown"
+  },
+  {
+    "slug": "dropdown-menu-sub",
+    "title": "Dropdown Menu Sub",
+    "category": "motion",
+    "src": "lib/components/motion/dropdown-menu-sub.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/popover-dropdown",
+    "demoLabel": "Popover & dropdown"
+  },
+  {
+    "slug": "dropdown-menu-sub-content",
+    "title": "Dropdown Menu Sub Content",
+    "category": "motion",
+    "src": "lib/components/motion/dropdown-menu-sub-content.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/popover-dropdown",
+    "demoLabel": "Popover & dropdown"
+  },
+  {
+    "slug": "dropdown-menu-sub-trigger",
+    "title": "Dropdown Menu Sub Trigger",
+    "category": "motion",
+    "src": "lib/components/motion/dropdown-menu-sub-trigger.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/popover-dropdown",
+    "demoLabel": "Popover & dropdown"
+  },
+  {
+    "slug": "dropdown-menu-trigger",
+    "title": "Dropdown Menu Trigger",
+    "category": "motion",
+    "src": "lib/components/motion/dropdown-menu-trigger.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/popover-dropdown",
+    "demoLabel": "Popover & dropdown"
+  },
+  {
+    "slug": "dynamic-island",
+    "title": "Dynamic Island",
+    "category": "motion",
+    "src": "lib/components/motion/dynamic-island.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/blocks-a",
+    "demoLabel": "Blocks A"
+  },
+  {
+    "slug": "dynamic-island-view",
+    "title": "Dynamic Island View",
+    "category": "motion",
+    "src": "lib/components/motion/dynamic-island-view.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/blocks-a",
+    "demoLabel": "Blocks A"
+  },
+  {
+    "slug": "expandable-action-bar",
+    "title": "Expandable Action Bar",
+    "category": "motion",
+    "src": "lib/components/motion/expandable-action-bar.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/blocks-a",
+    "demoLabel": "Blocks A"
+  },
+  {
+    "slug": "expandable-action-bar-item",
+    "title": "Expandable Action Bar Item",
+    "category": "motion",
+    "src": "lib/components/motion/expandable-action-bar-item.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/blocks-a",
+    "demoLabel": "Blocks A"
+  },
+  {
+    "slug": "expandable-button",
+    "title": "Expandable Button",
+    "category": "motion",
+    "src": "lib/components/motion/expandable-button.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/more",
+    "demoLabel": "More components"
+  },
+  {
+    "slug": "expandable-chip",
+    "title": "Expandable Chip",
+    "category": "motion",
+    "src": "lib/components/motion/expandable-chip.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/more",
+    "demoLabel": "More components"
+  },
+  {
+    "slug": "expandable-control",
+    "title": "Expandable Control",
+    "category": "motion",
+    "src": "lib/components/motion",
+    "srcIsDir": true,
+    "demo": "/playground/button-variants",
+    "demoLabel": "Button variants"
+  },
+  {
+    "slug": "expandable-tabs",
+    "title": "Expandable Tabs",
+    "category": "motion",
+    "src": "lib/components/motion/expandable-tabs.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/blocks-a",
+    "demoLabel": "Blocks A"
+  },
+  {
+    "slug": "expandable-tabs-button",
+    "title": "Expandable Tabs Button",
+    "category": "motion",
+    "src": "lib/components/motion/expandable-tabs-button.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/blocks-a",
+    "demoLabel": "Blocks A"
+  },
+  {
+    "slug": "expanding-arrow-button",
+    "title": "Expanding Arrow Button",
+    "category": "motion",
+    "src": "lib/components/motion/expanding-arrow-button.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/button-variants",
+    "demoLabel": "Button variants"
+  },
+  {
+    "slug": "feedback-widget",
+    "title": "Feedback Widget",
+    "category": "motion",
+    "src": "lib/components/motion/feedback-widget.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/blocks-c",
+    "demoLabel": "Blocks C"
+  },
+  {
+    "slug": "file-tree",
+    "title": "File Tree",
+    "category": "motion",
+    "src": "lib/components/motion/file-tree.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/dock-tree",
+    "demoLabel": "Dock, file tree & preview rail"
+  },
+  {
+    "slug": "file-upload",
+    "title": "File Upload",
+    "category": "motion",
+    "src": "lib/components/motion/file-upload.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/blocks-d",
+    "demoLabel": "Blocks D"
+  },
+  {
+    "slug": "flight-seat-map",
+    "title": "Flight Seat Map",
+    "category": "motion",
+    "src": "lib/components/motion/flight-seat-map.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/blocks-d",
+    "demoLabel": "Blocks D"
+  },
+  {
+    "slug": "follow-button",
+    "title": "Follow Button",
+    "category": "motion",
+    "src": "lib/components/motion/follow-button.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/micro-a",
+    "demoLabel": "Micro-interactions A"
+  },
+  {
+    "slug": "hold-action-button",
+    "title": "Hold Action Button",
+    "category": "motion",
+    "src": "lib/components/motion/hold-action-button.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/action-buttons",
+    "demoLabel": "Action buttons"
+  },
+  {
+    "slug": "image-viewer",
+    "title": "Image Viewer",
+    "category": "motion",
+    "src": "lib/components/motion/image-viewer.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/motion-big",
+    "demoLabel": "Big motion components"
+  },
+  {
+    "slug": "infinite-masonry",
+    "title": "Infinite Masonry",
+    "category": "motion",
+    "src": "lib/components/motion/infinite-masonry.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/blocks-b",
+    "demoLabel": "Blocks B"
+  },
+  {
+    "slug": "input",
+    "title": "Input",
+    "category": "motion",
+    "src": "lib/components/motion/input.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/form",
+    "demoLabel": "Form primitives"
+  },
+  {
+    "slug": "knockout-bracket",
+    "title": "Knockout Bracket",
+    "category": "motion",
+    "src": "lib/components/motion/knockout-bracket.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/blocks-d",
+    "demoLabel": "Blocks D"
+  },
+  {
+    "slug": "knockout-wheel",
+    "title": "Knockout Wheel",
+    "category": "motion",
+    "src": "lib/components/motion/knockout-wheel.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/blocks-d",
+    "demoLabel": "Blocks D"
+  },
+  {
+    "slug": "like-button",
+    "title": "Like Button",
+    "category": "motion",
+    "src": "lib/components/motion/like-button.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/micro-a",
+    "demoLabel": "Micro-interactions A"
+  },
+  {
+    "slug": "liquid",
+    "title": "Liquid",
+    "category": "motion",
+    "src": "lib/components/motion/liquid.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/stepper-shared",
+    "demoLabel": "Stepper & shared bg"
+  },
+  {
+    "slug": "liquid-item",
+    "title": "Liquid Item",
+    "category": "motion",
+    "src": "lib/components/motion/liquid-item.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/stepper-shared",
+    "demoLabel": "Stepper & shared bg"
+  },
+  {
+    "slug": "loader",
+    "title": "Loader",
+    "category": "motion",
+    "src": "lib/components/motion/loader.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/more",
+    "demoLabel": "More components"
+  },
+  {
+    "slug": "lock-toggle",
+    "title": "Lock Toggle",
+    "category": "motion",
+    "src": "lib/components/motion/lock-toggle.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/micro-b",
+    "demoLabel": "Micro buttons B"
+  },
+  {
+    "slug": "magnetic",
+    "title": "Magnetic",
+    "category": "motion",
+    "src": "lib/components/motion/magnetic.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/button-variants",
+    "demoLabel": "Button variants"
+  },
+  {
+    "slug": "marquee",
+    "title": "Marquee",
+    "category": "motion",
+    "src": "lib/components/motion/marquee.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/layout",
+    "demoLabel": "Layout blocks"
+  },
+  {
+    "slug": "menu",
+    "title": "Menu",
+    "category": "motion",
+    "src": "lib/components/motion/menu",
+    "srcIsDir": true,
+    "demo": "/playground/popover-dropdown",
+    "demoLabel": "Popover & dropdown"
+  },
+  {
+    "slug": "message-status",
+    "title": "Message Status",
+    "category": "motion",
+    "src": "lib/components/motion/message-status.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/micro-d",
+    "demoLabel": "Micro D"
+  },
+  {
+    "slug": "mines",
+    "title": "Mines",
+    "category": "motion",
+    "src": "lib/components/motion/mines.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/casino",
+    "demoLabel": "Casino games"
+  },
+  {
+    "slug": "morphing-lightbox",
+    "title": "Morphing Lightbox",
+    "category": "motion",
+    "src": "lib/components/motion/morphing-lightbox.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/motion-big",
+    "demoLabel": "Big motion components"
+  },
+  {
+    "slug": "morphing-modal",
+    "title": "Morphing Modal",
+    "category": "motion",
+    "src": "lib/components/motion/morphing-modal.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/dialogs",
+    "demoLabel": "Dialogs"
+  },
+  {
+    "slug": "morphing-search",
+    "title": "Morphing Search",
+    "category": "motion",
+    "src": "lib/components/motion/morphing-search.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/blocks-a",
+    "demoLabel": "Blocks A"
+  },
+  {
+    "slug": "morphing-search-chips",
+    "title": "Morphing Search Chips",
+    "category": "motion",
+    "src": "lib/components/motion/morphing-search-chips.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/chips",
+    "demoLabel": "Morphing search chips"
+  },
+  {
+    "slug": "morphing-tabs",
+    "title": "Morphing Tabs",
+    "category": "motion",
+    "src": "lib/components/motion/morphing-tabs.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/blocks-a",
+    "demoLabel": "Blocks A"
+  },
+  {
+    "slug": "morphing-tabs-tab",
+    "title": "Morphing Tabs Tab",
+    "category": "motion",
+    "src": "lib/components/motion/morphing-tabs-tab.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/blocks-a",
+    "demoLabel": "Blocks A"
+  },
+  {
+    "slug": "multi-select",
+    "title": "Multi Select",
+    "category": "motion",
+    "src": "lib/components/motion/multi-select",
+    "srcIsDir": true,
+    "demo": "/playground/combobox",
+    "demoLabel": "Combobox, multi-select & breadcrumb"
+  },
+  {
+    "slug": "mute-toggle",
+    "title": "Mute Toggle",
+    "category": "motion",
+    "src": "lib/components/motion/mute-toggle.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/micro-b",
+    "demoLabel": "Micro buttons B"
+  },
+  {
+    "slug": "not-found",
+    "title": "Not Found",
+    "category": "motion",
+    "src": "lib/components/motion/not-found",
+    "srcIsDir": true,
+    "demo": "/playground/blocks-c",
+    "demoLabel": "Blocks C"
+  },
+  {
+    "slug": "not-found-glitch",
+    "title": "Not Found Glitch",
+    "category": "motion",
+    "src": "lib/components/motion/not-found/glitch.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/blocks-c",
+    "demoLabel": "Blocks C"
+  },
+  {
+    "slug": "not-found-magnetic",
+    "title": "Not Found Magnetic",
+    "category": "motion",
+    "src": "lib/components/motion/not-found/magnetic.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/blocks-c",
+    "demoLabel": "Blocks C"
+  },
+  {
+    "slug": "not-found-spotlight",
+    "title": "Not Found Spotlight",
+    "category": "motion",
+    "src": "lib/components/motion/not-found/spotlight.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/blocks-c",
+    "demoLabel": "Blocks C"
+  },
+  {
+    "slug": "not-found-stacked",
+    "title": "Not Found Stacked",
+    "category": "motion",
+    "src": "lib/components/motion/not-found/stacked.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/blocks-c",
+    "demoLabel": "Blocks C"
+  },
+  {
+    "slug": "not-found-terminal",
+    "title": "Not Found Terminal",
+    "category": "motion",
+    "src": "lib/components/motion/not-found/terminal.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/blocks-c",
+    "demoLabel": "Blocks C"
+  },
+  {
+    "slug": "notification-bell",
+    "title": "Notification Bell",
+    "category": "motion",
+    "src": "lib/components/motion/notification-bell.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/micro-d",
+    "demoLabel": "Micro D"
+  },
+  {
+    "slug": "notification-stack",
+    "title": "Notification Stack",
+    "category": "motion",
+    "src": "lib/components/motion/notification-stack.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/blocks-b",
+    "demoLabel": "Blocks B"
+  },
+  {
+    "slug": "number-ticker",
+    "title": "Number Ticker",
+    "category": "motion",
+    "src": "lib/components/motion/number-ticker.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/text-and-numbers",
+    "demoLabel": "Text & numbers"
+  },
+  {
+    "slug": "number-ticker-digit",
+    "title": "Number Ticker Digit",
+    "category": "motion",
+    "src": "lib/components/motion/number-ticker-digit.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/text-and-numbers",
+    "demoLabel": "Text & numbers"
+  },
+  {
+    "slug": "otp-input",
+    "title": "Otp Input",
+    "category": "motion",
+    "src": "lib/components/motion/otp-input.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/wheel-otp",
+    "demoLabel": "Wheel picker & OTP"
+  },
+  {
+    "slug": "overflow-actions",
+    "title": "Overflow Actions",
+    "category": "motion",
+    "src": "lib/components/motion/overflow-actions.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/blocks-a",
+    "demoLabel": "Blocks A"
+  },
+  {
+    "slug": "overflow-actions-action",
+    "title": "Overflow Actions Action",
+    "category": "motion",
+    "src": "lib/components/motion/overflow-actions-action.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/blocks-a",
+    "demoLabel": "Blocks A"
+  },
+  {
+    "slug": "pagination",
+    "title": "Pagination",
+    "category": "motion",
+    "src": "lib/components/motion/pagination.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/navigation",
+    "demoLabel": "Navigation & disclosure"
+  },
+  {
+    "slug": "parallax",
+    "title": "Parallax",
+    "category": "motion",
+    "src": "lib/components/motion/parallax.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/more",
+    "demoLabel": "More components"
+  },
+  {
+    "slug": "password-reveal",
+    "title": "Password Reveal",
+    "category": "motion",
+    "src": "lib/components/motion/password-reveal.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/micro-c",
+    "demoLabel": "Micro buttons C"
+  },
+  {
+    "slug": "pin-button",
+    "title": "Pin Button",
+    "category": "motion",
+    "src": "lib/components/motion/pin-button.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/micro-c",
+    "demoLabel": "Micro buttons C"
+  },
+  {
+    "slug": "plinko",
+    "title": "Plinko",
+    "category": "motion",
+    "src": "lib/components/motion/plinko.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/casino",
+    "demoLabel": "Casino games"
+  },
+  {
+    "slug": "poll-vote",
+    "title": "Poll Vote",
+    "category": "motion",
+    "src": "lib/components/motion/poll-vote.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/micro-d",
+    "demoLabel": "Micro D"
+  },
+  {
+    "slug": "popover",
+    "title": "Popover",
+    "category": "motion",
+    "src": "lib/components/motion/popover.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/popover-dropdown",
+    "demoLabel": "Popover & dropdown"
+  },
+  {
+    "slug": "popover-content",
+    "title": "Popover Content",
+    "category": "motion",
+    "src": "lib/components/motion/popover-content.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/popover-dropdown",
+    "demoLabel": "Popover & dropdown"
+  },
+  {
+    "slug": "popover-morph",
+    "title": "Popover Morph",
+    "category": "motion",
+    "src": "lib/components/motion/popover-morph.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/popover-dropdown",
+    "demoLabel": "Popover & dropdown"
+  },
+  {
+    "slug": "popover-morph-content",
+    "title": "Popover Morph Content",
+    "category": "motion",
+    "src": "lib/components/motion/popover-morph-content.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/popover-dropdown",
+    "demoLabel": "Popover & dropdown"
+  },
+  {
+    "slug": "popover-morph-surface",
+    "title": "Popover Morph Surface",
+    "category": "motion",
+    "src": "lib/components/motion/popover-morph-surface.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/popover-dropdown",
+    "demoLabel": "Popover & dropdown"
+  },
+  {
+    "slug": "popover-morph-trigger",
+    "title": "Popover Morph Trigger",
+    "category": "motion",
+    "src": "lib/components/motion/popover-morph-trigger.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/popover-dropdown",
+    "demoLabel": "Popover & dropdown"
+  },
+  {
+    "slug": "popover-position",
+    "title": "Popover Position",
+    "category": "motion",
+    "src": "lib/components/motion/popover-position.ts",
+    "srcIsDir": false,
+    "demo": "/playground/popover-dropdown",
+    "demoLabel": "Popover & dropdown"
+  },
+  {
+    "slug": "popover-trigger",
+    "title": "Popover Trigger",
+    "category": "motion",
+    "src": "lib/components/motion/popover-trigger.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/popover-dropdown",
+    "demoLabel": "Popover & dropdown"
+  },
+  {
+    "slug": "prediction-market",
+    "title": "Prediction Market",
+    "category": "motion",
+    "src": "lib/components/motion/prediction-market.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/blocks-d",
+    "demoLabel": "Blocks D"
+  },
+  {
+    "slug": "prediction-market-card",
+    "title": "Prediction Market Card",
+    "category": "motion",
+    "src": "lib/components/motion/prediction-market-card.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/blocks-d",
+    "demoLabel": "Blocks D"
+  },
+  {
+    "slug": "preview-rail",
+    "title": "Preview Rail",
+    "category": "motion",
+    "src": "lib/components/motion/preview-rail.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/dock-tree",
+    "demoLabel": "Dock, file tree & preview rail"
+  },
+  {
+    "slug": "project-folder",
+    "title": "Project Folder",
+    "category": "motion",
+    "src": "lib/components/motion/project-folder.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/blocks-b",
+    "demoLabel": "Blocks B"
+  },
+  {
+    "slug": "pull-to-refresh",
+    "title": "Pull To Refresh",
+    "category": "motion",
+    "src": "lib/components/motion/pull-to-refresh.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/pickers",
+    "demoLabel": "Pickers"
+  },
+  {
+    "slug": "qr-code",
+    "title": "Qr Code",
+    "category": "motion",
+    "src": "lib/components/motion/qr-code.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/qr-wave",
+    "demoLabel": "QR code & wave reveal"
+  },
+  {
+    "slug": "radio",
+    "title": "Radio",
+    "category": "motion",
+    "src": "lib/components/motion",
+    "srcIsDir": true,
+    "demo": "/playground/form",
+    "demoLabel": "Form primitives"
+  },
+  {
+    "slug": "radio-group",
+    "title": "Radio Group",
+    "category": "motion",
+    "src": "lib/components/motion/radio-group.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/form",
+    "demoLabel": "Form primitives"
+  },
+  {
+    "slug": "radio-group-item",
+    "title": "Radio Group Item",
+    "category": "motion",
+    "src": "lib/components/motion/radio-group-item.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/form",
+    "demoLabel": "Form primitives"
+  },
+  {
+    "slug": "range-slider",
+    "title": "Range Slider",
+    "category": "motion",
+    "src": "lib/components/motion/range-slider.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/sliders",
+    "demoLabel": "Range sliders"
+  },
+  {
+    "slug": "range-slider-bubble",
+    "title": "Range Slider Bubble",
+    "category": "motion",
+    "src": "lib/components/motion/range-slider-bubble.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/sliders",
+    "demoLabel": "Range sliders"
+  },
+  {
+    "slug": "range-slider-fluid",
+    "title": "Range Slider Fluid",
+    "category": "motion",
+    "src": "lib/components/motion/range-slider-fluid.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/sliders",
+    "demoLabel": "Range sliders"
+  },
+  {
+    "slug": "range-slider-inline",
+    "title": "Range Slider Inline",
+    "category": "motion",
+    "src": "lib/components/motion/range-slider-inline.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/sliders",
+    "demoLabel": "Range sliders"
+  },
+  {
+    "slug": "range-slider-ruler",
+    "title": "Range Slider Ruler",
+    "category": "motion",
+    "src": "lib/components/motion/range-slider-ruler.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/sliders",
+    "demoLabel": "Range sliders"
+  },
+  {
+    "slug": "range-slider-wave",
+    "title": "Range Slider Wave",
+    "category": "motion",
+    "src": "lib/components/motion/range-slider-wave.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/sliders",
+    "demoLabel": "Range sliders"
+  },
+  {
+    "slug": "reaction-picker",
+    "title": "Reaction Picker",
+    "category": "motion",
+    "src": "lib/components/motion/reaction-picker.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/micro-d",
+    "demoLabel": "Micro D"
+  },
+  {
+    "slug": "reasoning-text",
+    "title": "Reasoning Text",
+    "category": "motion",
+    "src": "lib/components/agents/loading-states/reasoning-text.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/agents-b",
+    "demoLabel": "Agents B"
+  },
+  {
+    "slug": "refresh-button",
+    "title": "Refresh Button",
+    "category": "motion",
+    "src": "lib/components/motion/refresh-button.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/micro-b",
+    "demoLabel": "Micro buttons B"
+  },
+  {
+    "slug": "resend-button",
+    "title": "Resend Button",
+    "category": "motion",
+    "src": "lib/components/motion/resend-button.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/micro-c",
+    "demoLabel": "Micro buttons C"
+  },
+  {
+    "slug": "scroll-progress",
+    "title": "Scroll Progress",
+    "category": "motion",
+    "src": "lib/components/motion/scroll-progress.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/more",
+    "demoLabel": "More components"
+  },
+  {
+    "slug": "scroll-reveal",
+    "title": "Scroll Reveal",
+    "category": "motion",
+    "src": "lib/components/motion/scroll-reveal.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/more",
+    "demoLabel": "More components"
+  },
+  {
+    "slug": "scroll-to",
+    "title": "Scroll To",
+    "category": "motion",
+    "src": "lib/components/motion/scroll-to.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/more",
+    "demoLabel": "More components"
+  },
+  {
+    "slug": "select",
+    "title": "Select",
+    "category": "motion",
+    "src": "lib/components/motion/select.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/form",
+    "demoLabel": "Form primitives"
+  },
+  {
+    "slug": "select-content",
+    "title": "Select Content",
+    "category": "motion",
+    "src": "lib/components/motion/select-content.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/form",
+    "demoLabel": "Form primitives"
+  },
+  {
+    "slug": "select-item",
+    "title": "Select Item",
+    "category": "motion",
+    "src": "lib/components/motion/select-item.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/form",
+    "demoLabel": "Form primitives"
+  },
+  {
+    "slug": "select-morph",
+    "title": "Select Morph",
+    "category": "motion",
+    "src": "lib/components/motion/select-morph.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/combobox",
+    "demoLabel": "Combobox, multi-select & breadcrumb"
+  },
+  {
+    "slug": "select-morph-content",
+    "title": "Select Morph Content",
+    "category": "motion",
+    "src": "lib/components/motion/select-morph-content.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/combobox",
+    "demoLabel": "Combobox, multi-select & breadcrumb"
+  },
+  {
+    "slug": "select-morph-item",
+    "title": "Select Morph Item",
+    "category": "motion",
+    "src": "lib/components/motion/select-morph-item.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/combobox",
+    "demoLabel": "Combobox, multi-select & breadcrumb"
+  },
+  {
+    "slug": "select-morph-trigger",
+    "title": "Select Morph Trigger",
+    "category": "motion",
+    "src": "lib/components/motion/select-morph-trigger.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/combobox",
+    "demoLabel": "Combobox, multi-select & breadcrumb"
+  },
+  {
+    "slug": "select-morph-value",
+    "title": "Select Morph Value",
+    "category": "motion",
+    "src": "lib/components/motion/select-morph-value.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/combobox",
+    "demoLabel": "Combobox, multi-select & breadcrumb"
+  },
+  {
+    "slug": "select-trigger",
+    "title": "Select Trigger",
+    "category": "motion",
+    "src": "lib/components/motion/select-trigger.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/form",
+    "demoLabel": "Form primitives"
+  },
+  {
+    "slug": "select-value",
+    "title": "Select Value",
+    "category": "motion",
+    "src": "lib/components/motion/select-value.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/form",
+    "demoLabel": "Form primitives"
+  },
+  {
+    "slug": "send-button",
+    "title": "Send Button",
+    "category": "motion",
+    "src": "lib/components/motion/send-button.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/micro-b",
+    "demoLabel": "Micro buttons B"
+  },
+  {
+    "slug": "shader-background",
+    "title": "Shader Background",
+    "category": "motion",
+    "src": "lib/components/motion/shader-background.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/more",
+    "demoLabel": "More components"
+  },
+  {
+    "slug": "share-button",
+    "title": "Share Button",
+    "category": "motion",
+    "src": "lib/components/motion/share-button.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/micro-b",
+    "demoLabel": "Micro buttons B"
+  },
+  {
+    "slug": "shared-layout-bg",
+    "title": "Shared Layout Bg",
+    "category": "motion",
+    "src": "lib/components/motion/shared-layout-bg.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/stepper-shared",
+    "demoLabel": "Stepper & shared bg"
+  },
+  {
+    "slug": "shared-layout-bg-item",
+    "title": "Shared Layout Bg Item",
+    "category": "motion",
+    "src": "lib/components/motion/shared-layout-bg-item.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/stepper-shared",
+    "demoLabel": "Stepper & shared bg"
+  },
+  {
+    "slug": "signup-form",
+    "title": "Signup Form",
+    "category": "motion",
+    "src": "lib/components/motion/signup-form.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/blocks-c",
+    "demoLabel": "Blocks C"
+  },
+  {
+    "slug": "slide-action-button",
+    "title": "Slide Action Button",
+    "category": "motion",
+    "src": "lib/components/motion/slide-action-button.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/action-buttons",
+    "demoLabel": "Action buttons"
+  },
+  {
+    "slug": "slide-game",
+    "title": "Slide Game",
+    "category": "motion",
+    "src": "lib/components/motion/slide-game.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/casino",
+    "demoLabel": "Casino games"
+  },
+  {
+    "slug": "smooth-scroll",
+    "title": "Smooth Scroll",
+    "category": "motion",
+    "src": "lib/components/motion/smooth-scroll.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/more",
+    "demoLabel": "More components"
+  },
+  {
+    "slug": "sortable-list",
+    "title": "Sortable List",
+    "category": "motion",
+    "src": "lib/components/motion/sortable-list.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/motion-big",
+    "demoLabel": "Big motion components"
+  },
+  {
+    "slug": "sortable-stack",
+    "title": "Sortable Stack",
+    "category": "motion",
+    "src": "lib/components/motion/sortable-stack.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/motion-big",
+    "demoLabel": "Big motion components"
+  },
+  {
+    "slug": "sound-kit",
+    "title": "Sound Kit",
+    "category": "motion",
+    "src": "lib/sounds/index.ts",
+    "srcIsDir": false,
+    "demo": "/playground/sounds",
+    "demoLabel": "Sounds"
+  },
+  {
+    "slug": "star-rating",
+    "title": "Star Rating",
+    "category": "motion",
+    "src": "lib/components/motion/star-rating.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/micro-a",
+    "demoLabel": "Micro-interactions A"
+  },
+  {
+    "slug": "status-icon",
+    "title": "Status Icon",
+    "category": "motion",
+    "src": "lib/components/motion/status-icon.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/micro-d",
+    "demoLabel": "Micro D"
+  },
+  {
+    "slug": "swap",
+    "title": "Swap",
+    "category": "motion",
+    "src": "lib/components/motion/swap",
+    "srcIsDir": true,
+    "demo": "/playground/blocks-c",
+    "demoLabel": "Blocks C"
+  },
+  {
+    "slug": "swipe-deck",
+    "title": "Swipe Deck",
+    "category": "motion",
+    "src": "lib/components/motion/swipe-deck.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/blocks-b",
+    "demoLabel": "Blocks B"
+  },
+  {
+    "slug": "swipeable-list",
+    "title": "Swipeable List",
+    "category": "motion",
+    "src": "lib/components/motion/swipeable-list.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/blocks-b",
+    "demoLabel": "Blocks B"
+  },
+  {
+    "slug": "switch",
+    "title": "Switch",
+    "category": "motion",
+    "src": "lib/components/motion/switch.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/form",
+    "demoLabel": "Form primitives"
+  },
+  {
+    "slug": "table",
+    "title": "Table",
+    "category": "motion",
+    "src": "lib/components/motion/table",
+    "srcIsDir": true,
+    "demo": "/playground/table-toast",
+    "demoLabel": "Table & toasts"
+  },
+  {
+    "slug": "table-async",
+    "title": "Table Async",
+    "category": "motion",
+    "src": "lib/components/motion/table/index.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/table-toast",
+    "demoLabel": "Table & toasts"
+  },
+  {
+    "slug": "table-editable",
+    "title": "Table Editable",
+    "category": "motion",
+    "src": "lib/components/motion/table/index.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/table-toast",
+    "demoLabel": "Table & toasts"
+  },
+  {
+    "slug": "tabs",
+    "title": "Tabs",
+    "category": "motion",
+    "src": "lib/components/motion/tabs.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/navigation",
+    "demoLabel": "Navigation & disclosure"
+  },
+  {
+    "slug": "tabs-content",
+    "title": "Tabs Content",
+    "category": "motion",
+    "src": "lib/components/motion/tabs-content.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/navigation",
+    "demoLabel": "Navigation & disclosure"
+  },
+  {
+    "slug": "tabs-list",
+    "title": "Tabs List",
+    "category": "motion",
+    "src": "lib/components/motion/tabs-list.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/navigation",
+    "demoLabel": "Navigation & disclosure"
+  },
+  {
+    "slug": "tabs-trigger",
+    "title": "Tabs Trigger",
+    "category": "motion",
+    "src": "lib/components/motion/tabs-trigger.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/navigation",
+    "demoLabel": "Navigation & disclosure"
+  },
+  {
+    "slug": "task-check",
+    "title": "Task Check",
+    "category": "motion",
+    "src": "lib/components/motion/task-check.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/micro-c",
+    "demoLabel": "Micro buttons C"
+  },
+  {
+    "slug": "text-cascade",
+    "title": "Text Cascade",
+    "category": "motion",
+    "src": "lib/components/motion/text-cascade.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/text-and-numbers",
+    "demoLabel": "Text & numbers"
+  },
+  {
+    "slug": "text-morph",
+    "title": "Text Morph",
+    "category": "motion",
+    "src": "lib/components/motion/text-morph.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/micro-d",
+    "demoLabel": "Micro D"
+  },
+  {
+    "slug": "text-reveal",
+    "title": "Text Reveal",
+    "category": "motion",
+    "src": "lib/components/motion/text-reveal.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/text-and-numbers",
+    "demoLabel": "Text & numbers"
+  },
+  {
+    "slug": "text-scramble",
+    "title": "Text Scramble",
+    "category": "motion",
+    "src": "lib/components/motion/text-scramble.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/text-and-numbers",
+    "demoLabel": "Text & numbers"
+  },
+  {
+    "slug": "text-shimmer",
+    "title": "Text Shimmer",
+    "category": "motion",
+    "src": "lib/components/motion/text-shimmer.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/text-and-numbers",
+    "demoLabel": "Text & numbers"
+  },
+  {
+    "slug": "theme-toggle",
+    "title": "Theme Toggle",
+    "category": "motion",
+    "src": "lib/components/motion/theme-toggle.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/navigation",
+    "demoLabel": "Navigation & disclosure"
+  },
+  {
+    "slug": "thinking-shimmer",
+    "title": "Thinking Shimmer",
+    "category": "motion",
+    "src": "lib/components/agents/loading-states/thinking-shimmer.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/agents-b",
+    "demoLabel": "Agents B"
+  },
+  {
+    "slug": "tilt-card",
+    "title": "Tilt Card",
+    "category": "motion",
+    "src": "lib/components/motion/tilt-card.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/layout",
+    "demoLabel": "Layout blocks"
+  },
+  {
+    "slug": "timeline",
+    "title": "Timeline",
+    "category": "motion",
+    "src": "lib/components/motion/timeline.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/timeline",
+    "demoLabel": "Timeline"
+  },
+  {
+    "slug": "tooltip",
+    "title": "Tooltip",
+    "category": "motion",
+    "src": "lib/components/motion/tooltip",
+    "srcIsDir": true,
+    "demo": "/playground/tooltip",
+    "demoLabel": "Tooltip"
+  },
+  {
+    "slug": "upvote-button",
+    "title": "Upvote Button",
+    "category": "motion",
+    "src": "lib/components/motion/upvote-button.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/micro-a",
+    "demoLabel": "Micro-interactions A"
+  },
+  {
+    "slug": "use-expandable-action-bar",
+    "title": "Use Expandable Action Bar",
+    "category": "motion",
+    "src": "lib/components/motion/use-expandable-action-bar.svelte.ts",
+    "srcIsDir": false,
+    "demo": "/playground/blocks-a",
+    "demoLabel": "Blocks A"
+  },
+  {
+    "slug": "wallet-card",
+    "title": "Wallet Card",
+    "category": "motion",
+    "src": "lib/components/motion/wallet-card",
+    "srcIsDir": true,
+    "demo": "/playground/blocks-c",
+    "demoLabel": "Blocks C"
+  },
+  {
+    "slug": "wave-reveal",
+    "title": "Wave Reveal",
+    "category": "motion",
+    "src": "lib/components/motion/wave-reveal.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/qr-wave",
+    "demoLabel": "QR code & wave reveal"
+  },
+  {
+    "slug": "wheel-picker",
+    "title": "Wheel Picker",
+    "category": "motion",
+    "src": "lib/components/motion/wheel-picker.svelte",
+    "srcIsDir": false,
+    "demo": "/playground/wheel-otp",
+    "demoLabel": "Wheel picker & OTP"
+  },
+  {
+    "slug": "bell-sound",
+    "title": "Bell Sound",
+    "category": "sounds",
+    "src": "lib/sounds/bell.ts",
+    "srcIsDir": false,
+    "demo": "/playground/sounds",
+    "demoLabel": "Sounds"
+  },
+  {
+    "slug": "bubble-sound",
+    "title": "Bubble Sound",
+    "category": "sounds",
+    "src": "lib/sounds/bubble.ts",
+    "srcIsDir": false,
+    "demo": "/playground/sounds",
+    "demoLabel": "Sounds"
+  },
+  {
+    "slug": "burst-sound",
+    "title": "Burst Sound",
+    "category": "sounds",
+    "src": "lib/sounds/burst.ts",
+    "srcIsDir": false,
+    "demo": "/playground/sounds",
+    "demoLabel": "Sounds"
+  },
+  {
+    "slug": "buzz-sound",
+    "title": "Buzz Sound",
+    "category": "sounds",
+    "src": "lib/sounds/buzz.ts",
+    "srcIsDir": false,
+    "demo": "/playground/sounds",
+    "demoLabel": "Sounds"
+  },
+  {
+    "slug": "camera-sound",
+    "title": "Camera Sound",
+    "category": "sounds",
+    "src": "lib/sounds/camera.ts",
+    "srcIsDir": false,
+    "demo": "/playground/sounds",
+    "demoLabel": "Sounds"
+  },
+  {
+    "slug": "check-sound",
+    "title": "Check Sound",
+    "category": "sounds",
+    "src": "lib/sounds/check.ts",
+    "srcIsDir": false,
+    "demo": "/playground/sounds",
+    "demoLabel": "Sounds"
+  },
+  {
+    "slug": "chime-sound",
+    "title": "Chime Sound",
+    "category": "sounds",
+    "src": "lib/sounds/chime.ts",
+    "srcIsDir": false,
+    "demo": "/playground/sounds",
+    "demoLabel": "Sounds"
+  },
+  {
+    "slug": "close-sound",
+    "title": "Close Sound",
+    "category": "sounds",
+    "src": "lib/sounds/close.ts",
+    "srcIsDir": false,
+    "demo": "/playground/sounds",
+    "demoLabel": "Sounds"
+  },
+  {
+    "slug": "coin-sound",
+    "title": "Coin Sound",
+    "category": "sounds",
+    "src": "lib/sounds/coin.ts",
+    "srcIsDir": false,
+    "demo": "/playground/sounds",
+    "demoLabel": "Sounds"
+  },
+  {
+    "slug": "collapse-sound",
+    "title": "Collapse Sound",
+    "category": "sounds",
+    "src": "lib/sounds/collapse.ts",
+    "srcIsDir": false,
+    "demo": "/playground/sounds",
+    "demoLabel": "Sounds"
+  },
+  {
+    "slug": "connect-sound",
+    "title": "Connect Sound",
+    "category": "sounds",
+    "src": "lib/sounds/connect.ts",
+    "srcIsDir": false,
+    "demo": "/playground/sounds",
+    "demoLabel": "Sounds"
+  },
+  {
+    "slug": "copy-sound",
+    "title": "Copy Sound",
+    "category": "sounds",
+    "src": "lib/sounds/copy.ts",
+    "srcIsDir": false,
+    "demo": "/playground/sounds",
+    "demoLabel": "Sounds"
+  },
+  {
+    "slug": "delete-sound",
+    "title": "Delete Sound",
+    "category": "sounds",
+    "src": "lib/sounds/delete.ts",
+    "srcIsDir": false,
+    "demo": "/playground/sounds",
+    "demoLabel": "Sounds"
+  },
+  {
+    "slug": "disconnect-sound",
+    "title": "Disconnect Sound",
+    "category": "sounds",
+    "src": "lib/sounds/disconnect.ts",
+    "srcIsDir": false,
+    "demo": "/playground/sounds",
+    "demoLabel": "Sounds"
+  },
+  {
+    "slug": "dismiss-sound",
+    "title": "Dismiss Sound",
+    "category": "sounds",
+    "src": "lib/sounds/dismiss.ts",
+    "srcIsDir": false,
+    "demo": "/playground/sounds",
+    "demoLabel": "Sounds"
+  },
+  {
+    "slug": "dock-sound",
+    "title": "Dock Sound",
+    "category": "sounds",
+    "src": "lib/sounds/dock.ts",
+    "srcIsDir": false,
+    "demo": "/playground/sounds",
+    "demoLabel": "Sounds"
+  },
+  {
+    "slug": "drop-sound",
+    "title": "Drop Sound",
+    "category": "sounds",
+    "src": "lib/sounds/drop.ts",
+    "srcIsDir": false,
+    "demo": "/playground/sounds",
+    "demoLabel": "Sounds"
+  },
+  {
+    "slug": "error-sound",
+    "title": "Error Sound",
+    "category": "sounds",
+    "src": "lib/sounds/error.ts",
+    "srcIsDir": false,
+    "demo": "/playground/sounds",
+    "demoLabel": "Sounds"
+  },
+  {
+    "slug": "expand-sound",
+    "title": "Expand Sound",
+    "category": "sounds",
+    "src": "lib/sounds/expand.ts",
+    "srcIsDir": false,
+    "demo": "/playground/sounds",
+    "demoLabel": "Sounds"
+  },
+  {
+    "slug": "heart-sound",
+    "title": "Heart Sound",
+    "category": "sounds",
+    "src": "lib/sounds/heart.ts",
+    "srcIsDir": false,
+    "demo": "/playground/sounds",
+    "demoLabel": "Sounds"
+  },
+  {
+    "slug": "lift-sound",
+    "title": "Lift Sound",
+    "category": "sounds",
+    "src": "lib/sounds/lift.ts",
+    "srcIsDir": false,
+    "demo": "/playground/sounds",
+    "demoLabel": "Sounds"
+  },
+  {
+    "slug": "lock-sound",
+    "title": "Lock Sound",
+    "category": "sounds",
+    "src": "lib/sounds/lock.ts",
+    "srcIsDir": false,
+    "demo": "/playground/sounds",
+    "demoLabel": "Sounds"
+  },
+  {
+    "slug": "navigate-sound",
+    "title": "Navigate Sound",
+    "category": "sounds",
+    "src": "lib/sounds/navigate.ts",
+    "srcIsDir": false,
+    "demo": "/playground/sounds",
+    "demoLabel": "Sounds"
+  },
+  {
+    "slug": "notify-sound",
+    "title": "Notify Sound",
+    "category": "sounds",
+    "src": "lib/sounds/notify.ts",
+    "srcIsDir": false,
+    "demo": "/playground/sounds",
+    "demoLabel": "Sounds"
+  },
+  {
+    "slug": "open-sound",
+    "title": "Open Sound",
+    "category": "sounds",
+    "src": "lib/sounds/open.ts",
+    "srcIsDir": false,
+    "demo": "/playground/sounds",
+    "demoLabel": "Sounds"
+  },
+  {
+    "slug": "ping-sound",
+    "title": "Ping Sound",
+    "category": "sounds",
+    "src": "lib/sounds/ping.ts",
+    "srcIsDir": false,
+    "demo": "/playground/sounds",
+    "demoLabel": "Sounds"
+  },
+  {
+    "slug": "pop-sound",
+    "title": "Pop Sound",
+    "category": "sounds",
+    "src": "lib/sounds/pop.ts",
+    "srcIsDir": false,
+    "demo": "/playground/sounds",
+    "demoLabel": "Sounds"
+  },
+  {
+    "slug": "press-sound",
+    "title": "Press Sound",
+    "category": "sounds",
+    "src": "lib/sounds/press.ts",
+    "srcIsDir": false,
+    "demo": "/playground/sounds",
+    "demoLabel": "Sounds"
+  },
+  {
+    "slug": "receive-sound",
+    "title": "Receive Sound",
+    "category": "sounds",
+    "src": "lib/sounds/receive.ts",
+    "srcIsDir": false,
+    "demo": "/playground/sounds",
+    "demoLabel": "Sounds"
+  },
+  {
+    "slug": "refresh-sound",
+    "title": "Refresh Sound",
+    "category": "sounds",
+    "src": "lib/sounds/refresh.ts",
+    "srcIsDir": false,
+    "demo": "/playground/sounds",
+    "demoLabel": "Sounds"
+  },
+  {
+    "slug": "reveal-sound",
+    "title": "Reveal Sound",
+    "category": "sounds",
+    "src": "lib/sounds/reveal.ts",
+    "srcIsDir": false,
+    "demo": "/playground/sounds",
+    "demoLabel": "Sounds"
+  },
+  {
+    "slug": "select-sound",
+    "title": "Select Sound",
+    "category": "sounds",
+    "src": "lib/sounds/select.ts",
+    "srcIsDir": false,
+    "demo": "/playground/sounds",
+    "demoLabel": "Sounds"
+  },
+  {
+    "slug": "send-sound",
+    "title": "Send Sound",
+    "category": "sounds",
+    "src": "lib/sounds/send.ts",
+    "srcIsDir": false,
+    "demo": "/playground/sounds",
+    "demoLabel": "Sounds"
+  },
+  {
+    "slug": "shutter-sound",
+    "title": "Shutter Sound",
+    "category": "sounds",
+    "src": "lib/sounds/shutter.ts",
+    "srcIsDir": false,
+    "demo": "/playground/sounds",
+    "demoLabel": "Sounds"
+  },
+  {
+    "slug": "snap-sound",
+    "title": "Snap Sound",
+    "category": "sounds",
+    "src": "lib/sounds/snap.ts",
+    "srcIsDir": false,
+    "demo": "/playground/sounds",
+    "demoLabel": "Sounds"
+  },
+  {
+    "slug": "star-sound",
+    "title": "Star Sound",
+    "category": "sounds",
+    "src": "lib/sounds/star.ts",
+    "srcIsDir": false,
+    "demo": "/playground/sounds",
+    "demoLabel": "Sounds"
+  },
+  {
+    "slug": "success-sound",
+    "title": "Success Sound",
+    "category": "sounds",
+    "src": "lib/sounds/success.ts",
+    "srcIsDir": false,
+    "demo": "/playground/sounds",
+    "demoLabel": "Sounds"
+  },
+  {
+    "slug": "swipe-sound",
+    "title": "Swipe Sound",
+    "category": "sounds",
+    "src": "lib/sounds/swipe.ts",
+    "srcIsDir": false,
+    "demo": "/playground/sounds",
+    "demoLabel": "Sounds"
+  },
+  {
+    "slug": "switch-sound",
+    "title": "Switch Sound",
+    "category": "sounds",
+    "src": "lib/sounds/switch.ts",
+    "srcIsDir": false,
+    "demo": "/playground/sounds",
+    "demoLabel": "Sounds"
+  },
+  {
+    "slug": "tap-sound",
+    "title": "Tap Sound",
+    "category": "sounds",
+    "src": "lib/sounds/tap.ts",
+    "srcIsDir": false,
+    "demo": "/playground/sounds",
+    "demoLabel": "Sounds"
+  },
+  {
+    "slug": "tick-sound",
+    "title": "Tick Sound",
+    "category": "sounds",
+    "src": "lib/sounds/tick.ts",
+    "srcIsDir": false,
+    "demo": "/playground/sounds",
+    "demoLabel": "Sounds"
+  },
+  {
+    "slug": "timer-sound",
+    "title": "Timer Sound",
+    "category": "sounds",
+    "src": "lib/sounds/timer.ts",
+    "srcIsDir": false,
+    "demo": "/playground/sounds",
+    "demoLabel": "Sounds"
+  },
+  {
+    "slug": "toggle-sound",
+    "title": "Toggle Sound",
+    "category": "sounds",
+    "src": "lib/sounds/toggle.ts",
+    "srcIsDir": false,
+    "demo": "/playground/sounds",
+    "demoLabel": "Sounds"
+  },
+  {
+    "slug": "trash-sound",
+    "title": "Trash Sound",
+    "category": "sounds",
+    "src": "lib/sounds/trash.ts",
+    "srcIsDir": false,
+    "demo": "/playground/sounds",
+    "demoLabel": "Sounds"
+  },
+  {
+    "slug": "type-sound",
+    "title": "Type Sound",
+    "category": "sounds",
+    "src": "lib/sounds/type.ts",
+    "srcIsDir": false,
+    "demo": "/playground/sounds",
+    "demoLabel": "Sounds"
+  },
+  {
+    "slug": "unlock-sound",
+    "title": "Unlock Sound",
+    "category": "sounds",
+    "src": "lib/sounds/unlock.ts",
+    "srcIsDir": false,
+    "demo": "/playground/sounds",
+    "demoLabel": "Sounds"
+  },
+  {
+    "slug": "warning-sound",
+    "title": "Warning Sound",
+    "category": "sounds",
+    "src": "lib/sounds/warning.ts",
+    "srcIsDir": false,
+    "demo": "/playground/sounds",
+    "demoLabel": "Sounds"
+  },
+  {
+    "slug": "whisper-sound",
+    "title": "Whisper Sound",
+    "category": "sounds",
+    "src": "lib/sounds/whisper.ts",
+    "srcIsDir": false,
+    "demo": "/playground/sounds",
+    "demoLabel": "Sounds"
+  }
+]

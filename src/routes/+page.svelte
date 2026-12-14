@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { ArrowRight, Check, Copy } from 'lucide-svelte';
+	import { ArrowRight, Check, Copy, Search } from 'lucide-svelte';
 	import AnimatedBadge from '$lib/components/motion/animated-badge.svelte';
 	import BeforeAfterSlider from '$lib/components/motion/before-after-slider.svelte';
 	import Button from '$lib/components/motion/button/button-base.svelte';
@@ -119,7 +119,7 @@ bun add lucide-svelte clsx tailwind-merge`;
 			Copy-paste components built with springs and Tailwind CSS. Install one and the source is yours.
 		</p>
 		<div class="mt-8 flex flex-wrap items-center justify-center gap-3">
-			<ButtonLink href="#wall" variant="primary" size="lg">
+			<ButtonLink href="/directory" variant="primary" size="lg">
 				Browse components
 				<ArrowRight class="size-4" />
 			</ButtonLink>
@@ -134,6 +134,29 @@ bun add lucide-svelte clsx tailwind-merge`;
 				<ArrowRight class="size-4" />
 			</ButtonLink>
 		</div>
+		<form
+			action="/directory"
+			method="get"
+			class="relative mt-8 w-full max-w-md"
+			role="search"
+		>
+			<Search
+				class="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-muted-foreground"
+			/>
+			<input
+				type="search"
+				name="q"
+				placeholder="Search components — try “input” or “dropdown”…"
+				aria-label="Search components"
+				class="h-12 w-full rounded-full border border-border bg-card pr-24 pl-11 text-base text-foreground shadow-sm outline-none placeholder:text-muted-foreground/70 focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-search-cancel-button]:hidden"
+			/>
+			<button
+				type="submit"
+				class="absolute top-1/2 right-1.5 -translate-y-1/2 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
+			>
+				Search
+			</button>
+		</form>
 		<p class="mt-6 text-sm text-muted-foreground">
 			Works in SvelteKit, Vite + Svelte, and any Svelte 5 project
 		</p>
@@ -240,6 +263,7 @@ bun add lucide-svelte clsx tailwind-merge`;
 		<h2 class="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">The whole library</h2>
 		<p class="mt-3 max-w-xl text-muted-foreground">
 			Seven collections, one motion language. Every page on beui.dev has a Svelte twin here.
+			<a href="/directory" class="font-medium text-foreground hover:underline">Browse the full directory</a>.
 		</p>
 		<div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
 			{#each CATEGORIES as cat (cat.name)}
@@ -330,7 +354,7 @@ bun add lucide-svelte clsx tailwind-merge`;
 			<nav class="flex gap-12 text-sm">
 				<div class="flex flex-col gap-2">
 					<span class="font-medium text-foreground">Library</span>
-					<a href="/#wall" class="text-muted-foreground transition-colors hover:text-foreground">Components</a>
+					<a href="/directory" class="text-muted-foreground transition-colors hover:text-foreground">Components</a>
 					<a href="/#install" class="text-muted-foreground transition-colors hover:text-foreground">Install</a>
 					<a href="/#agents" class="text-muted-foreground transition-colors hover:text-foreground">For agents</a>
 				</div>
