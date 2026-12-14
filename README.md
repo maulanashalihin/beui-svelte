@@ -1,0 +1,109 @@
+# beUI Svelte (be-ui-svelte)
+
+Port Svelte 5 dari [beUI](https://beui.dev) (repo `../be-ui`, React).
+Distribusi sama seperti versi React & React Native: **copy-paste source**
+via registry — bukan npm package. Repo ini adalah sumbernya; situs beUI
+menyinkronkannya menjadi catalog + endpoint `/svelte/r/*`.
+
+Status: **Phase 0 — fondasi & spike**, belum ada komponen yang diport.
+
+## Kenapa repo terpisah
+
+Meniru pola `beui-native`: source tinggal di repo sendiri, repo beUI hanya
+menyimpan hasil sync (`lib/svelte/catalog.json`, read-only) dan
+mengeksposnya di `/svelte/r/{slug}` + halaman `/svelte/[slug]`.
+Kontrak publik React di `/r/{name}.json` tidak disentuh.
+
+## Target struktur
+
+```
+be-ui-svelte/
+  src/lib/
+    components/{motion,charts,agents}/   # *.svelte, satu komponen per file
+    hooks/*.svelte.ts                    # rune modules: dismiss, focus-trap, row-cursor, ...
+    ease.ts                              # port 1:1 dari be-ui/lib/ease.ts (token murni)
+    utils.ts                             # cn() — sama seperti be-ui
+    theme.css                            # port dari be-ui/lib/theme-css.ts
+    sounds/                              # engine WebAudio murni, diport dari be-ui/lib/sounds/
+  src/routes/playground/[slug]/          # demo per komponen (dev saja, tidak ikut terinstall)
+  scripts/manifest.ts                    # hasilkan catalog.json (slug, files[], shared[], libraries[])
+  scripts/check-registry.ts              # validasi: props JSDoc lengkap, preview ada, manifest sinkron
+```
+
+## Konvensi yang dibawa dari beUI React
+
+- Svelte 5 runes only (`$props`, `$state`, `$effect`) — tidak ada sintaks legacy.
+- Token gerak hanya dari `ease.ts`. Animasikan `transform`/`opacity` saja,
+  blur ≤ 10px, exit lebih cepat dari entrance, UI < ~300ms.
+- Gerakan transform wajib di-gate `useReducedMotion` (ekuivalen `matchMedia`),
+  efek hover dekoratif di-gate kemampuan hover (sentuh = tidak).
+- Setiap komponen menerima `className` (digabung via `cn()`), string UI lewat
+  prop `labels` dengan default Inggris `<name>Messages` — sama persis dengan
+  pola di beUI React (`lib/i18n.tsx` diganti prop langsung).
+- Komponen besar: controlled + uncontrolled (`value`/`defaultValue`/`onChange` → `bind:value`).
+- Setiap prop wajib JSDoc satu baris (apa, satuan, `Default: x`) — dipakai
+  generator docs/manifest, seperti `check:registry` di beUI React.
+
+## Plan
+
+### Phase 0 — Fondasi (sebelum komponen apa pun)
+1. Scaffold: SvelteKit sebagai playground/demo, `svelte-check`, formatter/linter.
+2. Port yang murni TS/CSS apa adanya: `ease.ts`, `utils.ts` (cn), theme CSS, engine sounds.
+3. Putuskan dua hal lewat spike di Phase 1 (lihat bawah):
+   - **Animasi**: transisi/spring bawaan Svelte (`svelte/motion` `Spring`/`Tween` + CSS)
+     vs package `motion` untuk Svelte (API terdekat dengan `motion/react`).
+   - **Primitif headless**: bits-ui untuk tooltip/dialog/menu, atau port logika
+     kustom beUI (mis. tooltip punya *grace polygon* + delay khusus yang tidak
+     dimiliki bits-ui) — diputuskan per komponen.
+
+### Phase 1 — Spike (3 komponen, satu dari tiap kelas risiko)
+| Komponen | Menguji |
+|---|---|
+| `button` (base) | spring press, variants, `className`, controlled state |
+| `tooltip` | portal, presence/exit, floating position, grace logic |
+| `action-swap-roll` | swap konten + layout kecil |
+
+Selesai Phase 1 = toolchain terbukti: `svelte-check` bersih, demo jalan di
+playground, dan satu file bisa di-`shadcn-svelte add` ke proyek SvelteKit dummy.
+
+### Phase 2 — Fondasi bersama (sekali, dipakai semua komponen)
+Rune modules hasil port `lib/hooks/` beUI: controllable state, layer stack
+(Escape hanya untuk overlay terdalam), dismiss, focus trap, scroll-lock,
+row cursor (identitas baris, bukan posisi), slider, reduced-motion/hover-capable.
+Ditambah `useSound` ekuivalen Svelte.
+
+### Phase 3 — Port per tier (berdasarkan pola di source React)
+Data source: 265 file di `components/motion/`, 182 impor `motion/react`,
+87 pakai `AnimatePresence`, 79 layout/shared-element, 47 spring/motion-value, 27 drag, 19 portal.
+
+- **Tier 1 — tanpa layout/drag/portal**: badge, varian button, loading states,
+  toggle/switch, animated number, teks scramble. Opacity/transform saja.
+- **Tier 2 — presence, portal, focus**: tooltip, dialog, dropdown, popover,
+  toast, accordion, command palette.
+- **Tier 3 — layout & fisika**: morphing tabs/panel, dock magnetik, slider,
+  sortable, before-after slider, swipe/drag. `layoutId` tidak ada padanannya
+  di Svelte — perlu FLIP manual per kasus.
+- **Tier 4 — khusus/berat**: charts (`components/charts/xy`), casino games,
+  canvas, dan file raksasa (color-picker 1230 baris, flight-seat-map, dll).
+  Dinilai kasus per kasus; boleh subset atau dilewati.
+
+Setiap port wajib: lolos `svelte-check`, JSDoc props lengkap, demo playground,
+cek keyboard/focus + reduced motion manual. Test otomatis hanya aksesibilitas
+(axe), mengikuti kebijakan repo beUI.
+
+### Phase 4 — Integrasi ke beUI (repo `../be-ui`)
+Setelah manifest stabil, tiru integrasi native:
+1. `scripts/sync-svelte.ts` di beUI → `lib/svelte/catalog.json` (+ `generatedFrom: be-ui-svelte@<commit>`).
+2. `lib/svelte-registry.ts` + route Worker `/svelte/r/*` (tambah ke `run_worker_first`).
+3. Halaman `/svelte` & `/svelte/[slug]`, markdown twin, entri `llms.txt`,
+   switcher React/Svelte di sidebar (meniru platform switch native).
+
+### Phase 5 — Jaga paritas
+Komponen React baru dari beUI dipertimbangkan untuk diport di sini.
+Manifest selalu mencatat commit sumber agar drift terlihat.
+
+## Yang TIDAK dilakukan
+
+- Tidak menyentuh repo `be-ui` sampai Phase 4.
+- Tidak big-bang rewrite semua komponen.
+- Tidak menerbitkan npm package — distribusi tetap copy-paste source.
