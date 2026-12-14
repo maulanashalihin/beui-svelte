@@ -44,6 +44,35 @@ be-ui-svelte/
 - Setiap prop wajib JSDoc satu baris (apa, satuan, `Default: x`) — dipakai
   generator docs/manifest, seperti `check:registry` di beUI React.
 
+## Kontrak portabilitas — bisa dipakai di semua proyek Svelte
+
+SvelteKit di repo ini hanya playground untuk demo & rekaman preview.
+Source yang terinstall ke proyek user **wajib jalan di SvelteKit,
+Vite + Svelte (SPA), dan setup Svelte biasa** — bukan hanya di sini.
+
+- **Dilarang di komponen terinstall**: impor `$app/*`, `$env/*`,
+  `import.meta.env`, akses `window`/`document` di top-level, dan
+  `$lib/...` alias SvelteKit. Deteksi browser pakai `browser` dari
+  `svelte/environment` (bawaan Svelte, bukan Kit).
+- **Import antar-file terinstall selalu relatif** (`../ease`, `./tooltip/...`).
+  Proyek user tidak perlu alias `$lib` apa pun; syaratnya hanya pertahankan
+  struktur folder saat menyalin — sama seperti setup beUI Native.
+- **Dependensi hanya package Svelte standar**: `svelte` itu sendiri,
+  `lucide-svelte` untuk ikon, dan bits-ui *hanya* bila diputuskan per
+  komponen di Phase 0. Tidak ada ketergantungan pada routing/state/build
+  tooling Kit.
+- **Tanpa preprocess khusus**: tidak ada SCSS/`lang` khusus; styling lewat
+  class Tailwind saja (syarat proyek user: sudah ada Tailwind, seperti
+  beUI React).
+- **Syarat user yang jujur** (dicatat di setup docs, meniru Native):
+  Svelte **>= 5** (runes; proyek Svelte 4 tidak didukung), TypeScript,
+  dan Tailwind CSS. Di luar itu tidak ada asumsi.
+- **Gate otomatis** `scripts/check-portable.ts`: gagal bila ada file
+  terinstall yang mengimpor `$app/`/`$env/`/`import.meta.env` atau tidak
+  bisa dikompilasi standalone oleh `svelte/compiler` tanpa konteks Kit.
+- **Gate install lintas target** tiap komponen baru: dicoba di dua proyek
+  dummy — SvelteKit dan Vite + Svelte SPA — sebelum dinyatakan selesai.
+
 ## Plan
 
 ### Phase 0 — Fondasi (sebelum komponen apa pun)
@@ -64,7 +93,8 @@ be-ui-svelte/
 | `action-swap-roll` | swap konten + layout kecil |
 
 Selesai Phase 1 = toolchain terbukti: `svelte-check` bersih, demo jalan di
-playground, dan satu file bisa di-`shadcn-svelte add` ke proyek SvelteKit dummy.
+playground, dan satu file bisa di-`shadcn-svelte add` ke **dua** proyek dummy
+(lihat Kontrak portabilitas) — SvelteKit dan Vite + Svelte SPA non-Kit.
 
 ### Phase 2 — Fondasi bersama (sekali, dipakai semua komponen)
 Rune modules hasil port `lib/hooks/` beUI: controllable state, layer stack
