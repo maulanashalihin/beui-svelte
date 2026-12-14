@@ -2,6 +2,7 @@
 	import '../app.css';
 	import { page } from '$app/state';
 	import type { Snippet } from 'svelte';
+	import ThemeToggle from '$lib/components/motion/theme-toggle.svelte';
 
 	let { children }: { children: Snippet } = $props();
 
@@ -10,6 +11,28 @@
 			page.url.pathname.startsWith('/directory') ||
 			page.url.pathname.startsWith('/components/')
 	);
+
+	// Initial value mirrors the no-FOUC boot script in app.html, which already
+	// applied the stored/OS theme to <html> before first paint.
+	let dark = $state(
+		typeof document !== 'undefined' && document.documentElement.classList.contains('dark')
+	);
+
+	// Persist + mirror the boot script's attributes on every toggle. The
+	// ThemeToggle hook itself toggles the `.dark` class (inside the view
+	// transition); this keeps localStorage, data-theme and the html backdrop
+	// color in sync, exactly like dulak-beui's applyTheme.
+	$effect(() => {
+		try {
+			const theme = dark ? 'dark' : 'light';
+			localStorage.setItem('theme', theme);
+			document.documentElement.setAttribute('data-theme', theme);
+			document.documentElement.style.backgroundColor = dark ? '#151515' : '#fdfdfd';
+			document.documentElement.style.colorScheme = theme;
+		} catch {
+			// private mode / SSR — the boot script has already applied a theme
+		}
+	});
 </script>
 
 <div class="mx-auto min-h-screen w-full px-6 {isHome ? 'max-w-6xl' : 'max-w-3xl'} py-10">
@@ -28,6 +51,15 @@
 				GitHub
 			</a>
 		</nav>
+		<div class="ml-auto">
+			<ThemeToggle
+				variant="circle"
+				start="top-right"
+				bind:dark
+				class="rounded-full border border-border bg-card p-2 text-foreground transition-colors hover:bg-muted"
+				iconClass="size-4"
+			/>
+		</div>
 	</header>
 	<main>
 		{@render children()}

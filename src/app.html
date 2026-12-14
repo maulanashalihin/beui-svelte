@@ -2,6 +2,25 @@
 <html lang="en">
 	<head>
 		<meta charset="utf-8" />
+		<script>
+			// No-FOUC theme boot (mirrors dulak-beui): apply the stored theme — or
+			// the OS preference — before first paint.
+			(function () {
+				try {
+					var t = localStorage.getItem('theme');
+					if (t !== 'light' && t !== 'dark') {
+						t = window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+					}
+					var el = document.documentElement;
+					el.setAttribute('data-theme', t);
+					el.classList.toggle('dark', t === 'dark');
+					el.style.backgroundColor = t === 'dark' ? '#151515' : '#fdfdfd';
+					el.style.colorScheme = t;
+				} catch (e) {
+					document.documentElement.setAttribute('data-theme', 'light');
+				}
+			})();
+		</script>
 		<meta name="viewport" content="width=device-width, initial-scale=1" />
 		<link rel="icon" href="/favicon.svg" type="image/svg+xml" />
 		<meta name="text-scale" content="scale" />
