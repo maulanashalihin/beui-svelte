@@ -372,6 +372,6 @@
 		aria-valuetext={(formatValueText ?? format)(slider.current)}
 		aria-disabled={disabled || undefined}
 		onkeydown={onKeyDown}
-		class="absolute inset-0 touch-none rounded-lg border-0 outline-none"
+		class="absolute inset-0 cursor-grab touch-none rounded-lg border-0 outline-none active:cursor-grabbing"
 	></button>
 </div>

@@ -69,7 +69,7 @@
 	onpointerleave={() => (pressed = false)}
 	onpointercancel={() => (pressed = false)}
 	class={cn(
-		'inline-flex items-center justify-center font-medium select-none',
+		'inline-flex cursor-pointer items-center justify-center font-medium select-none',
 		'transition-colors',
 		VARIANT_CLASS[variant],
 		SIZE_CLASS[size],

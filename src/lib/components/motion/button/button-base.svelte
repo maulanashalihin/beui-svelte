@@ -119,7 +119,7 @@
 	onpointercancel={() => (pressed = false)}
 	onclick={handleClick}
 	class={cn(
-		'inline-flex items-center justify-center font-medium select-none',
+		'inline-flex cursor-pointer items-center justify-center font-medium select-none',
 		'transition-colors',
 		'disabled:pointer-events-none disabled:opacity-50',
 		ripple && 'relative overflow-hidden',
