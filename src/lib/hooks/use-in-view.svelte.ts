@@ -5,6 +5,8 @@ export interface InViewOptions {
 	amount?: number;
 	/** IntersectionObserver root margin, e.g. `"100px"`. */
 	margin?: string;
+	/** Scroll container to observe against. Defaults to the viewport. */
+	root?: () => Element | null;
 }
 
 /**
@@ -13,7 +15,7 @@ export interface InViewOptions {
  * observing after the first entry.
  */
 export function useInView(element: () => HTMLElement | null, options: InViewOptions = {}) {
-	const { once = true, amount = 0.6, margin } = options;
+	const { once = true, amount = 0.6, margin, root } = options;
 	let inView = $state(false);
 
 	$effect(() => {
@@ -35,7 +37,7 @@ export function useInView(element: () => HTMLElement | null, options: InViewOpti
 					}
 				}
 			},
-			{ threshold: amount, rootMargin: margin }
+			{ threshold: amount, rootMargin: margin, root: root?.() ?? null }
 		);
 		observer.observe(el);
 		return () => observer.disconnect();
