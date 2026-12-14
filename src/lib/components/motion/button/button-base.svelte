@@ -13,6 +13,8 @@
 		pressScale?: number;
 		/** Spawn a Material-style ripple from the press point. Off by default. */
 		ripple?: boolean;
+		/** Play a soft press sound. Off by default; a `SoundProvider` can mute it app-wide. */
+		sound?: boolean;
 		/** Classes merged onto the root element. */
 		class?: string;
 		/** The button element itself, for `bind:this` consumers. */
@@ -38,6 +40,8 @@
 	import { Spring } from 'svelte/motion';
 	import { EASE_OUT_CSS, SPRING_PRESS } from '../../../ease';
 	import { useReducedMotion } from '../../../hooks/use-reduced-motion.svelte';
+	import { useSound } from '../../../hooks/use-sound.svelte';
+	import { pressSound } from '../../../sounds/press';
 	import { cn } from '../../../utils';
 	import type { Snippet } from 'svelte';
 
@@ -48,6 +52,7 @@
 		size = 'md',
 		pressScale = 0.97,
 		ripple = false,
+		sound = false,
 		class: className,
 		element = $bindable(),
 		disabled = false,
@@ -73,8 +78,11 @@
 		scale.target = pressed && !reduce.current ? pressScale : 1;
 	});
 
+	const play = useSound(pressSound, { enabled: () => sound });
+
 	function handlePointerDown(event: PointerEvent & { currentTarget: HTMLButtonElement }) {
 		pressed = true;
+		play();
 		if (ripple && !reduce.current) {
 			const rect = event.currentTarget.getBoundingClientRect();
 			ripples = [
@@ -91,6 +99,8 @@
 	}
 
 	function handleClick(event: MouseEvent & { currentTarget: HTMLButtonElement }) {
+		// `detail` is 0 for a click the keyboard made; a pointer press already sounded.
+		if (event.detail === 0) play();
 		onclick?.(event);
 	}
 </script>
@@ -98,7 +108,6 @@
 <!--
 	Hover changes colour only: a hover scale blurs the label, and buttons
 	are hovered far too often for movement to earn its place.
-	`sound` from the React Button lands with the sound foundation (Phase 2).
 -->
 <button
 	bind:this={element}
