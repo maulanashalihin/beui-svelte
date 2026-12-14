@@ -57,7 +57,7 @@
 		miniature
 	}: CrashShellProps = $props();
 
-	let mainEl = $state<HTMLButtonElement | null>(null);
+	let mainEl = $state<HTMLButtonElement>();
 	let stageEl = $state<HTMLDivElement | null>(null);
 	// Written straight to the style, so a resize doesn't re-render the game.
 	$effect(() => {

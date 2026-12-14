@@ -173,7 +173,7 @@
 	let announcement = $state('');
 	let resultOpen = $state(false);
 	let sectionEl = $state<HTMLElement | null>(null);
-	let mainButtonEl = $state<HTMLButtonElement | null>(null);
+	let mainButtonEl = $state<HTMLButtonElement>();
 	let boardEl = $state<HTMLDivElement | null>(null);
 	let waveRun = $state(0);
 
@@ -398,6 +398,7 @@
 	</div>
 {/snippet}
 
+<!-- svelte-ignore a11y_no_noninteractive_element_interactions a11y_no_noninteractive_tabindex a11y_no_static_element_interactions -->
 <section
 	bind:this={sectionEl}
 	aria-label={ariaLabel ?? t('label')}

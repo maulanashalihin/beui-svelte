@@ -228,7 +228,7 @@
 		{/if}
 		<!-- The climb up the tape, replayed. -->
 		<path
-			d={`M${tape},${miniY(1)}L${tape},${miniY(reach)}`}
+			d={`M${tape},${miniY(1)}L${tape},${miniY(reach ?? 1)}`}
 			fill="none"
 			stroke-width="2.5"
 			stroke-linecap="round"
