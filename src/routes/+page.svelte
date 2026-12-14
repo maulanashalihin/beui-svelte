@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { ArrowRight, Check, Copy, Search } from 'lucide-svelte';
+	import { ArrowRight, Bot, Check, Copy, Search } from 'lucide-svelte';
 	import AnimatedBadge from '$lib/components/motion/animated-badge.svelte';
 	import BeforeAfterSlider from '$lib/components/motion/before-after-slider.svelte';
 	import Button from '$lib/components/motion/button/button-base.svelte';
@@ -74,6 +74,13 @@ cp src/lib/ease.ts src/lib/utils.ts src/lib/hooks/use-reduced-motion.svelte.ts s
 
 # 3. Leaf deps it imports
 bun add lucide-svelte clsx tailwind-merge`;
+	const AGENT_SETUP_PROMPT = `Set up beUI Svelte in this project, then install components on request.
+
+Read the agent skill first and follow it:
+https://raw.githubusercontent.com/maulanashalihin/beui-svelte/main/skills/beui-svelte/SKILL.md
+
+In short: Svelte 5 + TypeScript + Tailwind CSS v4. Merge the theme tokens from src/lib/theme.css into my global CSS once. Components are copy-paste source fetched from https://raw.githubusercontent.com/maulanashalihin/beui-svelte/main/src/<path> — keep the relative folder layout, copy each component's shared files, and install its npm libraries. Each component page also has a ready-made install prompt and an install.json manifest.`;
+
 	let copied = $state(false);
 	async function copyInstall() {
 		try {
@@ -82,6 +89,17 @@ bun add lucide-svelte clsx tailwind-merge`;
 			setTimeout(() => (copied = false), 1600);
 		} catch {
 			copied = false;
+		}
+	}
+
+	let agentCopied = $state(false);
+	async function copyAgentPrompt() {
+		try {
+			await navigator.clipboard.writeText(AGENT_SETUP_PROMPT);
+			agentCopied = true;
+			setTimeout(() => (agentCopied = false), 2000);
+		} catch {
+			agentCopied = false;
 		}
 	}
 
@@ -292,11 +310,20 @@ bun add lucide-svelte clsx tailwind-merge`;
 	<section id="install" class="mt-20 scroll-mt-10">
 		<h2 class="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">Copy the source. Own the code.</h2>
 		<p class="mt-3 max-w-xl text-muted-foreground">
-			No runtime package to learn or fight. Copy a component with the shared files it imports, paste the theme tokens once, and it is yours to change.
+			No runtime package to learn or fight — the source is yours to change. In 2026 you don't copy
+			it by hand: give your coding agent the setup prompt once, then ask for any component by name.
+			Every component page also has its own one-click install prompt.
 		</p>
+		<button
+			type="button"
+			onclick={copyAgentPrompt}
+			class="mt-6 inline-flex h-11 items-center gap-2 rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground outline-none transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring"
+		>
+			{#if agentCopied}<Check class="size-4" /> Prompt copied — paste it to your agent{:else}<Bot class="size-4" /> Copy setup prompt for your agent{/if}
+		</button>
 		<div class="mt-8 overflow-hidden rounded-3xl bg-neutral-950 text-neutral-100">
 			<div class="flex items-center justify-between border-b border-white/10 px-5 py-3">
-				<span class="font-mono text-xs text-neutral-400">Terminal</span>
+				<span class="font-mono text-xs text-neutral-400">Terminal — manual, inside a clone of this repo</span>
 				<button
 					type="button"
 					onclick={copyInstall}

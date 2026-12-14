@@ -1,5 +1,5 @@
 <script lang="ts">
-	import { ArrowLeft, ArrowRight, ArrowUpRight, Check, ChevronRight, Copy, Search, X } from 'lucide-svelte';
+	import { ArrowLeft, ArrowRight, ArrowUpRight, Bot, Check, ChevronRight, Copy, Search, X } from 'lucide-svelte';
 	import { untrack, tick } from 'svelte';
 	import { goto } from '$app/navigation';
 	import directoryEntries from '$lib/component-directory.json';
@@ -241,6 +241,49 @@
 			setTimeout(() => (copied = false), 1600);
 		} catch {
 			copied = false;
+		}
+	}
+
+	// Agent-first install: a ready-made prompt the reader pastes into their
+	// coding agent (Claude Code, Cursor, …), which fetches every file itself.
+	const RAW_SRC = 'https://raw.githubusercontent.com/maulanashalihin/beui-svelte/main/src';
+	const installPrompt = $derived.by(() => {
+		const fileLines = data.files
+			.map((f) => `  - src/${f.path}\n    fetch: ${RAW_SRC}/${f.path}`)
+			.join('\n');
+		const sharedLines =
+			data.shared.length > 0
+				? data.shared.map((p) => `  - src/${p}\n    fetch: ${RAW_SRC}/${p}`).join('\n')
+				: '  - none';
+		const libs = data.libraries.length > 0 ? data.libraries.join(' ') : 'none';
+		return [
+			`Install the beUI Svelte "${entry.title}" component into this project.`,
+			``,
+			`Do it yourself: fetch each file from the raw URLs below — do not ask me to paste code.`,
+			``,
+			`Project assumptions: Svelte 5 + TypeScript + Tailwind CSS v4. If mine differs, adapt minimally and tell me what you changed.`,
+			``,
+			`Steps:`,
+			`1. Theme (once): if my global CSS has no beUI tokens yet, fetch ${RAW_SRC}/lib/theme.css and merge its :root / .dark tokens into my globals CSS, after the Tailwind import. Keep my existing styles.`,
+			`2. Copy these component files to the same relative paths (create folders as needed):`,
+			fileLines,
+			`3. Shared files it imports — copy the ones I don't have yet:`,
+			sharedLines,
+			`4. Install npm dependencies: ${libs}`,
+			`5. Show me a minimal usage example with this component in my project.`,
+			`6. Run svelte-check / typecheck and the build. Fix any install-caused errors (missing imports, Tailwind version gaps) and report what you changed.`,
+			``,
+			`Keep the component's behavior and styling intact — read its source before adapting anything.`
+		].join('\n');
+	});
+	let promptCopied = $state(false);
+	async function copyInstallPrompt() {
+		try {
+			await navigator.clipboard.writeText(installPrompt);
+			promptCopied = true;
+			setTimeout(() => (promptCopied = false), 2000);
+		} catch {
+			promptCopied = false;
 		}
 	}
 
@@ -1000,9 +1043,31 @@
 	<aside class="flex flex-col gap-8">
 		<section aria-label="Install">
 			<h2 class="text-lg font-semibold tracking-tight text-foreground">Install</h2>
+			<p class="mt-2 text-sm leading-relaxed text-muted-foreground">
+				Fastest way: let your AI agent install it. Copy the prompt into Claude Code, Cursor, or
+				any coding agent — it fetches the exact files from GitHub, adds the theme and shared
+				dependencies, installs the npm packages, and verifies the build. No manual copy-paste.
+			</p>
+			<button
+				type="button"
+				onclick={copyInstallPrompt}
+				class="mt-4 inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground outline-none transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring"
+			>
+				{#if promptCopied}<Check class="size-4" /> Prompt copied — paste it to your agent{:else}<Bot class="size-4" /> Copy prompt for AI agent{/if}
+			</button>
+			<details class="mt-3">
+				<summary class="text-sm text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:underline">Preview the prompt</summary>
+				<pre class="mt-2 max-h-72 overflow-auto rounded-2xl border border-border bg-card p-4 font-mono text-[11px] leading-relaxed whitespace-pre-wrap text-muted-foreground">{installPrompt}</pre>
+			</details>
+			<p class="mt-3 text-xs leading-relaxed text-muted-foreground">
+				Machine-readable version:
+				<a href="/components/{entry.slug}/install.json" class="font-mono underline underline-offset-2 outline-none hover:text-foreground focus-visible:text-foreground">install.json</a>
+				— every file, shared dependency, and npm package in one fetch.
+			</p>
+			<h3 class="mt-7 text-sm font-medium text-foreground">Manual install</h3>
 			<ol class="mt-3 list-decimal space-y-2 pl-5 text-sm leading-relaxed text-muted-foreground">
 				<li>Paste <code class="font-mono text-foreground">src/lib/theme.css</code> into your globals CSS once.</li>
-				<li>Copy the file{#if data.files.length > 1}s{/if} below, keeping the folder layout — imports are relative.</li>
+				<li>Copy every file listed below, keeping the folder layout — imports are relative.</li>
 				<li>Copy every shared file listed below that you do not have yet.</li>
 				{#if data.libraries.length > 0}
 					<li>Install: <code class="font-mono text-foreground">{data.libraries.join(' ')}</code></li>
