@@ -1,3 +1,4 @@
+import { untrack } from 'svelte';
 import { capturePointer, releasePointer } from '../touch';
 import { useSound } from './use-sound.svelte';
 import { tickSound } from '../sounds/tick';
@@ -68,7 +69,7 @@ export function useSlider(opts: {
 	const percent = $derived(hi > lo ? ((current - lo) / (hi - lo)) * 100 : 0);
 
 	const playTick = useSound(tickSound, { enabled: () => opts.sound?.() ?? false });
-	let tickState = { value: current, at: 0 };
+	let tickState = { value: untrack(() => current), at: 0 };
 	let draggingRef = false;
 	let dragging = $state(false);
 
