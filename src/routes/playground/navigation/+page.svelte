@@ -33,7 +33,7 @@
 
 <SoundProvider>
 	<div class="mt-10 flex max-w-md flex-col gap-12">
-		<section class="flex flex-col gap-3">
+		<section id="tabs" class="flex flex-col gap-3">
 			<h2 class="text-sm font-medium text-neutral-500">Tabs — pill</h2>
 			<Tabs sound defaultValue="overview" variant="pill">
 				<TabsList>
@@ -83,12 +83,12 @@
 			</Tabs>
 		</section>
 
-		<section class="flex flex-col gap-3">
+		<section id="pagination" class="flex flex-col gap-3">
 			<h2 class="text-sm font-medium text-neutral-500">Pagination — page {page} of 12</h2>
 			<Pagination totalPages={12} bind:page aria-label="Demo pagination" />
 		</section>
 
-		<section class="flex flex-col gap-3">
+		<section id="collapsible" class="flex flex-col gap-3">
 			<h2 class="text-sm font-medium text-neutral-500">Collapsible</h2>
 			<Collapsible class="rounded-2xl border border-border">
 				<CollapsibleTrigger>
@@ -103,12 +103,12 @@
 			</Collapsible>
 		</section>
 
-		<section class="flex flex-col gap-3">
+		<section id="bouncy-accordion" class="flex flex-col gap-3">
 			<h2 class="text-sm font-medium text-neutral-500">Bouncy accordion</h2>
 			<BouncyAccordion items={sections} defaultValue="shipping" />
 		</section>
 
-		<section class="flex flex-col items-start gap-3">
+		<section id="theme-toggle" class="flex flex-col items-start gap-3">
 			<h2 class="text-sm font-medium text-neutral-500">Theme toggle — watch the page behind it</h2>
 			<div class="flex items-center gap-3">
 				<ThemeToggle bind:dark variant="circle" class="size-5" iconClass="size-5" />

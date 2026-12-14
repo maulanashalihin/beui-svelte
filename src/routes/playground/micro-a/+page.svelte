@@ -26,23 +26,23 @@
 
 <SoundProvider>
 	<div class="mt-10 flex flex-col items-center gap-12">
-		<section class="flex flex-col items-center gap-3">
+		<section id="like-button" class="flex flex-col items-center gap-3">
 			<h2 class="text-sm text-neutral-500">Like button</h2>
 			<LikeButton sound count={128} bind:liked />
 		</section>
 
-		<section class="flex flex-col items-center gap-3">
+		<section id="bookmark-button" class="flex flex-col items-center gap-3">
 			<h2 class="text-sm text-neutral-500">Bookmark button</h2>
 			<BookmarkButton sound bind:saved />
 		</section>
 
-		<section class="flex flex-col items-center gap-3">
+		<section id="upvote-button" class="flex flex-col items-center gap-3">
 			<h2 class="text-sm text-neutral-500">Upvote button</h2>
 			<UpvoteButton sound count={482} bind:voted />
 			<UpvoteButton sound count={482} orientation="horizontal" />
 		</section>
 
-		<section class="flex flex-col items-center gap-3">
+		<section id="copy-button" class="flex flex-col items-center gap-3">
 			<h2 class="text-sm text-neutral-500">Copy button</h2>
 			<CopyButton
 				sound
@@ -52,19 +52,19 @@
 			<CopyButton sound value="hello@example.com" />
 		</section>
 
-		<section class="flex flex-col items-center gap-3">
+		<section id="follow-button" class="flex flex-col items-center gap-3">
 			<h2 class="text-sm text-neutral-500">Follow button</h2>
 			<FollowButton sound name="Maya Chen" bind:following />
 		</section>
 
-		<section class="flex flex-col items-center gap-3">
+		<section id="star-rating" class="flex flex-col items-center gap-3">
 			<h2 class="text-sm text-neutral-500">Star rating</h2>
 			<StarRating sound size={28} bind:value={rating} />
 			<StarRating defaultValue={3} readOnly size={20} />
 			<StarRating defaultValue={2} disabled size={20} />
 		</section>
 
-		<section class="flex flex-col items-center gap-3">
+		<section id="add-to-cart" class="flex flex-col items-center gap-3">
 			<h2 class="text-sm text-neutral-500">Add to cart</h2>
 			<AddToCart sound bind:quantity />
 		</section>

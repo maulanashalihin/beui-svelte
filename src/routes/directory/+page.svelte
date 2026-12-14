@@ -28,7 +28,7 @@
 	const countFor = (cat: string) => all.filter((e) => e.category === cat).length;
 
 	let query = $state(untrack(() => page.url.searchParams.get('q') ?? ''));
-	let category = $state<string>('all');
+	let category = $state<string>(untrack(() => page.url.searchParams.get('cat') ?? 'all'));
 	let searchEl = $state<HTMLInputElement | null>(null);
 
 	const results = $derived.by(() => {
@@ -165,16 +165,12 @@
 				>
 					<div class="flex items-start justify-between gap-3">
 						<h2 class="min-w-0">
-							{#if entry.demo}
-								<a
-									href={entry.demo}
-									class="font-medium text-foreground outline-none focus-visible:underline"
-								>
-									{entry.title}
-								</a>
-							{:else}
-								<span class="font-medium text-foreground">{entry.title}</span>
-							{/if}
+							<a
+								href="/components/{entry.slug}"
+								class="font-medium text-foreground outline-none focus-visible:underline"
+							>
+								{entry.title}
+							</a>
 						</h2>
 						<span class="shrink-0 rounded-full bg-muted px-2 py-0.5 text-[11px] font-medium text-muted-foreground">
 							{CATEGORY_LABELS[entry.category] ?? entry.category}
@@ -184,7 +180,7 @@
 					<div class="mt-4 flex flex-wrap items-center gap-x-4 gap-y-1 pt-1 text-sm">
 						{#if entry.demo}
 							<a
-								href={entry.demo}
+								href="{entry.demo}#{entry.slug}"
 								class="inline-flex items-center gap-1 font-medium text-foreground outline-none hover:underline focus-visible:underline"
 							>
 								Demo: {entry.demoLabel}

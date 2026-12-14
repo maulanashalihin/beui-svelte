@@ -5,7 +5,11 @@
 
 	let { children }: { children: Snippet } = $props();
 
-	const isHome = $derived(page.url.pathname === '/' || page.url.pathname.startsWith('/directory'));
+	const isHome = $derived(
+		page.url.pathname === '/' ||
+			page.url.pathname.startsWith('/directory') ||
+			page.url.pathname.startsWith('/components/')
+	);
 </script>
 
 <div class="mx-auto min-h-screen w-full px-6 {isHome ? 'max-w-6xl' : 'max-w-3xl'} py-10">

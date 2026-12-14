@@ -46,7 +46,7 @@
 <h1 class="text-2xl font-semibold tracking-tight">Text &amp; numbers</h1>
 
 <div class="mt-10 flex flex-col gap-14">
-	<section class="flex flex-col items-center gap-6 text-center">
+	<section id="animated-badge" class="flex flex-col items-center gap-6 text-center">
 		<h2 class="text-sm font-medium text-neutral-500">Animated badge (cycles every 1.6s)</h2>
 		<div class="flex h-16 items-center justify-center">
 			<AnimatedBadge status={badgeState.status} size="md" aria-live="polite" labelText={badgeState.label}>
@@ -63,7 +63,7 @@
 		</div>
 	</section>
 
-	<section class="flex flex-col items-center gap-3">
+	<section id="animated-number" class="flex flex-col items-center gap-3">
 		<h2 class="text-sm font-medium text-neutral-500">Animated number</h2>
 		<p class="text-xs text-neutral-500">Monthly recurring revenue</p>
 		<div class="text-4xl font-semibold tracking-tight tabular-nums">
@@ -72,7 +72,7 @@
 		<p class="text-xs text-emerald-600">+12.4% vs last month</p>
 	</section>
 
-	<section class="flex flex-col items-center gap-3">
+	<section id="number-ticker" class="flex flex-col items-center gap-3">
 		<h2 class="text-sm font-medium text-neutral-500">Number ticker (live)</h2>
 		<p class="text-xs text-neutral-500">Active users</p>
 		<NumberTicker
@@ -82,7 +82,7 @@
 		/>
 	</section>
 
-	<section class="flex flex-col items-center gap-4">
+	<section id="digit-swap" class="flex flex-col items-center gap-4">
 		<h2 class="text-sm font-medium text-neutral-500">Digit swap</h2>
 		<div class="flex w-80 flex-col gap-2">
 			<span class="text-xs font-medium text-neutral-500">Card number</span>
@@ -107,7 +107,7 @@
 		</button>
 	</section>
 
-	<section class="flex flex-col items-center gap-6 text-center">
+	<section id="text-reveal" class="flex flex-col items-center gap-6 text-center">
 		<h2 class="text-sm font-medium text-neutral-500">Text reveal</h2>
 		{#key revealKey}
 			<div class="flex flex-col gap-2">
@@ -135,7 +135,7 @@
 		</button>
 	</section>
 
-	<section class="flex flex-col items-center gap-6 text-center">
+	<section id="text-scramble" class="flex flex-col items-center gap-6 text-center">
 		<h2 class="text-sm font-medium text-neutral-500">Text scramble</h2>
 		<TextScramble text={SCRAMBLE[scrambleIdx]} class="font-mono text-xl font-medium" />
 		<button
@@ -147,7 +147,7 @@
 		</button>
 	</section>
 
-	<section class="flex flex-col items-center gap-4">
+	<section id="chromatic-text-reveal" class="flex flex-col items-center gap-4">
 		<h2 class="text-sm font-medium text-neutral-500">Chromatic reveal</h2>
 		<div class="flex w-full justify-center">
 			<ChromaticTextReveal
@@ -159,7 +159,7 @@
 		</div>
 	</section>
 
-	<section class="flex flex-col items-center gap-4">
+	<section id="text-cascade" class="flex flex-col items-center gap-4">
 		<h2 class="text-sm font-medium text-neutral-500">Cascade &amp; shimmer</h2>
 		<p class="text-lg font-medium">
 			<TextCascade text={CASCADE[cascadeIdx]!} />

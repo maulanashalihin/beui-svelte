@@ -33,7 +33,7 @@
 <h1 class="text-2xl font-semibold tracking-tight">Stepper, shared bg &amp; before/after</h1>
 
 <div class="mt-10 flex flex-col gap-14">
-	<section class="flex flex-col gap-3">
+	<section id="adaptive-stepper" class="flex flex-col gap-3">
 		<h2 class="text-sm font-medium text-neutral-500">Adaptive stepper — value {qty}</h2>
 		<AdaptiveStepper bind:value={qty} min={0} max={10} name="qty">
 			<AdaptiveStepperDecrement />
@@ -42,7 +42,7 @@
 		</AdaptiveStepper>
 	</section>
 
-	<section class="flex flex-col gap-3">
+	<section id="shared-layout-bg" class="flex flex-col gap-3">
 		<h2 class="text-sm font-medium text-neutral-500">Shared layout bg — hover/focus rows</h2>
 		<SharedLayoutBg class="max-w-lg">
 			{#each items as item (item.title)}
@@ -59,7 +59,7 @@
 		</SharedLayoutBg>
 	</section>
 
-	<section class="flex flex-col gap-3">
+	<section id="before-after-slider" class="flex flex-col gap-3">
 		<h2 class="text-sm font-medium text-neutral-500">Before / after — drag the handle</h2>
 		<div class="mx-auto w-full max-w-xl min-w-0">
 			<BeforeAfterSlider before={beforeImg} after={afterImg} />

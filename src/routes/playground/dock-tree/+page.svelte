@@ -69,7 +69,7 @@
 <h1 class="text-2xl font-semibold tracking-tight">Dock, file tree &amp; preview rail</h1>
 
 <div class="mt-10 flex flex-col gap-16">
-	<section class="flex flex-col gap-3">
+	<section id="dock" class="flex flex-col gap-3">
 		<h2 class="text-sm font-medium text-neutral-500">Dock — active {active}</h2>
 		<div class="flex w-full justify-center">
 			<Dock>
@@ -115,7 +115,7 @@
 		</p>
 	</section>
 
-	<section class="flex flex-col gap-3">
+	<section id="file-tree" class="flex flex-col gap-3">
 		<h2 class="text-sm font-medium text-neutral-500">File tree</h2>
 		<div class="flex min-h-[280px] w-full items-start justify-center px-4 pt-2">
 			<div class="w-full max-w-xs p-2">
@@ -159,7 +159,7 @@
 		</div>
 	</section>
 
-	<section class="flex flex-col gap-3">
+	<section id="preview-rail" class="flex flex-col gap-3">
 		<h2 class="text-sm font-medium text-neutral-500">Preview rail — vertical &amp; horizontal</h2>
 		<div class="flex w-full flex-col gap-8">
 			<PreviewRail

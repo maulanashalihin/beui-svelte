@@ -44,7 +44,7 @@
 <h1 class="text-2xl font-semibold tracking-tight">Layout blocks</h1>
 
 <div class="mt-10 flex flex-col gap-14">
-	<section class="flex flex-col gap-3">
+	<section id="card" class="flex flex-col gap-3">
 		<h2 class="text-sm font-medium text-neutral-500">Card (interactive, checkbox owns it)</h2>
 		<Card interactive selected={planChecked} class="w-80">
 			<CardHeader>
@@ -68,7 +68,7 @@
 		</Card>
 	</section>
 
-	<section class="flex flex-col gap-3">
+	<section id="alert" class="flex flex-col gap-3">
 		<h2 class="text-sm font-medium text-neutral-500">Alert (close it, then reopen)</h2>
 		{#if alertOpen}
 			<Alert variant="success" bind:open={alertOpen} class="max-w-md">
@@ -92,12 +92,12 @@
 		</Alert>
 	</section>
 
-	<section class="flex flex-col gap-3">
+	<section id="avatar-group" class="flex flex-col gap-3">
 		<h2 class="text-sm font-medium text-neutral-500">Avatar group — hover to part, click +N</h2>
 		<AvatarGroup members={MEMBERS} max={4} size="lg" label="Project members" />
 	</section>
 
-	<section class="flex flex-col gap-3">
+	<section id="aspect-ratio" class="flex flex-col gap-3">
 		<h2 class="text-sm font-medium text-neutral-500">Aspect ratio — morph the ratio</h2>
 		<div class="flex gap-2">
 			<Button size="sm" variant={ratio === 16 / 9 ? 'primary' : 'secondary'} onclick={() => (ratio = 16 / 9)}>16:9</Button>
@@ -114,7 +114,7 @@
 		</AspectRatio>
 	</section>
 
-	<section class="flex flex-col gap-3">
+	<section id="marquee" class="flex flex-col gap-3">
 		<h2 class="text-sm font-medium text-neutral-500">Marquee</h2>
 		<Marquee class="max-w-md">
 			{#each ['Motion', 'Spring', 'Gesture', 'Layout', 'Presence', 'A11y'] as word (word)}
@@ -123,7 +123,7 @@
 		</Marquee>
 	</section>
 
-	<section class="flex flex-col gap-3">
+	<section id="tilt-card" class="flex flex-col gap-3">
 		<h2 class="text-sm font-medium text-neutral-500">Tilt card — move your pointer over it</h2>
 		<TiltCard class="w-64 border border-border bg-card p-6 text-center">
 			<p class="text-lg font-semibold">Hover me</p>

@@ -38,14 +38,14 @@
 
 <SoundProvider>
 	<div class="mt-10 flex flex-col gap-12">
-		<section class="flex flex-col gap-3">
+		<section id="switch" class="flex flex-col gap-3">
 			<h2 class="text-sm font-medium text-neutral-500">Switch</h2>
 			<Switch sound bind:checked={notifications} label="Enable notifications" />
 			<Switch sound checked={false} label="Off" />
 			<Switch checked disabled label="Disabled" />
 		</section>
 
-		<section class="flex flex-col gap-3">
+		<section id="checkbox" class="flex flex-col gap-3">
 			<h2 class="text-sm font-medium text-neutral-500">Checkbox</h2>
 			<Checkbox bind:checked={terms} label="Accept terms and conditions" />
 			<Checkbox
@@ -57,7 +57,7 @@
 			<Checkbox checked disabled label="Disabled" />
 		</section>
 
-		<section class="flex flex-col gap-3">
+		<section id="radio-group" class="flex flex-col gap-3">
 			<h2 class="text-sm font-medium text-neutral-500">Radio group</h2>
 			<RadioGroup bind:value={plan} class="min-w-48">
 				<RadioGroupItem value="starter" label="Starter, free" />
@@ -68,7 +68,7 @@
 			<p class="text-xs text-neutral-400">Selected: {plan} — arrow keys move &amp; select</p>
 		</section>
 
-		<section class="flex flex-col gap-3">
+		<section id="select" class="flex flex-col gap-3">
 			<h2 class="text-sm font-medium text-neutral-500">Select</h2>
 			<Select bind:value={country} sound class="w-56">
 				<SelectTrigger>
@@ -85,7 +85,7 @@
 			<p class="text-xs text-neutral-400">Value: {country}</p>
 		</section>
 
-		<section class="flex flex-col gap-3">
+		<section id="input" class="flex flex-col gap-3">
 			<h2 class="text-sm font-medium text-neutral-500">Input</h2>
 			<Input
 				label="Email"

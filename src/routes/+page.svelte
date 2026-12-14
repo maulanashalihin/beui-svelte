@@ -35,18 +35,18 @@
 
 	type Tile = { id: string; title: string; href: string; tags: Tag[] };
 	const TILES: Tile[] = [
-		{ id: 'button', title: 'Button', href: '/playground/button', tags: ['press'] },
-		{ id: 'tabs', title: 'Tabs', href: '/playground/navigation', tags: ['press', 'hover'] },
-		{ id: 'sparkline', title: 'Sparkline', href: '/playground/charts-a', tags: ['hover'] },
-		{ id: 'wave', title: 'Wave slider', href: '/playground/sliders', tags: ['drag', 'sound'] },
-		{ id: 'wheel', title: 'Wheel picker', href: '/playground/wheel-otp', tags: ['drag'] },
-		{ id: 'otp', title: 'OTP input', href: '/playground/wheel-otp', tags: ['type'] },
-		{ id: 'like', title: 'Like button', href: '/playground/micro-a', tags: ['press', 'sound'] },
-		{ id: 'stars', title: 'Star rating', href: '/playground/micro-a', tags: ['hover', 'press'] },
-		{ id: 'colors', title: 'Color selector', href: '/playground/more', tags: ['press'] },
-		{ id: 'loader', title: 'Loader', href: '/playground/more', tags: ['loading'] },
-		{ id: 'switch', title: 'Switch', href: '/playground/form', tags: ['press', 'sound'] },
-		{ id: 'beforeafter', title: 'Before / after', href: '/playground/stepper-shared', tags: ['drag'] }
+		{ id: 'button', title: 'Button', href: '/components/button-base', tags: ['press'] },
+		{ id: 'tabs', title: 'Tabs', href: '/components/tabs', tags: ['press', 'hover'] },
+		{ id: 'sparkline', title: 'Sparkline', href: '/components/sparkline', tags: ['hover'] },
+		{ id: 'wave', title: 'Wave slider', href: '/components/range-slider-wave', tags: ['drag', 'sound'] },
+		{ id: 'wheel', title: 'Wheel picker', href: '/components/wheel-picker', tags: ['drag'] },
+		{ id: 'otp', title: 'OTP input', href: '/components/otp-input', tags: ['type'] },
+		{ id: 'like', title: 'Like button', href: '/components/like-button', tags: ['press', 'sound'] },
+		{ id: 'stars', title: 'Star rating', href: '/components/star-rating', tags: ['hover', 'press'] },
+		{ id: 'colors', title: 'Color selector', href: '/components/color-selector', tags: ['press'] },
+		{ id: 'loader', title: 'Loader', href: '/components/loader', tags: ['loading'] },
+		{ id: 'switch', title: 'Switch', href: '/components/switch', tags: ['press', 'sound'] },
+		{ id: 'beforeafter', title: 'Before / after', href: '/components/before-after-slider', tags: ['drag'] }
 	];
 	const visibleTiles = $derived(
 		filter === 'all' ? TILES : TILES.filter((tile) => tile.tags.includes(filter))

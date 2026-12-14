@@ -39,13 +39,13 @@
 
 <SoundProvider>
 	<div class="mt-10 flex flex-col gap-16">
-		<section class="flex flex-col items-center gap-4">
+		<section id="delete-button" class="flex flex-col items-center gap-4">
 			<h2 class="text-sm font-medium text-neutral-500">Delete button</h2>
 			<DeleteButton sound onDelete={() => delay(1000)} />
 			<p class="text-xs text-neutral-400">Press the bin, then confirm or cancel.</p>
 		</section>
 
-		<section class="flex flex-col items-center gap-4">
+		<section id="download-button" class="flex flex-col items-center gap-4">
 			<h2 class="text-sm font-medium text-neutral-500">Download button</h2>
 			<div class="flex flex-wrap items-center justify-center gap-3">
 				<DownloadButton sound />
@@ -54,17 +54,17 @@
 			<p class="text-xs text-neutral-400">Left runs itself; right reports real progress.</p>
 		</section>
 
-		<section class="flex flex-col items-center gap-4">
+		<section id="send-button" class="flex flex-col items-center gap-4">
 			<h2 class="text-sm font-medium text-neutral-500">Send button</h2>
 			<SendButton sound onSend={() => delay(800)} />
 		</section>
 
-		<section class="flex flex-col items-center gap-4">
+		<section id="refresh-button" class="flex flex-col items-center gap-4">
 			<h2 class="text-sm font-medium text-neutral-500">Refresh button</h2>
 			<RefreshButton sound onRefresh={() => delay(1400)} />
 		</section>
 
-		<section class="flex flex-col items-center gap-4 pt-24">
+		<section id="share-button" class="flex flex-col items-center gap-4 pt-24">
 			<h2 class="text-sm font-medium text-neutral-500">Share button</h2>
 			<ShareButton
 				sound
@@ -81,7 +81,7 @@
 			</p>
 		</section>
 
-		<section class="flex flex-col items-center gap-4">
+		<section id="mute-toggle" class="flex flex-col items-center gap-4">
 			<h2 class="text-sm font-medium text-neutral-500">Mute toggle</h2>
 			<div class="flex items-center gap-3">
 				<MuteToggle sound />
@@ -93,7 +93,7 @@
 			</p>
 		</section>
 
-		<section class="flex flex-col items-center gap-4">
+		<section id="lock-toggle" class="flex flex-col items-center gap-4">
 			<h2 class="text-sm font-medium text-neutral-500">Lock toggle</h2>
 			<div class="flex items-center gap-3">
 				<LockToggle sound />

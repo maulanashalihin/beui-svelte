@@ -43,7 +43,7 @@
 
 <SoundProvider>
 	<div class="mt-10 flex flex-col items-center gap-14">
-		<section class="flex flex-col items-center gap-4">
+		<section id="wheel-picker" class="flex flex-col items-center gap-4">
 			<h2 class="text-sm font-medium text-neutral-500">Wheel picker — drag, scroll, or use arrow keys</h2>
 			<span class="text-sm text-neutral-500">
 				Born
@@ -57,7 +57,7 @@
 			<Switch bind:checked={soundOn} label="Tick sound" />
 		</section>
 
-		<section class="flex flex-col items-center gap-4">
+		<section id="otp-input" class="flex flex-col items-center gap-4">
 			<h2 class="text-sm font-medium text-neutral-500">OTP input — try 123456</h2>
 			<OTPInput
 				bind:value={code}

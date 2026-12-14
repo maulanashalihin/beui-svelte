@@ -52,7 +52,7 @@
 
 <SoundProvider>
 	<div class="mt-10 flex flex-col gap-16">
-		<section class="flex flex-col items-center gap-4">
+		<section id="pin-button" class="flex flex-col items-center gap-4">
 			<h2 class="text-sm font-medium text-neutral-500">Pin button</h2>
 			<div class="flex flex-wrap items-center justify-center gap-3">
 				<PinButton sound />
@@ -79,7 +79,7 @@
 			<p class="text-xs text-neutral-400">Pinned notes float to the top.</p>
 		</section>
 
-		<section class="flex flex-col items-center gap-4">
+		<section id="clap-button" class="flex flex-col items-center gap-4">
 			<h2 class="text-sm font-medium text-neutral-500">Clap button</h2>
 			<div class="pt-10">
 				<ClapButton sound maxClaps={12} bind:count={clapCount} bind:claps={myClaps} />
@@ -87,7 +87,7 @@
 			<p class="text-xs text-neutral-400">Tap, hold to auto-clap — the cap is 12.</p>
 		</section>
 
-		<section class="flex flex-col items-center gap-4">
+		<section id="task-check" class="flex flex-col items-center gap-4">
 			<h2 class="text-sm font-medium text-neutral-500">Task check</h2>
 			<div class="flex flex-col gap-3">
 				{#each TASKS as task, index (task)}
@@ -102,7 +102,7 @@
 			</div>
 		</section>
 
-		<section class="flex flex-col items-center gap-4">
+		<section id="password-reveal" class="flex flex-col items-center gap-4">
 			<h2 class="text-sm font-medium text-neutral-500">Password reveal</h2>
 			<div class="w-64">
 				<PasswordReveal sound bind:value={password} bind:visible={passwordVisible} />
@@ -110,7 +110,7 @@
 			<p class="text-xs text-neutral-400">Press the eye — the letters land one by one.</p>
 		</section>
 
-		<section class="flex flex-col items-center gap-4">
+		<section id="resend-button" class="flex flex-col items-center gap-4">
 			<h2 class="text-sm font-medium text-neutral-500">Resend button</h2>
 			<ResendButton
 				sound
@@ -120,7 +120,7 @@
 			<p class="text-xs text-neutral-400">A five-second cooldown, then it wakes up.</p>
 		</section>
 
-		<section class="flex flex-col items-center gap-4">
+		<section id="back-to-top" class="flex flex-col items-center gap-4">
 			<h2 class="text-sm font-medium text-neutral-500">Back to top</h2>
 			<div class="w-full max-w-[260px]">
 				<div class="relative">

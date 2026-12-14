@@ -57,7 +57,7 @@
 	and answers arrows, Home/End and typeahead. Escape closes everywhere.
 </p>
 
-<section class="mt-10">
+<section id="popover" class="mt-10">
 	<h2 class="text-sm font-medium tracking-wide text-neutral-500 uppercase">Popover — gooey</h2>
 	<div class="mt-4 flex h-64 flex-wrap items-center justify-center gap-4">
 		<Popover side="bottom" align="start">
@@ -99,7 +99,7 @@
 	</div>
 </section>
 
-<section class="mt-10">
+<section id="popover-morph" class="mt-10">
 	<h2 class="text-sm font-medium tracking-wide text-neutral-500 uppercase">Popover — morph</h2>
 	<div class="mt-4 flex h-64 items-start justify-center">
 		<MorphPopover bind:open={morphOpen}>
@@ -129,7 +129,7 @@
 	</div>
 </section>
 
-<section class="mt-10">
+<section id="dropdown-menu" class="mt-10">
 	<h2 class="text-sm font-medium tracking-wide text-neutral-500 uppercase">Dropdown Menu</h2>
 	<div class="mt-4 flex min-h-[360px] items-start justify-center pt-10">
 		<SoundProvider>

@@ -47,7 +47,7 @@
 		<h1 class="text-2xl font-semibold tracking-tight">More components</h1>
 
 		<div class="mt-10 flex flex-col gap-14">
-			<section class="flex flex-col gap-3">
+			<section id="color-selector" class="flex flex-col gap-3">
 				<h2 class="text-sm font-medium text-neutral-500">Color selector — selected: {color}</h2>
 				<ColorSelector bind:value={color} name="demo-color">
 					<ColorSelectorLabel>Pick a color</ColorSelectorLabel>
@@ -59,7 +59,7 @@
 				</ColorSelector>
 			</section>
 
-			<section class="flex flex-col gap-3">
+			<section id="expandable-button" class="flex flex-col gap-3">
 				<h2 class="text-sm font-medium text-neutral-500">Expandable controls</h2>
 				<div class="flex flex-wrap items-center gap-3">
 					<ExpandableButton icon={plusIcon} label="New item" aria-label="New item" />
@@ -79,7 +79,7 @@
 				<p class="text-xs text-neutral-400">Chip actions run: {deleted}</p>
 			</section>
 
-			<section class="flex flex-col gap-6">
+			<section id="loader" class="flex flex-col gap-6">
 				<h2 class="text-sm font-medium text-neutral-500">Loaders</h2>
 				<div class="flex flex-wrap items-end gap-x-8 gap-y-6">
 					{#each LOADERS as variant (variant)}
@@ -91,7 +91,7 @@
 				</div>
 			</section>
 
-			<section class="flex flex-col gap-3">
+			<section id="shader-background" class="flex flex-col gap-3">
 				<h2 class="text-sm font-medium text-neutral-500">Shader background — mesh-gradient</h2>
 				<div class="h-40 w-full max-w-md overflow-hidden rounded-2xl">
 					<ShaderBackground variant="mesh-gradient" />

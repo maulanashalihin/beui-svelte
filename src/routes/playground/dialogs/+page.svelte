@@ -87,7 +87,7 @@
 <SoundProvider>
 	<div class="mt-10 flex flex-col gap-16 pb-10">
 		<!-- Context menu -->
-		<section>
+		<section id="context-menu">
 			<h2 class="text-sm font-medium tracking-wide text-neutral-500 uppercase">Context menu</h2>
 			<div class="flex min-h-[360px] w-full items-center justify-center">
 				<ContextMenu>
@@ -184,7 +184,7 @@
 		</section>
 
 		<!-- Morphing modal -->
-		<section>
+		<section id="morphing-modal">
 			<h2 class="text-sm font-medium tracking-wide text-neutral-500 uppercase">Morphing modal</h2>
 			<div class="flex flex-col items-center gap-3">
 				<button
@@ -373,7 +373,7 @@
 		</section>
 
 		<!-- Bottom sheet -->
-		<section>
+		<section id="bottom-sheet">
 			<h2 class="text-sm font-medium tracking-wide text-neutral-500 uppercase">Bottom sheet</h2>
 			<div class="flex justify-center">
 				<button
@@ -402,7 +402,7 @@
 		</section>
 
 		<!-- Drawer -->
-		<section>
+		<section id="drawer">
 			<h2 class="text-sm font-medium tracking-wide text-neutral-500 uppercase">Drawer</h2>
 			<div class="flex items-center gap-3">
 				<button

@@ -34,7 +34,7 @@
 
 <SoundProvider>
 	<div class="mt-10 flex flex-col items-center gap-10">
-		<section class="flex flex-col items-center gap-3">
+		<section id="stateful-button" class="flex flex-col items-center gap-3">
 			<h2 class="text-sm font-medium text-neutral-500">Stateful</h2>
 			<div class="flex flex-col items-center justify-center gap-3">
 				<StatefulButton
@@ -64,7 +64,7 @@
 			</div>
 		</section>
 
-		<section class="flex flex-col items-center gap-3">
+		<section id="magnetic-button" class="flex flex-col items-center gap-3">
 			<h2 class="text-sm font-medium text-neutral-500">Magnetic — hover to pull</h2>
 			<div class="flex flex-wrap items-center justify-center gap-4">
 				<MagneticButton variant="primary" size="md" strength={0.35}>
@@ -75,7 +75,7 @@
 			</div>
 		</section>
 
-		<section class="flex flex-col items-center gap-3">
+		<section id="metallic-button" class="flex flex-col items-center gap-3">
 			<h2 class="text-sm font-medium text-neutral-500">Metallic — hover for the sweep</h2>
 			<div class="flex flex-wrap items-center justify-center gap-3 px-6 py-2">
 				<MetallicButton>
@@ -90,7 +90,7 @@
 			</div>
 		</section>
 
-		<section class="flex flex-col items-center gap-3">
+		<section id="expanding-arrow-button" class="flex flex-col items-center gap-3">
 			<h2 class="text-sm font-medium text-neutral-500">Expanding arrow — hover</h2>
 			<ExpandingArrowButton>Book a demo</ExpandingArrowButton>
 		</section>

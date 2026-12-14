@@ -47,7 +47,7 @@
 
 <SoundProvider>
 	<div class="mt-10 flex flex-col items-center gap-14">
-		<section class="flex flex-col items-center gap-4 text-center">
+		<section id="text-morph" class="flex flex-col items-center gap-4 text-center">
 			<h2 class="text-sm font-medium text-neutral-500">Text morph</h2>
 			<p class="text-3xl font-semibold tracking-tight">
 				<TextMorph text={MORPH_WORDS[morphIdx]!} />
@@ -61,7 +61,7 @@
 			</button>
 		</section>
 
-		<section class="flex flex-col items-center gap-4 text-center">
+		<section id="message-status" class="flex flex-col items-center gap-4 text-center">
 			<h2 class="text-sm font-medium text-neutral-500">Message status</h2>
 			<MessageStatus status={STATUSES[msgIdx]!} showLabel />
 			<MessageStatus status={STATUSES[msgIdx]!} />
@@ -79,7 +79,7 @@
 			</div>
 		</section>
 
-		<section class="flex flex-col items-center gap-4 text-center">
+		<section id="status-icon" class="flex flex-col items-center gap-4 text-center">
 			<h2 class="text-sm font-medium text-neutral-500">Status icon</h2>
 			<div class="flex items-center gap-6">
 				{#each ICON_STATUSES as status}
@@ -92,7 +92,7 @@
 			<StatusIcon status={ICON_STATUSES[iconIdx]!} size={32} />
 		</section>
 
-		<section class="flex flex-col items-center gap-4">
+		<section id="poll-vote" class="flex flex-col items-center gap-4">
 			<h2 class="text-sm font-medium text-neutral-500">Poll vote</h2>
 			<PollVote options={POLL_OPTIONS} bind:value={pollValue} sound />
 			<p class="text-xs text-neutral-500">
@@ -100,7 +100,7 @@
 			</p>
 		</section>
 
-		<section class="flex flex-col items-center gap-4">
+		<section id="notification-bell" class="flex flex-col items-center gap-4">
 			<h2 class="text-sm font-medium text-neutral-500">Notification bell — press to clear</h2>
 			<NotificationBell bind:count={bellCount} sound />
 			<div class="flex items-center gap-2">
@@ -121,7 +121,7 @@
 			</div>
 		</section>
 
-		<section class="flex flex-col items-center gap-4">
+		<section id="reaction-picker" class="flex flex-col items-center gap-4">
 			<h2 class="text-sm font-medium text-neutral-500">Reaction picker — hover and pick</h2>
 			<div class="pt-10">
 				<ReactionPicker bind:value={reactionValue} count={42} sound />
@@ -131,7 +131,7 @@
 			</p>
 		</section>
 
-		<section class="flex flex-col items-center gap-4">
+		<section id="confetti" class="flex flex-col items-center gap-4">
 			<h2 class="text-sm font-medium text-neutral-500">Confetti</h2>
 			<div class="flex flex-wrap justify-center gap-2">
 				<button
@@ -151,7 +151,7 @@
 			</div>
 		</section>
 
-		<section class="flex flex-col items-center gap-4">
+		<section id="click-burst" class="flex flex-col items-center gap-4">
 			<h2 class="text-sm font-medium text-neutral-500">Click burst</h2>
 			<ClickBurst enabled={burstOn}>
 				<button

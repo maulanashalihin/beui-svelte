@@ -141,7 +141,7 @@
 
 <SoundProvider>
 	<div class="mt-10 flex max-w-lg flex-col gap-16">
-		<section class="flex flex-col gap-3">
+		<section id="combobox" class="flex flex-col gap-3">
 			<h2 class="text-sm font-medium text-neutral-500">Combobox</h2>
 			<div class="w-full max-w-72">
 				<p class="mb-2 text-xs font-medium text-muted-foreground">Workspace</p>
@@ -187,7 +187,7 @@
 			<p class="text-xs text-neutral-400">Value: {workspace}</p>
 		</section>
 
-		<section class="flex flex-col gap-3">
+		<section id="multi-select" class="flex flex-col gap-3">
 			<h2 class="text-sm font-medium text-neutral-500">Multi-select</h2>
 			<div class="w-full max-w-sm">
 				<MultiSelect bind:value={teams}>
@@ -218,7 +218,7 @@
 			<p class="text-xs text-neutral-400">Values: {teams.join(', ')}</p>
 		</section>
 
-		<section class="flex flex-col gap-3">
+		<section id="select-morph" class="flex flex-col gap-3">
 			<h2 class="text-sm font-medium text-neutral-500">Morph select</h2>
 			<div class="w-56">
 				<MorphSelect sound bind:value={framework}>
@@ -236,7 +236,7 @@
 			<p class="text-xs text-neutral-400">Value: {framework}</p>
 		</section>
 
-		<section class="flex flex-col gap-3">
+		<section id="breadcrumb" class="flex flex-col gap-3">
 			<h2 class="text-sm font-medium text-neutral-500">Breadcrumb — data-driven collapsing path</h2>
 			<div class="w-full max-w-lg">
 				<Breadcrumb class="min-h-[4.25rem] sm:min-h-8">

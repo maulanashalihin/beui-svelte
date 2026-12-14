@@ -76,7 +76,7 @@
 
 <h1 class="text-2xl font-semibold tracking-tight">Sidebars</h1>
 
-<section class="mt-10 flex flex-col gap-3">
+<section id="animated-sidebar" class="mt-10 flex flex-col gap-3">
 	<h2 class="text-sm font-medium text-neutral-500">Animated sidebar</h2>
 	<div class="w-full px-0 py-2 sm:p-3">
 		<AnimatedSidebarProvider
@@ -255,7 +255,7 @@
 	</div>
 </section>
 
-<section class="mt-12 flex flex-col gap-3">
+<section id="bounce-sidebar" class="mt-12 flex flex-col gap-3">
 	<h2 class="text-sm font-medium text-neutral-500">Bounce sidebar</h2>
 	<div class="flex min-h-[360px] w-full items-center justify-center">
 		<BounceSidebar
