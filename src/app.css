@@ -12,8 +12,10 @@ html {
 }
 
 body {
+	overflow-x: clip;
 	margin: 0;
 	font-family: var(--font-sans);
 	-webkit-font-smoothing: antialiased;
 	text-rendering: optimizeLegibility;
+	-webkit-tap-highlight-color: transparent;
 }

@@ -103,6 +103,19 @@ function loadCatalogComponent(slug: string): CatalogComponent | undefined {
 	}
 }
 
+/** The catalog's `generatedFrom` stamp (e.g. `beui-svelte@0.1.0+abc1234`) —
+ *  the exact repo revision the embedded file contents were built from. */
+export function catalogGeneratedFrom(): string | null {
+	try {
+		const catalog = JSON.parse(
+			readFileSync(path.join(process.cwd(), 'catalog.json'), 'utf8')
+		) as { generatedFrom?: string };
+		return catalog.generatedFrom ?? null;
+	} catch {
+		return null;
+	}
+}
+
 export function catalogInfo(slug: string): { libraries: string[]; shared: string[] } {
 	const found = loadCatalogComponent(slug);
 	return {

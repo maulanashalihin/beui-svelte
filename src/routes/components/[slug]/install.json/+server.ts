@@ -1,6 +1,7 @@
 import { error, json } from '@sveltejs/kit';
 import type { RequestHandler } from './$types';
 import {
+	catalogGeneratedFrom,
 	catalogInfo,
 	entries as allEntries,
 	findEntry,
@@ -35,6 +36,7 @@ export const GET: RequestHandler = ({ params }) => {
 		content
 	});
 	return json({
+		generatedFrom: catalogGeneratedFrom(),
 		name: entry.slug,
 		title: entry.title,
 		collection: entry.collection,
@@ -47,7 +49,7 @@ export const GET: RequestHandler = ({ params }) => {
 		},
 		theme: {
 			...toFile('lib/theme.css', readLibFile('lib/theme.css')),
-			note: 'Merge the :root / .dark tokens into the project global CSS once (after the Tailwind import); keep existing styles.'
+			note: 'Append the ENTIRE theme.css content to the project global CSS once, immediately after the Tailwind import (skip if already merged); keep existing styles. Do not merge only the :root/.dark tokens — the @custom-variant, @theme color mappings, animation tokens and @layer utilities in this file are required by components.'
 		},
 		files: files.map((f) => toFile(f.path, f.content)),
 		sharedFiles: shared.map((rel) => toFile(rel, readLibFile(rel))),

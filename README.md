@@ -19,7 +19,7 @@
   <a href="https://github.com/starc007/beui-native">React Native source</a>
 </p>
 
-Every component from [beUI](https://beui.dev) — 205 pages / 243 installable components across motion primitives, blocks, charts, casino games, micro-interactions, AI/agent interfaces, and synthesized interface sounds — reimplemented for **Svelte 5 (runes) + TypeScript + Tailwind CSS 4**, with the same springs, timings, keyboard models, and reduced-motion behavior as the React originals.
+Every component from [beUI](https://beui.dev) — 205 pages / 243 installable components across motion primitives, blocks, charts, micro-interactions, AI/agent interfaces, and synthesized interface sounds — reimplemented for **Svelte 5 (runes) + TypeScript + Tailwind CSS 4**, with the same springs, timings, keyboard models, and reduced-motion behavior as the React originals.
 
 Components are **plain Svelte source, not a runtime dependency**: they import only `svelte` itself plus small leaf libraries where noted, use relative imports between shipped files (no SvelteKit `$app`/`$lib` assumptions), and run unchanged in SvelteKit apps, Vite + Svelte SPAs, and any other Svelte 5 setup. This repo's SvelteKit app is the docs and playground site, deployed at [beui-svelte.pages.dev](https://beui-svelte.pages.dev) (statically prerendered on Cloudflare Pages).
 
@@ -98,7 +98,7 @@ The playground (`src/routes/playground/`) has a live demo per component group. O
 
 ```
 src/lib/
-  components/motion/    primitives, blocks, casino, micro-interactions
+  components/motion/    primitives, blocks, micro-interactions
   components/charts/    xy/ foundation + 17 charts
   components/agents/    AI/agent interface components
   sounds/               48 synthesized interface sounds + engine

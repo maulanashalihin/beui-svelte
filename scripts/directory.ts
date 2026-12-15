@@ -45,7 +45,6 @@ const DEMO_LABELS: Record<string, string> = {
 	'/playground/charts-b': 'Charts B',
 	'/playground/agents-a': 'Agents A',
 	'/playground/agents-b': 'Agents B',
-	'/playground/casino': 'Casino games',
 	'/playground/combobox': 'Combobox, multi-select & breadcrumb',
 	'/playground/sidebars': 'Sidebars',
 	'/playground/dock-tree': 'Dock, file tree & preview rail',
@@ -78,13 +77,12 @@ function demoFor(slug: string, category: string, firstPath: string): string | nu
 	if (category === 'agents') {
 		return AGENTS_A_PREFIX.some((p) => slug.startsWith(p)) ? '/playground/agents-a' : '/playground/agents-b';
 	}
-	// motion (incl. casino, which lives under motion/)
+	// motion
 	if (MICRO_A.includes(slug)) return '/playground/micro-a';
 	if (MICRO_B.includes(slug)) return '/playground/micro-b';
 	if (MICRO_C.includes(slug)) return '/playground/micro-c';
 	if (MICRO_D.includes(slug)) return '/playground/micro-d';
 	if (slug === 'morphing-search-chips') return '/playground/chips';
-	if (slug.startsWith('crash') || ['mines', 'plinko', 'slide-game'].includes(slug) || slug.startsWith('casino')) return '/playground/casino';
 	if (slug === 'button-base' || slug === 'button-link') return '/playground/button';
 	if (['button-metallic', 'button-magnetic', 'button-stateful', 'metallic-button', 'magnetic-button', 'stateful-button', 'expanding-arrow-button', 'magnetic'].includes(slug)) return '/playground/button-variants';
 	if (slug.startsWith('tooltip')) return '/playground/tooltip';
@@ -128,14 +126,13 @@ function demoFor(slug: string, category: string, firstPath: string): string | nu
 
 /**
  * Landing/directory collection for an entry, derived from its demo route:
- * charts/agents/sounds by catalog category, casino/micro/blocks by demo
+ * charts/agents/sounds by catalog category, micro/blocks by demo
  * playground group, everything else is a core motion component.
  */
 function collectionFor(demo: string | null, category: string): string {
 	if (category === 'charts') return 'charts';
 	if (category === 'agents') return 'agents';
 	if (category === 'sounds') return 'sounds';
-	if (demo === '/playground/casino') return 'casino';
 	if (demo?.startsWith('/playground/micro')) return 'micro';
 	if (demo?.startsWith('/playground/blocks')) return 'blocks';
 	return 'components';

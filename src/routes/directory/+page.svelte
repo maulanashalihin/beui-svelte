@@ -20,7 +20,6 @@
 		{ id: 'components', label: 'Components' },
 		{ id: 'blocks', label: 'Blocks' },
 		{ id: 'charts', label: 'Charts' },
-		{ id: 'casino', label: 'Casino' },
 		{ id: 'micro', label: 'Micro-interactions' },
 		{ id: 'agents', label: 'AI agents' },
 		{ id: 'sounds', label: 'Sounds' }
@@ -73,6 +72,10 @@
 <svelte:window onkeydown={onGlobalKey} />
 <svelte:head>
 	<title>Component directory — beUI Svelte</title>
+	<meta
+		name="description"
+		content="Browse every beUI Svelte component — search by name, filter by collection, open a page to try it live and copy its source."
+	/>
 </svelte:head>
 
 <section>
@@ -120,7 +123,7 @@
 			aria-pressed={collection === 'all'}
 			onclick={() => (collection = 'all')}
 			class={cn(
-				'rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring',
+				'inline-flex min-h-10 items-center rounded-full px-4 py-2 text-sm font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring',
 				collection === 'all'
 					? 'bg-primary text-primary-foreground'
 					: 'bg-muted text-muted-foreground hover:text-foreground'
@@ -134,7 +137,7 @@
 				aria-pressed={collection === col.id}
 				onclick={() => (collection = col.id)}
 				class={cn(
-					'rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring',
+					'inline-flex min-h-10 items-center rounded-full px-4 py-2 text-sm font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring',
 					collection === col.id
 						? 'bg-primary text-primary-foreground'
 						: 'bg-muted text-muted-foreground hover:text-foreground'
@@ -170,16 +173,16 @@
 			</button>
 		</div>
 	{:else}
-		<div class="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+		<div class="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">
 			{#each results as entry (entry.slug)}
 				<article
-					class="group flex flex-col rounded-3xl border border-border bg-card p-5 transition-colors hover:border-border-strong"
+					class="group relative flex flex-col rounded-3xl border border-border bg-card p-5 transition-colors hover:border-border-strong focus-within:ring-2 focus-within:ring-ring"
 				>
 					<div class="flex items-start justify-between gap-3">
 						<h2 class="min-w-0">
 							<a
 								href="/components/{entry.slug}"
-								class="font-medium text-foreground outline-none focus-visible:underline"
+								class="font-medium text-foreground outline-none after:absolute after:inset-0 after:rounded-3xl after:content-[''] focus-visible:underline"
 							>
 								{entry.title}
 							</a>
@@ -194,7 +197,7 @@
 							href={sourceUrl(entry)}
 							target="_blank"
 							rel="noreferrer"
-							class="inline-flex items-center gap-1 text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:underline"
+							class="relative z-10 inline-flex min-h-9 items-center gap-1 text-muted-foreground outline-none transition-colors hover:text-foreground focus-visible:underline sm:min-h-0"
 						>
 							Source
 							<ArrowUpRight class="size-3.5" />

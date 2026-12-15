@@ -76,8 +76,6 @@
 	import ChromaticTextReveal from '$lib/components/motion/chromatic-text-reveal.svelte';
 	import ClickBurst from '$lib/components/motion/click-burst.svelte';
 	import { confetti } from '$lib/components/motion/confetti.svelte';
-	import CrashBalloon from '$lib/components/motion/crash-balloon.svelte';
-	import CrashTower from '$lib/components/motion/crash-tower.svelte';
 	import Dock from '$lib/components/motion/dock.svelte';
 	import DockItem from '$lib/components/motion/dock-item.svelte';
 	import DockSeparator from '$lib/components/motion/dock-separator.svelte';
@@ -128,7 +126,7 @@
 	import { useSound } from '$lib/hooks/use-sound.svelte';
 	import { pressSound } from '$lib/sounds/press';
 
-	const SLUGS = new Set(['action-swap','action-swap-blur','action-swap-cascade','action-swap-roll','animated-sidebar','bounce-sidebar','aspect-ratio','animated-toast-stack','arc-picker','bookshelf','crash-balloon','crash-tower','dock','expanding-arrow-button','file-tree','hold-action-button','slide-action-button','image-viewer','morphing-lightbox','magnetic','metallic-button','magnetic-button','stateful-button','preview-rail','qr-code','wave-reveal','shader-background','shared-layout-bg','smooth-scroll','scroll-progress','scroll-reveal','scroll-to','parallax','sortable-list','sortable-stack','table','text-cascade','text-morph','text-scramble','text-shimmer','chromatic-text-reveal','status-icon','reaction-picker','confetti','click-burst','timeline','expandable-button','expandable-chip']);
+	const SLUGS = new Set(['action-swap','action-swap-blur','action-swap-cascade','action-swap-roll','animated-sidebar','bounce-sidebar','aspect-ratio','animated-toast-stack','arc-picker','bookshelf','dock','expanding-arrow-button','file-tree','hold-action-button','slide-action-button','image-viewer','morphing-lightbox','magnetic','metallic-button','magnetic-button','stateful-button','preview-rail','qr-code','wave-reveal','shader-background','shared-layout-bg','smooth-scroll','scroll-progress','scroll-reveal','scroll-to','parallax','sortable-list','sortable-stack','table','text-cascade','text-morph','text-scramble','text-shimmer','chromatic-text-reveal','status-icon','reaction-picker','confetti','click-burst','timeline','expandable-button','expandable-chip']);
 	let { slug, matched = $bindable(SLUGS.has(slug)) }: { slug: string; matched?: boolean } = $props();
 	$effect(() => { matched = SLUGS.has(slug); });
 
@@ -843,14 +841,6 @@
 		<p class="mt-3 text-center text-xs text-muted-foreground">
 			Click a book to pull it out. Arrow keys browse the shelf.
 		</p>
-	</div>
-{:else if slug === 'crash-balloon'}
-	<div class="w-full max-w-md">
-		<CrashBalloon onCashOut={() => {}} />
-	</div>
-{:else if slug === 'crash-tower'}
-	<div class="w-full max-w-md">
-		<CrashTower onCashOut={() => {}} />
 	</div>
 {:else if slug === 'dock'}
 	<div class="flex flex-col items-center gap-3">

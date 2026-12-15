@@ -7,10 +7,10 @@ via registry — bukan npm package. Repo ini adalah sumbernya; situs beUI
 menyinkronkannya menjadi catalog + endpoint `/svelte/r/*`.
 
 Status: **Portasi 100% selesai.** Semua 205 slug halaman / 243 install slug
-registry React punya padanan Svelte di repo ini (manifest: 369 grup file,
+registry React punya padanan Svelte di repo ini (manifest: 362 grup file,
 0 install slug hilang — `bun scripts/manifest.ts`; catalog.json di-gitignore,
 digenerate). Terverifikasi visual (playwright-cli, tiap batch) +
-`svelte-check` 0 error/0 warning + `bun run check:portable` (664 file) +
+`svelte-check` 0 error/0 warning + `bun run check:portable` (649 file) +
 build dummy Vite + Svelte SPA non-Kit. Fase berikutnya adalah integrasi ke
 repo be-ui (Phase 4 di bawah), yang belum dikerjakan.
 
@@ -148,8 +148,8 @@ Data source: 265 file di `components/motion/`, 182 impor `motion/react`,
 - **Tier 3 — layout & fisika**: morphing tabs/panel, dock magnetik, slider,
   sortable, before-after slider, swipe/drag. `layoutId` tidak ada padanannya
   di Svelte — perlu FLIP manual per kasus.
-- **Tier 4 — khusus/berat**: charts (`components/charts/xy`), casino games,
-  canvas, dan file raksasa (color-picker 1230 baris, flight-seat-map, dll).
+- **Tier 4 — khusus/berat**: charts (`components/charts/xy`), canvas, dan
+  file raksasa (color-picker 1230 baris, flight-seat-map, dll).
   Dinilai kasus per kasus; boleh subset atau dilewati.
 
 Setiap port wajib: lolos `svelte-check`, JSDoc props lengkap, demo playground,

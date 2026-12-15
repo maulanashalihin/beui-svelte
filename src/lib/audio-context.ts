@@ -1,6 +1,6 @@
 // One AudioContext for every synthesized sound on the page: the sounds
-// library (lib/sounds/), the WheelPicker tick (lib/tick-sound.ts), the casino
-// games (lib/game-sounds.ts) and Bookshelf (lib/book-sounds.ts). Browsers cap
+// library (lib/sounds/), the WheelPicker tick (lib/tick-sound.ts), and
+// Bookshelf (lib/book-sounds.ts). Browsers cap
 // concurrent contexts, and a page can show a date made of several WheelPickers
 // next to a game, so they all share this one. It is created on first use and
 // closed once every player is disposed.

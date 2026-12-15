@@ -110,10 +110,6 @@
 	import DropdownMenuShortcut from '$lib/components/motion/dropdown-menu-shortcut.svelte';
 	import Drawer from '$lib/components/motion/drawer.svelte';
 	import BottomSheet from '$lib/components/motion/bottom-sheet.svelte';
-	import Crash from '$lib/components/motion/crash.svelte';
-	import Mines from '$lib/components/motion/mines.svelte';
-	import Plinko from '$lib/components/motion/plinko.svelte';
-	import SlideGame from '$lib/components/motion/slide-game.svelte';
 	import Card from '$lib/components/motion/card.svelte';
 	import CardHeader from '$lib/components/motion/card-header.svelte';
 	import CardTitle from '$lib/components/motion/card-title.svelte';
@@ -138,7 +134,6 @@
 			components: 'Components',
 			blocks: 'Blocks',
 			charts: 'Charts',
-			casino: 'Casino',
 			micro: 'Micro-interactions',
 			agents: 'AI agents',
 			sounds: 'Sounds'
@@ -155,7 +150,6 @@
 		{ id: 'components', label: 'Components' },
 		{ id: 'blocks', label: 'Blocks' },
 		{ id: 'charts', label: 'Charts' },
-		{ id: 'casino', label: 'Casino' },
 		{ id: 'micro', label: 'Micro-interactions' },
 		{ id: 'agents', label: 'AI agents' },
 		{ id: 'sounds', label: 'Sounds' }
@@ -246,36 +240,14 @@
 
 	// Agent-first install: a ready-made prompt the reader pastes into their
 	// coding agent (Claude Code, Cursor, …), which fetches every file itself.
-	const RAW_SRC = 'https://raw.githubusercontent.com/maulanashalihin/beui-svelte/main/src';
 	const installPrompt = $derived.by(() => {
-		const fileLines = data.files
-			.map((f) => `  - src/${f.path}\n    fetch: ${RAW_SRC}/${f.path}`)
-			.join('\n');
-		const sharedLines =
-			data.shared.length > 0
-				? data.shared.map((p) => `  - src/${p}\n    fetch: ${RAW_SRC}/${p}`).join('\n')
-				: '  - none';
 		const libs = data.libraries.length > 0 ? data.libraries.join(' ') : 'none';
 		return [
-			`Install the beUI Svelte "${entry.title}" component into this project.`,
+			`Install the beUI Svelte "${entry.title}" component into this project yourself — do not ask me to paste code.`,
 			``,
-			`Do it yourself: fetch each file from the raw URLs below — do not ask me to paste code.`,
-			`Only install this component and the exact transitive files listed below — do not clone the repo or copy any other components.`,
-			`Fetch each URL once; skip any file already identical in my project, and if a fetch fails, stop and report what's missing.`,
+			`Follow the install procedure in https://raw.githubusercontent.com/maulanashalihin/beui-svelte/main/skills/beui-svelte/SKILL.md, using this manifest as the single source of truth for files: https://beui-svelte.pages.dev/components/${entry.slug}/install.json`,
 			``,
-			`Project assumptions: Svelte 5 + TypeScript + Tailwind CSS v4. If mine differs, adapt minimally and tell me what you changed.`,
-			``,
-			`Steps:`,
-			`1. Theme (once): if my global CSS has no beUI tokens yet, fetch ${RAW_SRC}/lib/theme.css and merge its :root / .dark tokens into my globals CSS, after the Tailwind import. Keep my existing styles.`,
-			`2. Copy these component files to the same relative paths (create folders as needed):`,
-			fileLines,
-			`3. Shared files it imports — copy the ones I don't have yet:`,
-			sharedLines,
-			`4. Install npm dependencies: ${libs}`,
-			`5. Show me a minimal usage example with this component in my project.`,
-			`6. Run svelte-check / typecheck and the build. Fix any install-caused errors (missing imports, Tailwind version gaps) and report what you changed.`,
-			``,
-			`Keep the component's behavior and styling intact — read its source before adapting anything.`
+			`Copy exactly its files[] + sharedFiles[] to the same src/ paths (prefer embedded content; a file's raw URL only if its content is empty), install its dependencies[] (${libs}), add a minimal usage example, then run svelte-check + build and report what you changed. Only this component and its listed transitive files — never clone the repo or copy other components. If my project differs from the manifest's requires, adapt minimally and tell me what you changed.`
 		].join('\n');
 	});
 	let promptCopied = $state(false);
@@ -354,8 +326,8 @@
 		// agents
 		'agent-action-button', 'message-bubble', 'prompt-input', 'todo-list', 'citations',
 		'streaming-response', 'code-block', 'tool-result',
-		// overlays & casino
-		'dropdown-menu', 'drawer', 'bottom-sheet', 'crash', 'mines', 'plinko', 'slide-game',
+		// overlays
+		'dropdown-menu', 'drawer', 'bottom-sheet',
 		'card', 'alert'
 	]);
 	const PARENT_PREVIEW: Record<string, string> = {
@@ -388,7 +360,7 @@
 		'citation': 'citations', 'citation-favicon': 'citations', 'citation-list': 'citations',
 		'citation-stack': 'citations', 'use-status-open': 'tool-result',
 		'agent-code-line': 'agent-code', 'image-generation-dither': 'image-generation',
-		'tool-approval-code': 'tool-approval', 'casino': 'crash',
+		'tool-approval-code': 'tool-approval',
 		'agent-progress': 'loading-states', 'reasoning-text': 'loading-states',
 		'thinking-shimmer': 'loading-states', 'expandable-control': 'expandable-button'
 	};
@@ -412,7 +384,7 @@
 		'file-upload', 'attachment-upload',
 		'action-swap', 'action-swap-blur', 'action-swap-cascade', 'action-swap-roll',
 		'animated-sidebar', 'bounce-sidebar', 'aspect-ratio', 'animated-toast-stack', 'arc-picker',
-		'bookshelf', 'crash-balloon', 'crash-tower', 'dock', 'expanding-arrow-button', 'file-tree',
+		'bookshelf', 'dock', 'expanding-arrow-button', 'file-tree',
 		'hold-action-button', 'slide-action-button', 'image-viewer', 'morphing-lightbox', 'magnetic',
 		'metallic-button', 'magnetic-button', 'stateful-button', 'preview-rail', 'qr-code',
 		'wave-reveal', 'shader-background', 'shared-layout-bg', 'smooth-scroll', 'scroll-progress',
@@ -536,7 +508,7 @@
 			<RadioGroupItem value="team" label="Team, $29/mo" />
 		</RadioGroup>
 	{:else if s === 'input'}
-		<Input label="Email" type="email" placeholder="you@example.com" bind:value={pvInput} class="w-72" />
+		<Input label="Email" type="email" placeholder="you@example.com" bind:value={pvInput} class="w-full max-w-72" />
 	{:else if s === 'select'}
 		<Select bind:value={pvSelect} class="w-56">
 			<SelectTrigger><SelectValue placeholder="Select country" /></SelectTrigger>
@@ -671,7 +643,7 @@
 	{:else if s === 'task-check'}
 		<TaskCheck>Mark task complete</TaskCheck>
 	{:else if s === 'password-reveal'}
-		<PasswordReveal bind:value={pvPassword} bind:visible={pvPasswordVisible} sound class="w-72" />
+		<PasswordReveal bind:value={pvPassword} bind:visible={pvPasswordVisible} sound class="w-full max-w-72" />
 	{:else if s === 'resend-button'}
 		<ResendButton sound />
 	{:else if s === 'back-to-top'}
@@ -795,16 +767,8 @@
 				</ul>
 			</BottomSheet>
 		</div>
-	{:else if s === 'crash'}
-		<div class="w-full max-w-md"><Crash onCashOut={() => {}} /></div>
-	{:else if s === 'mines'}
-		<div class="w-full max-w-md"><Mines onCashOut={() => {}} /></div>
-	{:else if s === 'plinko'}
-		<div class="w-full max-w-md"><Plinko rows={12} onLand={() => {}} /></div>
-	{:else if s === 'slide-game'}
-		<div class="w-full max-w-md"><SlideGame onResult={() => {}} /></div>
 	{:else if s === 'card'}
-		<Card class="w-80">
+		<Card class="w-full max-w-80">
 			<CardHeader>
 				<CardTitle>Pro plan</CardTitle>
 				<CardDescription>Everything you need to ship faster.</CardDescription>
@@ -834,16 +798,20 @@
 <svelte:window onkeydown={onNavKey} />
 <svelte:head>
 	<title>{entry.title} — beUI Svelte</title>
+	<meta
+		name="description"
+		content="{entry.title} — animated Svelte 5 component from beUI ({categoryLabel}). Live preview, full source, and one-click agent install."
+	/>
 </svelte:head>
 
-<div class="grid items-start gap-8 lg:grid-cols-[280px_minmax(0,1fr)] xl:gap-12">
+<div class="grid grid-cols-1 items-start gap-6 lg:grid-cols-[280px_minmax(0,1fr)] lg:gap-8 xl:gap-12">
 	<!-- Component sidebar: switch components without going back to /directory -->
-	<aside class="lg:sticky lg:top-6 lg:h-[calc(100dvh-3rem)]" aria-label="Component navigation">
+	<aside class="min-w-0 lg:sticky lg:top-24 lg:h-[calc(100dvh-6rem)]" aria-label="Component navigation">
 		<button
 			type="button"
 			aria-expanded={navOpenMobile}
 			onclick={() => (navOpenMobile = !navOpenMobile)}
-			class="flex w-full items-center gap-2 rounded-full border border-border bg-card px-4 py-2.5 text-sm font-medium text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring lg:hidden"
+			class="flex min-h-11 w-full items-center gap-2 rounded-full border border-border bg-card px-4 py-2.5 text-sm font-medium text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring lg:hidden"
 		>
 			Browse components
 			<span class="min-w-0 flex-1 truncate text-left text-muted-foreground">{entry.title}</span>
@@ -873,7 +841,7 @@
 									navQuery = '';
 								}
 							}}
-							class="h-9 w-full rounded-full border border-border bg-card pr-8 pl-9 text-sm text-foreground outline-none placeholder:text-muted-foreground/70 focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-search-cancel-button]:hidden"
+							class="h-11 w-full rounded-full border border-border bg-card pr-8 pl-9 text-base text-foreground outline-none placeholder:text-muted-foreground/70 focus-visible:ring-2 focus-visible:ring-ring lg:h-9 lg:text-sm [&::-webkit-search-cancel-button]:hidden"
 						/>
 						{#if navQuery}
 							<button
@@ -897,7 +865,7 @@
 								type="button"
 								aria-expanded={group.open}
 								onclick={() => toggleCollection(group.id)}
-								class="flex w-full items-center gap-1.5 rounded-md py-1 text-left text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+								class="flex min-h-10 w-full items-center gap-1.5 rounded-md py-1 text-left text-[11px] font-semibold tracking-[0.14em] text-muted-foreground uppercase outline-none transition-colors hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring lg:min-h-0"
 							>
 								<ChevronRight class={cn('size-3.5 shrink-0 transition-transform duration-150', group.open && 'rotate-90')} />
 								{group.label}
@@ -914,7 +882,7 @@
 											aria-current={item.slug === entry.slug ? 'page' : undefined}
 											onclick={() => (navOpenMobile = false)}
 											class={cn(
-												'block truncate rounded-lg px-2.5 py-1.5 text-sm transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring',
+												'block truncate rounded-lg px-2.5 py-2.5 text-sm transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring lg:py-1.5',
 												item.slug === entry.slug
 													? 'bg-muted font-medium text-foreground'
 													: 'text-muted-foreground hover:bg-muted/60 hover:text-foreground'
@@ -936,12 +904,12 @@
 	</aside>
 
 	<div class="min-w-0">
-<nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-1.5 text-sm text-muted-foreground">
-	<a href="/directory" class="transition-colors outline-none hover:text-foreground focus-visible:underline">Directory</a>
+<nav aria-label="Breadcrumb" class="flex flex-wrap items-center gap-x-1.5 text-sm text-muted-foreground">
+	<a href="/directory" class="inline-flex min-h-9 items-center transition-colors outline-none hover:text-foreground focus-visible:underline sm:min-h-0">Directory</a>
 	<span aria-hidden="true">/</span>
-	<a href="/directory?col={entry.collection}" class="transition-colors outline-none hover:text-foreground focus-visible:underline">{categoryLabel}</a>
+	<a href="/directory?col={entry.collection}" class="inline-flex min-h-9 items-center transition-colors outline-none hover:text-foreground focus-visible:underline sm:min-h-0">{categoryLabel}</a>
 	<span aria-hidden="true">/</span>
-	<span aria-current="page" class="text-foreground">{entry.title}</span>
+	<span aria-current="page" class="inline-flex min-h-9 items-center text-foreground sm:min-h-0">{entry.title}</span>
 </nav>
 
 <header class="mt-6">
@@ -958,7 +926,7 @@
 <section aria-label="Live preview" class="mt-8">
 	<h2 class="text-xl font-semibold tracking-tight text-foreground">Preview</h2>
 	<SoundProvider>
-		<div class="mt-4 grid min-h-56 place-items-center overflow-hidden rounded-3xl border border-border bg-card px-6 py-10">
+		<div class="mt-4 grid min-h-56 place-items-center overflow-hidden rounded-3xl border border-border bg-card px-4 py-8 sm:px-6 sm:py-10">
 			{#key entry.slug}
 				{#if previewSlug && PREVIEW_SLUGS.has(previewSlug)}
 					{@render previewFor(previewSlug)}
@@ -987,7 +955,7 @@
 	</p>
 </section>
 
-<div class="mt-12 grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px]">
+<div class="mt-12 grid grid-cols-1 gap-10 lg:grid-cols-[minmax(0,1fr)_320px]">
 	<!-- Source -->
 	<section aria-label="Source code" class="min-w-0">
 		<div class="flex flex-wrap items-end justify-between gap-3">
@@ -1058,8 +1026,8 @@
 				{#if promptCopied}<Check class="size-4" /> Prompt copied — paste it to your agent{:else}<Bot class="size-4" /> Copy prompt for AI agent{/if}
 			</button>
 			<details class="mt-3">
-				<summary class="text-sm text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:underline">Preview the prompt</summary>
-				<pre class="mt-2 max-h-72 overflow-auto rounded-2xl border border-border bg-card p-4 font-mono text-[11px] leading-relaxed whitespace-pre-wrap text-muted-foreground">{installPrompt}</pre>
+				<summary class="py-2.5 text-sm text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:underline">Preview the prompt</summary>
+				<pre class="mt-2 max-h-72 overflow-auto rounded-2xl border border-border bg-card p-4 font-mono text-[11px] leading-relaxed whitespace-pre-wrap [overflow-wrap:anywhere] text-muted-foreground">{installPrompt}</pre>
 			</details>
 			<p class="mt-3 text-xs leading-relaxed text-muted-foreground">
 				Machine-readable version:
@@ -1075,7 +1043,7 @@
 					{#each data.related as rel (rel.slug)}
 						<a
 							href="/components/{rel.slug}"
-							class="rounded-full bg-muted px-3 py-1.5 text-sm text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
+							class="inline-flex min-h-10 items-center rounded-full bg-muted px-3.5 py-2 text-sm text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring"
 						>
 							{rel.title}
 						</a>
@@ -1087,7 +1055,7 @@
 </div>
 
 <!-- Prev / next -->
-<nav aria-label="More components" class="mt-14 grid gap-3 border-t border-border pt-8 sm:grid-cols-2">
+<nav aria-label="More components" class="mt-14 grid grid-cols-1 gap-3 border-t border-border pt-8 sm:grid-cols-2">
 	{#if data.prev}
 		<a
 			href="/components/{data.prev.slug}"

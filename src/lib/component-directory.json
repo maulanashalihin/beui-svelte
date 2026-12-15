@@ -1230,16 +1230,6 @@
     "demoLabel": "Layout blocks"
   },
   {
-    "slug": "casino",
-    "collection": "casino",
-    "title": "Casino",
-    "category": "motion",
-    "src": "lib/components/motion/casino",
-    "srcIsDir": true,
-    "demo": "/playground/casino",
-    "demoLabel": "Casino games"
-  },
-  {
     "slug": "center-morph-modal",
     "collection": "components",
     "title": "Center Morph Modal",
@@ -1558,36 +1548,6 @@
     "srcIsDir": false,
     "demo": "/playground/micro-a",
     "demoLabel": "Micro-interactions A"
-  },
-  {
-    "slug": "crash",
-    "collection": "casino",
-    "title": "Crash",
-    "category": "motion",
-    "src": "lib/components/motion/crash",
-    "srcIsDir": true,
-    "demo": "/playground/casino",
-    "demoLabel": "Casino games"
-  },
-  {
-    "slug": "crash-balloon",
-    "collection": "casino",
-    "title": "Crash Balloon",
-    "category": "motion",
-    "src": "lib/components/motion/crash-balloon.svelte",
-    "srcIsDir": false,
-    "demo": "/playground/casino",
-    "demoLabel": "Casino games"
-  },
-  {
-    "slug": "crash-tower",
-    "collection": "casino",
-    "title": "Crash Tower",
-    "category": "motion",
-    "src": "lib/components/motion/crash-tower.svelte",
-    "srcIsDir": false,
-    "demo": "/playground/casino",
-    "demoLabel": "Casino games"
   },
   {
     "slug": "cylinder-carousel",
@@ -2120,16 +2080,6 @@
     "demoLabel": "Micro D"
   },
   {
-    "slug": "mines",
-    "collection": "casino",
-    "title": "Mines",
-    "category": "motion",
-    "src": "lib/components/motion/mines.svelte",
-    "srcIsDir": false,
-    "demo": "/playground/casino",
-    "demoLabel": "Casino games"
-  },
-  {
     "slug": "morphing-lightbox",
     "collection": "components",
     "title": "Morphing Lightbox",
@@ -2378,16 +2328,6 @@
     "srcIsDir": false,
     "demo": "/playground/micro-c",
     "demoLabel": "Micro buttons C"
-  },
-  {
-    "slug": "plinko",
-    "collection": "casino",
-    "title": "Plinko",
-    "category": "motion",
-    "src": "lib/components/motion/plinko.svelte",
-    "srcIsDir": false,
-    "demo": "/playground/casino",
-    "demoLabel": "Casino games"
   },
   {
     "slug": "poll-vote",
@@ -2868,16 +2808,6 @@
     "srcIsDir": false,
     "demo": "/playground/action-buttons",
     "demoLabel": "Action buttons"
-  },
-  {
-    "slug": "slide-game",
-    "collection": "casino",
-    "title": "Slide Game",
-    "category": "motion",
-    "src": "lib/components/motion/slide-game.svelte",
-    "srcIsDir": false,
-    "demo": "/playground/casino",
-    "demoLabel": "Casino games"
   },
   {
     "slug": "smooth-scroll",

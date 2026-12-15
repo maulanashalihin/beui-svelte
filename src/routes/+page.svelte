@@ -59,18 +59,16 @@
 		{ name: 'Components', id: 'components', text: 'Buttons, tabs, overlays, pickers, sidebars and everyday primitives.', href: '/directory?col=components' },
 		{ name: 'Blocks', id: 'blocks', text: 'Command palette, swap, wallet, dynamic island, swipe decks and composed widgets.', href: '/directory?col=blocks' },
 		{ name: 'Charts', id: 'charts', text: 'Line, bar, sankey, treemap, calendars and financial visualizations on a shared xy foundation.', href: '/directory?col=charts' },
-		{ name: 'Casino', id: 'casino', text: 'Crash (plane, balloon, tower), Mines, Plinko and Slide — with synthesized sound.', href: '/directory?col=casino' },
 		{ name: 'Micro-interactions', id: 'micro', text: 'Like, clap, send, share, reactions and other small animated controls.', href: '/directory?col=micro' },
 		{ name: 'AI agents', id: 'agents', text: 'Chat shells, prompt inputs, approvals, streaming activity and voice.', href: '/directory?col=agents' },
 		{ name: 'Sounds', id: 'sounds', text: 'Interface sounds synthesized live with Web Audio — one file each, or the full kit.', href: '/directory?col=sounds' }
 	];
 
-	const AGENT_SETUP_PROMPT = `Set up beUI Svelte prerequisites/theme in this project only — don't install any components yet.
+	const AGENT_SETUP_PROMPT = `Set up beUI Svelte in this project — prerequisites and theme only, no components yet.
 
-Read the agent skill first and follow it:
-https://raw.githubusercontent.com/maulanashalihin/beui-svelte/main/skills/beui-svelte/SKILL.md
+Follow this skill exactly: https://raw.githubusercontent.com/maulanashalihin/beui-svelte/main/skills/beui-svelte/SKILL.md
 
-In short: Svelte 5 + TypeScript + Tailwind CSS v4. Merge the theme tokens from src/lib/theme.css into my global CSS once. When you build what I ask for, choose the beUI components you need yourself (via the skill's picker and /llms.txt), fetch only those slugs' install.json, and copy exactly their files[] + sharedFiles[] (plus the listed npm deps), fetched from https://raw.githubusercontent.com/maulanashalihin/beui-svelte/main/src/<path> preserving the relative layout. Install only what the task requires — never clone this repo or copy the whole components folder, catalog, or sound library. Each component page also has a ready-made install prompt and an install.json manifest.`;
+This task is setup-only: complete its Prerequisites and Theme steps, verify with svelte-check (fix only setup-caused errors), then stop and report what you checked/changed. Wait for my next request before installing any components.`;
 
 	let agentCopied = $state(false);
 	async function copyAgentPrompt() {
@@ -102,6 +100,14 @@ In short: Svelte 5 + TypeScript + Tailwind CSS v4. Merge the theme tokens from s
 	];
 </script>
 
+<svelte:head>
+	<title>beUI Svelte — Animated components for Svelte</title>
+	<meta
+		name="description"
+		content="Animated, accessible Svelte 5 components your AI agent installs for you — or copy the source yourself. Built with springs and Tailwind CSS."
+	/>
+</svelte:head>
+
 {#snippet beforePanel()}
 	<div class="h-full w-full bg-[repeating-linear-gradient(45deg,#d4d4d8_0_14px,#e4e4e7_14px_28px)]"></div>
 {/snippet}
@@ -111,25 +117,25 @@ In short: Svelte 5 + TypeScript + Tailwind CSS v4. Merge the theme tokens from s
 
 <SoundProvider>
 	<!-- Hero -->
-	<section class="flex flex-col items-center pt-6 pb-10 text-center sm:pt-10">
-		<AnimatedBadge status="success" size="sm">369 components · Svelte 5</AnimatedBadge>
-		<h1 class="mt-6 max-w-2xl text-5xl leading-[1.05] font-semibold tracking-[-0.03em] text-foreground sm:text-6xl">
+	<section class="flex flex-col items-center pt-2 pb-10 text-center sm:pt-10">
+		<AnimatedBadge status="success" size="sm">362 components · Svelte 5</AnimatedBadge>
+		<h1 class="mt-5 max-w-2xl text-4xl leading-[1.08] font-semibold tracking-[-0.03em] text-balance text-foreground sm:mt-6 sm:text-6xl sm:leading-[1.05]">
 			Animated components for Svelte
 		</h1>
-		<p class="mt-5 max-w-xl text-lg leading-relaxed text-muted-foreground">
+		<p class="mt-4 max-w-xl text-base leading-relaxed text-pretty text-muted-foreground sm:mt-5 sm:text-lg">
 			Animated components your AI agent installs for you — or copy the source yourself. Built with
 			springs and Tailwind CSS; the code is yours either way.
 		</p>
-		<div class="mt-8 flex flex-wrap items-center justify-center gap-3">
-			<Button variant="primary" size="lg" onclick={copyAgentPrompt}>
-				{#if agentCopied}<Check class="size-4" /> Prompt copied — paste it to your agent{:else}<Bot class="size-4" /> Copy setup prompt for your agent{/if}
+		<div class="mt-7 flex w-full max-w-md flex-col gap-3 sm:mt-8 sm:max-w-none sm:flex-row sm:flex-wrap sm:items-center sm:justify-center">
+			<Button variant="primary" size="lg" onclick={copyAgentPrompt} class="h-auto min-h-12 w-full py-3 text-sm sm:h-12 sm:w-auto sm:py-0 sm:text-base">
+				{#if agentCopied}<Check class="size-4 shrink-0" /> <span class="sm:hidden">Prompt copied!</span><span class="hidden sm:inline">Prompt copied — paste it to your agent</span>{:else}<Bot class="size-4 shrink-0" /> <span class="sm:hidden">Copy agent setup prompt</span><span class="hidden sm:inline">Copy setup prompt for your agent</span>{/if}
 			</Button>
-			<ButtonLink href="/directory" variant="outline" size="lg">
+			<ButtonLink href="/directory" variant="outline" size="lg" class="h-auto min-h-12 w-full py-3 text-sm sm:h-12 sm:w-auto sm:py-0 sm:text-base">
 				Browse components
-				<ArrowRight class="size-4" />
+				<ArrowRight class="size-4 shrink-0" />
 			</ButtonLink>
 		</div>
-		<p class="mt-3 text-sm text-muted-foreground">
+		<p class="mt-3 max-w-sm text-sm text-balance text-muted-foreground sm:max-w-none">
 			One-time setup for Claude Code, Cursor, Copilot, or any agent that can fetch a URL.
 		</p>
 		<form
@@ -144,13 +150,13 @@ In short: Svelte 5 + TypeScript + Tailwind CSS v4. Merge the theme tokens from s
 			<input
 				type="search"
 				name="q"
-				placeholder="Search components — try “input” or “dropdown”…"
+				placeholder="Search components…"
 				aria-label="Search components"
-				class="h-12 w-full rounded-full border border-border bg-card pr-24 pl-11 text-base text-foreground shadow-sm outline-none placeholder:text-muted-foreground/70 focus-visible:ring-2 focus-visible:ring-ring [&::-webkit-search-cancel-button]:hidden"
+				class="h-12 w-full rounded-full border border-border bg-card pr-20 pl-11 text-base text-foreground shadow-sm outline-none placeholder:text-muted-foreground/70 focus-visible:ring-2 focus-visible:ring-ring sm:pr-24 [&::-webkit-search-cancel-button]:hidden"
 			/>
 			<button
 				type="submit"
-				class="absolute top-1/2 right-1.5 -translate-y-1/2 rounded-full bg-primary px-4 py-2 text-sm font-medium text-primary-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring"
+				class="absolute top-1/2 right-1.5 -translate-y-1/2 rounded-full bg-primary px-3.5 py-2.5 text-sm font-medium text-primary-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring sm:px-4"
 			>
 				Search
 			</button>
@@ -162,26 +168,26 @@ In short: Svelte 5 + TypeScript + Tailwind CSS v4. Merge the theme tokens from s
 
 	<!-- Live wall -->
 	<section id="wall" class="scroll-mt-10">
-		<div class="flex flex-wrap items-end justify-between gap-4">
+		<div class="flex flex-wrap items-end justify-between gap-x-4 gap-y-1">
 			<div>
-				<h2 class="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">
+				<h2 class="text-2xl font-semibold tracking-tight text-balance text-foreground sm:text-3xl">
 					Play with it. Every tile is the real component, running live.
 				</h2>
 			</div>
-			<a href="/directory" class="inline-flex items-center gap-1 text-sm font-medium text-foreground hover:underline">
+			<a href="/directory" class="inline-flex min-h-11 items-center gap-1 text-sm font-medium text-foreground outline-none hover:underline focus-visible:underline">
 				Open the directory
 				<ArrowRight class="size-3.5" />
 			</a>
 		</div>
 
-		<div class="mt-6 flex flex-wrap gap-1.5" role="group" aria-label="Filter tiles by interaction">
+		<div class="mt-5 flex flex-wrap gap-1.5 sm:mt-6" role="group" aria-label="Filter tiles by interaction">
 			{#each FILTERS as f (f.id)}
 				<button
 					type="button"
 					aria-pressed={filter === f.id}
 					onclick={() => (filter = f.id)}
 					class={cn(
-						'rounded-full px-3.5 py-1.5 text-sm font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring',
+						'inline-flex min-h-10 items-center rounded-full px-4 py-2 text-sm font-medium transition-colors outline-none focus-visible:ring-2 focus-visible:ring-ring',
 						filter === f.id
 							? 'bg-primary text-primary-foreground'
 							: 'bg-muted text-muted-foreground hover:text-foreground'
@@ -192,18 +198,19 @@ In short: Svelte 5 + TypeScript + Tailwind CSS v4. Merge the theme tokens from s
 			{/each}
 		</div>
 
-		<div class="mt-6 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+		<div class="mt-5 grid grid-cols-1 gap-3 sm:mt-6 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
 			{#each visibleTiles as tile (tile.id)}
 				<article
-					class="group flex min-h-44 flex-col overflow-hidden rounded-3xl border border-border bg-card transition-colors hover:border-border-strong"
+					class="group flex min-h-40 flex-col overflow-hidden rounded-3xl border border-border bg-card transition-colors hover:border-border-strong sm:min-h-44"
 				>
-					<div class="flex items-center justify-between px-5 pt-4">
-						<a href={tile.href} class="text-sm font-medium text-foreground outline-none focus-visible:underline">
-							{tile.title}
-						</a>
+					<a
+						href={tile.href}
+						class="flex min-h-11 items-center justify-between px-5 pt-1 text-sm font-medium text-foreground outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-inset"
+					>
+						<span>{tile.title}</span>
 						<ArrowRight class="size-3.5 text-muted-foreground transition-transform group-hover:translate-x-0.5" />
-					</div>
-					<div class="grid flex-1 place-items-center px-5 py-5">
+					</a>
+					<div class="grid min-w-0 flex-1 place-items-center px-4 py-4 sm:px-5 sm:py-5">
 						{#if tile.id === 'button'}
 							<div class="flex gap-2">
 								<Button variant="primary" size="sm">Continue <ArrowRight class="size-3.5" /></Button>
@@ -257,19 +264,19 @@ In short: Svelte 5 + TypeScript + Tailwind CSS v4. Merge the theme tokens from s
 	</section>
 
 	<!-- Categories -->
-	<section class="mt-20">
-		<h2 class="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">The whole library</h2>
+	<section class="mt-14 sm:mt-20">
+		<h2 class="text-2xl font-semibold tracking-tight text-balance text-foreground sm:text-3xl">The whole library</h2>
 		<p class="mt-3 max-w-xl text-muted-foreground">
-			Seven collections, one motion language. Every page on beui.dev has a Svelte twin here.
+			Six collections, one motion language. Every page on beui.dev has a Svelte twin here.
 			<a href="/directory" class="font-medium text-foreground hover:underline">Browse the full directory</a>.
 		</p>
-		<div class="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
+		<div class="mt-6 grid grid-cols-1 gap-3 sm:mt-8 sm:grid-cols-2 sm:gap-4 lg:grid-cols-3">
 			{#each CATEGORIES as cat (cat.name)}
 				<a
 					href={cat.href}
-					class="group rounded-3xl border border-border bg-card p-6 transition-colors hover:border-border-strong outline-none focus-visible:ring-2 focus-visible:ring-ring"
+					class="group rounded-3xl border border-border bg-card p-5 transition-colors hover:border-border-strong outline-none focus-visible:ring-2 focus-visible:ring-ring sm:p-6"
 				>
-					<div class="flex items-center justify-between">
+					<div class="flex flex-wrap items-center justify-between gap-x-3 gap-y-1">
 						<span class="font-medium text-foreground">{cat.name}</span>
 						<span class="text-sm text-muted-foreground">{collectionCount(cat.id)} components</span>
 					</div>
@@ -284,8 +291,8 @@ In short: Svelte 5 + TypeScript + Tailwind CSS v4. Merge the theme tokens from s
 	</section>
 
 	<!-- Install -->
-	<section id="install" class="mt-20 scroll-mt-10">
-		<h2 class="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">Copy the source. Own the code.</h2>
+	<section id="install" class="mt-14 scroll-mt-10 sm:mt-20">
+		<h2 class="text-2xl font-semibold tracking-tight text-balance text-foreground sm:text-3xl">Copy the source. Own the code.</h2>
 		<p class="mt-3 max-w-xl text-muted-foreground">
 			No runtime package to learn or fight — the source is yours to change. In 2026 you don't copy
 			it by hand: give your coding agent the setup prompt once, then describe what you're building —
@@ -295,13 +302,13 @@ In short: Svelte 5 + TypeScript + Tailwind CSS v4. Merge the theme tokens from s
 		<button
 			type="button"
 			onclick={copyAgentPrompt}
-			class="mt-6 inline-flex h-11 items-center gap-2 rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground outline-none transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring"
+			class="mt-6 inline-flex h-11 w-full items-center justify-center gap-2 rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground outline-none transition-colors hover:bg-primary/90 focus-visible:ring-2 focus-visible:ring-ring sm:w-auto"
 		>
-			{#if agentCopied}<Check class="size-4" /> Prompt copied — paste it to your agent{:else}<Bot class="size-4" /> Copy setup prompt for your agent{/if}
+			{#if agentCopied}<Check class="size-4 shrink-0" /> <span class="sm:hidden">Prompt copied!</span><span class="hidden sm:inline">Prompt copied — paste it to your agent</span>{:else}<Bot class="size-4 shrink-0" /> <span class="sm:hidden">Copy agent setup prompt</span><span class="hidden sm:inline">Copy setup prompt for your agent</span>{/if}
 		</button>
 		<details class="mt-3 max-w-xl">
-			<summary class="text-sm text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:underline">Preview the setup prompt (agents: read this verbatim)</summary>
-			<pre class="mt-2 max-h-72 overflow-auto rounded-2xl border border-border bg-card p-4 font-mono text-[11px] leading-relaxed whitespace-pre-wrap text-muted-foreground">{AGENT_SETUP_PROMPT}</pre>
+			<summary class="py-2.5 text-sm text-muted-foreground transition-colors outline-none hover:text-foreground focus-visible:underline">Preview the setup prompt (agents: read this verbatim)</summary>
+			<pre class="mt-2 max-h-72 overflow-auto rounded-2xl border border-border bg-card p-4 font-mono text-[11px] leading-relaxed whitespace-pre-wrap [overflow-wrap:anywhere] text-muted-foreground">{AGENT_SETUP_PROMPT}</pre>
 		</details>
 		<p class="mt-4 max-w-xl text-sm text-muted-foreground">
 			Requirements: Svelte 5 + TypeScript + Tailwind CSS v4 — the agent checks this first. No need
@@ -312,24 +319,24 @@ In short: Svelte 5 + TypeScript + Tailwind CSS v4. Merge the theme tokens from s
 	</section>
 
 	<!-- Agents -->
-	<section id="agents" class="mt-20 scroll-mt-10">
-		<h2 class="text-2xl font-semibold tracking-tight text-foreground sm:text-3xl">Built for agents.</h2>
+	<section id="agents" class="mt-14 scroll-mt-10 sm:mt-20">
+		<h2 class="text-2xl font-semibold tracking-tight text-balance text-foreground sm:text-3xl">Built for agents.</h2>
 		<p class="mt-3 max-w-xl text-muted-foreground">
 			Your coding agent can find, read and install any beUI Svelte component itself.
 		</p>
-		<div class="mt-8 grid gap-4 md:grid-cols-3">
-			<article class="rounded-3xl border border-border bg-card p-6">
+		<div class="mt-6 grid grid-cols-1 gap-3 sm:mt-8 sm:gap-4 md:grid-cols-3">
+			<article class="min-w-0 rounded-3xl border border-border bg-card p-5 sm:p-6">
 				<h3 class="font-medium text-foreground">Agent skill</h3>
 				<p class="mt-2 text-sm leading-relaxed text-muted-foreground">
 					Teach your agent the install steps, theme setup, and Svelte API patterns with one command:
 				</p>
-				<pre class="mt-4 overflow-x-auto rounded-2xl bg-neutral-950 px-4 py-3 font-mono text-xs whitespace-nowrap text-neutral-100">npx skills add maulanashalihin/beui-svelte --skill beui-svelte</pre>
+				<pre class="mt-4 overflow-x-auto rounded-2xl bg-neutral-950 px-4 py-3 font-mono text-[11px] whitespace-nowrap text-neutral-100 sm:text-xs">npx skills add maulanashalihin/beui-svelte --skill beui-svelte</pre>
 				<p class="mt-3 text-sm leading-relaxed text-muted-foreground">
 					No skills CLI? Point your agent at the raw skill file:
 					<a href="https://raw.githubusercontent.com/maulanashalihin/beui-svelte/main/skills/beui-svelte/SKILL.md" target="_blank" rel="noreferrer" class="font-mono text-xs break-all underline underline-offset-2 outline-none hover:text-foreground focus-visible:text-foreground">raw.githubusercontent.com/…/SKILL.md</a>
 				</p>
 			</article>
-			<article class="rounded-3xl border border-border bg-card p-6">
+			<article class="min-w-0 rounded-3xl border border-border bg-card p-5 sm:p-6">
 				<h3 class="font-medium text-foreground">One-fetch install manifest</h3>
 				<p class="mt-2 text-sm leading-relaxed text-muted-foreground">
 					Every component page serves its complete file list, shared dependencies, and npm
@@ -337,7 +344,7 @@ In short: Svelte 5 + TypeScript + Tailwind CSS v4. Merge the theme tokens from s
 				</p>
 				<pre class="mt-4 overflow-x-auto rounded-2xl bg-neutral-950 px-4 py-3 font-mono text-xs whitespace-nowrap text-neutral-100"><a href="/components/crash/install.json" class="outline-none hover:underline focus-visible:underline">GET /components/crash/install.json</a></pre>
 			</article>
-			<article class="rounded-3xl border border-border bg-card p-6">
+			<article class="min-w-0 rounded-3xl border border-border bg-card p-5 sm:p-6">
 				<h3 class="font-medium text-foreground">llms.txt</h3>
 				<p class="mt-2 text-sm leading-relaxed text-muted-foreground">
 					This site ships an agent-readable index: the install workflow, key URLs, and every
@@ -349,7 +356,7 @@ In short: Svelte 5 + TypeScript + Tailwind CSS v4. Merge the theme tokens from s
 	</section>
 
 	<!-- Footer -->
-	<footer class="mt-24 border-t border-border pt-10 pb-4">
+	<footer class="mt-16 border-t border-border pt-10 pb-4 sm:mt-24">
 		<div class="flex flex-wrap items-start justify-between gap-8">
 			<div class="max-w-xs">
 				<p class="text-base font-semibold tracking-tight text-foreground">beUI Svelte</p>
@@ -357,19 +364,19 @@ In short: Svelte 5 + TypeScript + Tailwind CSS v4. Merge the theme tokens from s
 					Animated components for Svelte. Your agent installs them; the source is yours.
 				</p>
 			</div>
-			<nav class="flex gap-12 text-sm">
+			<nav class="grid w-full grid-cols-2 gap-8 text-sm sm:w-auto sm:flex sm:gap-12">
 				<div class="flex flex-col gap-2">
 					<span class="font-medium text-foreground">Library</span>
-					<a href="/directory" class="text-muted-foreground transition-colors hover:text-foreground">Components</a>
-					<a href="/#install" class="text-muted-foreground transition-colors hover:text-foreground">Install</a>
-					<a href="/#agents" class="text-muted-foreground transition-colors hover:text-foreground">For agents</a>
-					<a href="/llms.txt" class="text-muted-foreground transition-colors hover:text-foreground">llms.txt</a>
+					<a href="/directory" class="inline-flex min-h-9 items-center text-muted-foreground transition-colors hover:text-foreground sm:min-h-0">Components</a>
+					<a href="/#install" class="inline-flex min-h-9 items-center text-muted-foreground transition-colors hover:text-foreground sm:min-h-0">Install</a>
+					<a href="/#agents" class="inline-flex min-h-9 items-center text-muted-foreground transition-colors hover:text-foreground sm:min-h-0">For agents</a>
+					<a href="/llms.txt" class="inline-flex min-h-9 items-center text-muted-foreground transition-colors hover:text-foreground sm:min-h-0">llms.txt</a>
 				</div>
 				<div class="flex flex-col gap-2">
 					<span class="font-medium text-foreground">beUI elsewhere</span>
-					<a href="https://beui.dev" target="_blank" rel="noreferrer" class="text-muted-foreground transition-colors hover:text-foreground">React library</a>
-					<a href="https://github.com/starc007/beui-native" target="_blank" rel="noreferrer" class="text-muted-foreground transition-colors hover:text-foreground">React Native</a>
-					<a href="https://github.com/maulanashalihin/beui-svelte" target="_blank" rel="noreferrer" class="text-muted-foreground transition-colors hover:text-foreground">GitHub</a>
+					<a href="https://beui.dev" target="_blank" rel="noreferrer" class="inline-flex min-h-9 items-center text-muted-foreground transition-colors hover:text-foreground sm:min-h-0">React library</a>
+					<a href="https://github.com/starc007/beui-native" target="_blank" rel="noreferrer" class="inline-flex min-h-9 items-center text-muted-foreground transition-colors hover:text-foreground sm:min-h-0">React Native</a>
+					<a href="https://github.com/maulanashalihin/beui-svelte" target="_blank" rel="noreferrer" class="inline-flex min-h-9 items-center text-muted-foreground transition-colors hover:text-foreground sm:min-h-0">GitHub</a>
 				</div>
 			</nav>
 		</div>
