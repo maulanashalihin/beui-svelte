@@ -342,7 +342,7 @@ This task is setup-only: complete its Prerequisites and Theme steps, verify with
 					Every component page serves its complete file list, shared dependencies, and npm
 					packages as JSON — one fetch for your agent, no scraping:
 				</p>
-				<pre class="mt-4 overflow-x-auto rounded-2xl bg-neutral-950 px-4 py-3 font-mono text-xs whitespace-nowrap text-neutral-100"><a href="/components/crash/install.json" class="outline-none hover:underline focus-visible:underline">GET /components/crash/install.json</a></pre>
+				<pre class="mt-4 overflow-x-auto rounded-2xl bg-neutral-950 px-4 py-3 font-mono text-xs whitespace-nowrap text-neutral-100"><a href="/components/button-base/install.json" class="outline-none hover:underline focus-visible:underline">GET /components/button-base/install.json</a></pre>
 			</article>
 			<article class="min-w-0 rounded-3xl border border-border bg-card p-5 sm:p-6">
 				<h3 class="font-medium text-foreground">llms.txt</h3>
